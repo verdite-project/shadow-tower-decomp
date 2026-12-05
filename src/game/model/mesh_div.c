@@ -5,6 +5,7 @@
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -668,4 +669,5 @@ void mesh_div_draw_part(u_short part, u_int flags) {
     mesh_div_draw_ft4(sp->header->n_ft4, (MeshFaceFT4 *)sp->faces, sp->ot, mode);
     mesh_div_draw_gt3(sp->header->n_gt3, (MeshFaceGT3 *)sp->faces, sp->ot, mode);
     mesh_div_draw_gt4(sp->header->n_gt4, (MeshFaceGT4 *)sp->faces, sp->ot, mode);
+    KF_PORT_HOOK(mesh_div_draw_part, part, flags);
 }

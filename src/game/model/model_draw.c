@@ -6,6 +6,7 @@
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -94,6 +95,7 @@ void player_draw_equipment_model(u8 slot) {
         return;
     }
 
+    KF_PORT_HOOK(player_draw_equipment_model, slot);
     lighting_load_gte(0, 0);
     sp = SCRATCHPAD;
     gte_MulMatrix0((MATRIX *)&sp->model_light->light[3], &world_state.view_matrix, &light);
@@ -274,6 +276,7 @@ void model_draw(int unused0, u16 model, VECTOR *pos, SVECTOR *rot, SVECTOR *scal
 
     (void)unused0;
     (void)unused10;
+    KF_PORT_HOOK(model_draw, model, pos, anim, view, part);
     sp->vertices = (u8 *)world_state.world_vertices;
     /* 0x44 holds a second vertex cursor in this phase. */
     (&sp->vertices)[1] = (u8 *)world_state.world_vertices;
