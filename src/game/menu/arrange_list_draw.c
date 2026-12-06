@@ -7,6 +7,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -80,6 +81,7 @@ void menu_arrange_list_draw_details(void) {
         }
     }
 
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_ARRANGE, none ? -1 : id);
     if (!none) {
         if (!cd_queue_busy()) {
             sp->tex_pos.vx = 640;

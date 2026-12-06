@@ -5,6 +5,7 @@
  * ST.EXE object st.ground_item.
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -238,6 +239,7 @@ void ground_item_pick_up(GroundItem *c, int forced) {
     info = &vis_table_c.types[c->item];
     save = *c;
     viewer.state = VIEWER_STATE_PICK_UP;
+    KF_PORT_HOOK(ground_item_held, c);
     gte_SetRotMatrix(&viewer.camera_matrix);
     gte_ldv0((SVECTOR *)info->hold_offset);
     gte_rtv0();
@@ -359,6 +361,8 @@ void ground_item_pick_up(GroundItem *c, int forced) {
         item_record_pickup(&c->item);
         ground_item_remove(c);
     }
+
+    KF_PORT_HOOK(ground_item_released, take);
 }
 
 /* The per-frame table C pass: drops fall and bounce, a pick-up runs. */

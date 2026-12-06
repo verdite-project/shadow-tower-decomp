@@ -105,6 +105,7 @@ void menu_creature_book_draw_entry(void) {
     kind = sp->state.book.kinds[sp->scroll * 5 + sp->cursor];
     item = &sp->state.book.entries[kind];
     KF_PORT_HOOK(menu_page_flip);
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_BOOK_ENTRY, kind);
     if (pad_state.pressed & PAD_BUTTON_R1) {
         menu_second_page = 1;
     }

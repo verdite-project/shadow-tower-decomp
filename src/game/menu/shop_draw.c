@@ -4,6 +4,7 @@
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -135,6 +136,8 @@ void shop_draw_buy_list(void) {
         rows = sp->state.list.count;
     }
 
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_SHOP_BUY,
+            rows > 0 ? inventory.shop_ids[sp->state.list.ids[sp->scroll + sp->cursor]] : -1);
     ui_draw_number(inventory.counts[ITEM_CUNES].count | DIGITS(3), 244, 27, &sp->style[6]);
     ui_draw_text(MESSAGE(MSG_SHOP_CUNES), 160, 27, &sp->style[2]);
     for (i = 0; i < rows; i++) {
@@ -177,6 +180,8 @@ void shop_draw_trade_list(void) {
         rows = sp->state.list.count;
     }
 
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_SHOP_TRADE,
+            rows > 0 ? sp->state.list.ids[sp->scroll + sp->cursor] : -1);
     for (i = 0; i < rows; i++) {
         id = sp->state.list.ids[sp->scroll + i];
         sp->style[0].cd |= 0x80;
@@ -209,6 +214,8 @@ void shop_draw_repair_list(void) {
         rows = sp->state.list.count;
     }
 
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_SHOP_REPAIR,
+            rows > 0 ? sp->state.list.ids[sp->scroll + sp->cursor] : -1);
     for (i = 0; i < rows; i++) {
         id = sp->state.list.ids[sp->scroll + i];
         price = vis_table_c.types[id].repair_price * 2 / 3 *
@@ -274,6 +281,7 @@ void shop_draw_confirm(void) {
         ui_draw_text(MESSAGE(MSG_SHOP_TRADE), 113, 208, &sp->style[0]);
     }
 
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_SHOP_CONFIRM, id);
     ui_draw_text(MESSAGE(MSG_SHOP_CANCEL), 172, 208, &sp->style[0]);
     sp->style[0].cd |= 0x80;
     ui_draw_text(LIST_TEXT(sp, id), 24, 176, &sp->style[0]);

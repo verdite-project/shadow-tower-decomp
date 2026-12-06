@@ -4,6 +4,7 @@
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -265,6 +266,7 @@ void menu_arrange_icons_draw_details(void) {
         }
     }
 
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_ARRANGE, (short)none ? -1 : id);
     /* The flag is tested as a short (retail copies it to a temporary first). */
     if (!(short)none) {
         sp->tex_pos.vx = 640;

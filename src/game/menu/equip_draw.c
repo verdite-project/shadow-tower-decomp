@@ -6,6 +6,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <kf/lib/abi.h>
 #include <sys/types.h>
@@ -75,6 +76,7 @@ void menu_equip_draw_item_panel(void) {
     }
 
     id = EQ.shown_id;
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_EQUIP_ITEM, id);
     if (id != -1) {
         sp->style[0].cd |= 0x80;
         ui_draw_text(MESSAGE_IN(sp->state.list.messages, id), 24, 176, &sp->style[0]);
@@ -153,6 +155,7 @@ void menu_equip_draw_slots(void) {
     int row;
     int i, y, y2;
 
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_EQUIP_SLOT, sp->scroll + sp->cursor);
     if (viewer.equip_weight > viewer.equip_weight_limit) {
         label = &sp->style[2];
         value = &sp->style[6];
@@ -281,6 +284,7 @@ void menu_equip_draw_magic_list(void) {
     int y, y2;
     u8 *names = NULL;
 
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_EQUIP_MAGIC, list->entries[sp->scroll + sp->cursor]);
     y2 = 64;
     y = 48;
     for (; i < 5; i++) {

@@ -7,6 +7,7 @@
  */
 #include <kf/lib/abi.h>
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -265,6 +266,7 @@ void menu_equip_info_draw_stats(void) {
     sp->style[7].b = 32;
     sp->style[7].cd = 49;
     sp->style[6].cd = 49;
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_STATUS, 0);
     for (i = 0; i < STATUS_ROWS; i++) {
         ui_draw_text(MESSAGE(i), 316, i * 15 + 16, &sp->style[0]);
     }
@@ -391,6 +393,7 @@ void menu_equip_info_draw_item(void) {
     sp->image_rect.w = 100;
     sp->tex_pos.vx = 832;
     ui_draw_image(&sp->image_rect, &sp->tex_pos, 0, 0, 16);
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_EQUIP_INFO_ITEM, sp->choice_index == -1 ? -1 : sp->choice_id);
     if (sp->choice_index == -1) {
         return;
     }

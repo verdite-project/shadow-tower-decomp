@@ -6,6 +6,7 @@
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -136,6 +137,7 @@ void menu_use_item_draw(void) {
     int i;
     int red, green;
 
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_USE_ITEM, id);
     gfx_begin_frame();
     sp->style[0].r = sp->style[4].r = 72;
     sp->style[0].g = sp->style[4].g = 72;
@@ -214,6 +216,7 @@ void menu_attribute_points_draw(void) {
 
     gfx_begin_frame();
     sp = MENU_SCRATCH;
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_SOUL_POD, sp->state.stats.selected);
     sp->style[0].r = sp->style[4].r = 42;
     sp->style[0].g = sp->style[4].g = 42;
     sp->style[0].b = sp->style[4].b = 42;
