@@ -3,6 +3,7 @@
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <LIBGPU.H>
 #include <game/gfx/gfx.h>
@@ -30,6 +31,7 @@ ADDRESS(0x8002ce84, 0x74)
 void menu_end_game_draw(void) {
     MenuScratch *sp = MENU_SCRATCH;
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_END_GAME);
     gfx_begin_frame();
     sp->style[0].b = sp->style[0].g = sp->style[0].r = 96;
     sp->style[2].r = 98;
@@ -47,6 +49,7 @@ void menu_game_over_draw(void) {
     MenuScratch *sp = MENU_SCRATCH;
     short x[2] = { 16, 10 };
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_GAME_OVER);
     gfx_begin_frame();
     sp->style[0].b = sp->style[0].g = sp->style[0].r = 96;
     sp->style[0].cd = 49;
@@ -77,6 +80,7 @@ ADDRESS(0x8002d0b0, 0x12c)
 void menu_save_prompt_draw(void) {
     MenuScratch *sp = MENU_SCRATCH;
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_SAVE_PROMPT);
     gfx_begin_frame();
     sp->style[0].b = sp->style[0].g = sp->style[0].r = 96;
     sp->style[2].r = 98;

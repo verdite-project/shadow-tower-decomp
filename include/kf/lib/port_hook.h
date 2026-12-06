@@ -20,6 +20,14 @@
  * flipped by L1 and R1 (the area list, a creature's entry), so that a port's
  * keyboard can flip them with its left and right keys too.
  *
+ * menu_screen(screen) marks the menu screen being drawn, at the start of
+ * each screen's per-frame draw function (the pause menu and its pages, the
+ * equipment, equip info, arrange, creature book, shop, memory card and
+ * dialog screens): `screen` is one of the port's PORT_MENU_* names, which
+ * only a port defines (retail drops the argument with the hook). It only
+ * observes; a port's mouse uses it to know which screen's entries are
+ * under the pointer.
+ *
  * The other exception is examine_object, in player_examine as it reaches
  * each table B entry: an opt-in port convenience (a door locked with a key
  * the player carries) may first use that key as the item menu would, by

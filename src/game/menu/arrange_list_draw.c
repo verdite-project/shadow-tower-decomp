@@ -7,6 +7,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -312,6 +313,7 @@ void menu_arrange_list_draw(void) {
     CVECTOR color = { 16, 48, 16, 0 };
     MenuScratch *sp;
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_ARRANGE_LIST);
     gfx_begin_frame();
     sp = MENU_SCRATCH;
     sp->style[3].r = sp->style[7].r = 96;

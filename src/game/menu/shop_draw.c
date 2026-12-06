@@ -4,6 +4,7 @@
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -333,6 +334,7 @@ ADDRESS(0x8002e310, 0x180)
 void shop_draw(void) {
     MenuScratch *sp = MENU_SCRATCH;
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_SHOP);
     gfx_begin_frame();
     sp->style[3].r = sp->style[7].r = 96;
     sp->style[3].g = sp->style[7].g = sp->style[3].b = sp->style[7].b = 48;

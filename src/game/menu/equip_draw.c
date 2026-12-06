@@ -6,6 +6,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <kf/lib/abi.h>
 #include <sys/types.h>
@@ -317,6 +318,7 @@ ADDRESS(0x80066004, 0x168)
 void menu_equip_draw(void) {
     MenuScratch *sp;
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_EQUIP);
     gfx_begin_frame();
     sp = MENU_SCRATCH;
     sp->style[3].r = sp->style[7].r = 96;

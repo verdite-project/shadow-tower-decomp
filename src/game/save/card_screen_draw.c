@@ -7,6 +7,7 @@
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <LIBGPU.H>
 #include <game/gfx/gfx.h>
@@ -280,6 +281,7 @@ ADDRESS(0x8002ca84, 0x314)
 void card_screen_draw(void) {
     MenuScratch *sp = MENU_SCRATCH;
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_CARD);
     gfx_begin_frame();
     sp->style[0].b = sp->style[0].g = sp->style[0].r = 72;
     sp->style[2].r = 98;

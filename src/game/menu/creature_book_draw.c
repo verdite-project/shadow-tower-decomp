@@ -6,6 +6,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/port_hook.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -218,6 +219,7 @@ void menu_creature_book_draw(void) {
     RECT left = { 314, 119, 16, 8 };
     RECT right = { 625, 119, 16, 8 };
 
+    KF_PORT_HOOK(menu_screen, PORT_MENU_CREATURE_BOOK);
     gfx_begin_frame();
     sp->style[0].r = sp->style[4].r = 80;
     sp->style[0].g = sp->style[4].g = 80;
