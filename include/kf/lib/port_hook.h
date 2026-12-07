@@ -28,6 +28,11 @@
  * observes; a port's mouse uses it to know which screen's entries are
  * under the pointer.
  *
+ * menu_load marks the start of a pause-menu page's load (the arrange item
+ * list and icons, the creature book and the equip info screens open and
+ * close): it only observes; a port may hide the pictures of the load and
+ * stop pacing it to real time; the game runs the same.
+ *
  * The other exception is examine_object, in player_examine as it reaches
  * each table B entry: an opt-in port convenience (a door locked with a key
  * the player carries) may first use that key as the item menu would, by

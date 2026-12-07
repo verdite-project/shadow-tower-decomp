@@ -7,6 +7,7 @@
  * ST.EXE object st.menu_main.
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -60,6 +61,7 @@ void menu_show_loading_screen(void) {
     RECT rect = { 576, 384, 64, 16 };
     DVECTOR size = { 576, 480 };
 
+    KF_PORT_HOOK(menu_load);
     ResetGraph(1);
     loading_screen_show();
     loading_screen_end();
@@ -68,6 +70,7 @@ void menu_show_loading_screen(void) {
 /* Reloads the menu and the viewer's equipment models after the menu. */
 ADDRESS(0x80058d30, 0x94)
 void menu_reload_assets(void) {
+    KF_PORT_HOOK(menu_load);
     loading_screen_show();
     menu_load_main_messages();
     area_reload_images();
