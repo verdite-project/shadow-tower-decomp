@@ -8,6 +8,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <kf/lib/memory_layout.h>
 #include <sys/types.h>
 #include <psyq/kernel.h>
@@ -70,6 +71,7 @@ int main(void) {
     pad_init();
     ExitCriticalSection();
     game_loop();
+    KF_END_WITHOUT_RETURN();
 }
 
 ADDRESS(0x80014410, 0x40)

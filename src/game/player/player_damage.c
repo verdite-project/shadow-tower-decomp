@@ -6,6 +6,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <kf/lib/null.h>
 #include <RAND.H>
 #include <LIBGTE.H>
@@ -163,7 +164,7 @@ void player_take_damage(int damage, int flags, long *from) {
     viewer.hand_rot_z = shake_amount >> 9;
     viewer.hand_rot_x += amount + (rand() >> 9);
     if (hp == 0) {
-        player_kill((int)&push);
+        player_kill(KF_PTR_INT(int, &push));
         viewer.red_fade = 3500;
         viewer.red_fade_step = time;
     } else if (from == NULL) {

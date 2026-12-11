@@ -6,6 +6,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
@@ -355,7 +356,7 @@ void creature_types_link_scripts(void) {
             if (*p == (CreatureScript *)-1) {
                 *p = NULL;
             } else {
-                *p = (CreatureScript *)(vis_table_a.script_data + (s32)*p);
+                *p = (CreatureScript *)(vis_table_a.script_data + KF_PTR_INT(s32, *p));
             }
         }
     }

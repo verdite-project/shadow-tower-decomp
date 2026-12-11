@@ -6,6 +6,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <sys/types.h>
 #include <stdarg.h>
 #include <kf/lib/null.h>
@@ -315,7 +316,7 @@ void player_fire_magic_shot(int kind, int slot, ...) {
     int side;
     va_list ap;
 
-    va_start(ap, kind);
+    KF_HOME_SLOT(ap, kind);
     side = slot << 5;
     sp = SCRATCHPAD;
     count = viewer.shots_left[slot] - 1;

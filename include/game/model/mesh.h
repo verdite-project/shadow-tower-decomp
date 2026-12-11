@@ -10,6 +10,7 @@
  * includes this header for MeshHeader).
  */
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/gfx/gfx.h>
@@ -101,7 +102,7 @@ typedef struct {
  * whole. The halves are also used apart, with a GTE command between them to
  * cover its input delay. */
 #define mesh_set_tag(ot, p, len) (*(u_long *)(p) = (*(ot) & 0xffffff) | ((len) << 24))
-#define mesh_set_ot(ot, p) (*(ot) = (u_long)(p) & 0xffffff)
+#define mesh_set_ot(ot, p) (*(ot) = KF_PTR_INT(u_long, p) & 0xffffff)
 #define mesh_add_prim(ot, p, len) (mesh_set_tag(ot, p, len), mesh_set_ot(ot, p))
 
 /* Render-mode byte bits: a tint (and its callback), and its strength scale. */

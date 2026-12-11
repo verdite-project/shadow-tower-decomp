@@ -7,6 +7,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <game/core/data.h>
@@ -108,6 +109,7 @@ ADDRESS(0x80026dd4, 0x30)
 int world_run_frame(VECTOR *pos, SVECTOR *rot, int arg) {
     world_render_frame(pos, rot);
     player_update_status(arg);
+    KF_END_WITHOUT_RETURN();
 }
 
 /*

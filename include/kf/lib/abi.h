@@ -114,4 +114,28 @@
  */
 #define KF_UNSET_POINTER(p)
 
+/*
+ * A pointer retail turns into a 32-bit integer of `type`: an ordering-table
+ * link's low 24 bits (mesh_set_ot), a seed (effect_random_offset), a word
+ * passed for a parameter the callee ignores (player_kill), an offset kept in
+ * a pointer field until it is relocated (creature scripts). A port with
+ * 64-bit pointers narrows through an address-sized integer.
+ */
+#define KF_PTR_INT(type, p) ((type)(p))
+
+/*
+ * The end of a non-void function retail leaves without a return statement:
+ * the value is whatever v0 holds, and no caller uses it (main, texanim_start,
+ * world_run_frame). A `return` would add an instruction. A port returns 0.
+ */
+#define KF_END_WITHOUT_RETURN()
+
+/*
+ * va_start used only to give an argument a home slot: retail reads `last`
+ * back from its stack slot (player_fire_magic_shot's kind), and `ap` is never
+ * read. A port, whose argument is not `last`'s neighbour, only takes its
+ * address.
+ */
+#define KF_HOME_SLOT(ap, last) va_start(ap, last)
+
 #endif

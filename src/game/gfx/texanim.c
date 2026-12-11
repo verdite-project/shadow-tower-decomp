@@ -6,6 +6,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -76,6 +77,8 @@ int texanim_start(RECT *rect, int period, int step, int type, short area) {
             break;
         }
     }
+
+    KF_END_WITHOUT_RETURN();
 }
 
 ADDRESS(0x80016a14, 0x5a4)

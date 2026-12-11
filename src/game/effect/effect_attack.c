@@ -4,6 +4,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
@@ -133,7 +134,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos) {
 
         break;
     case 0x41:
-        effect_random_offset(&dir, &p, pos, (int)e, 0, 48);
+        effect_random_offset(&dir, &p, pos, KF_PTR_INT(int, e), 0, 48);
         rot.vx = 0;
         rot.vy = 0;
         rot.vz = 0;
@@ -170,7 +171,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos) {
     case 0x32:
     case 0x6a:
         for (i = 0; i < 4; i++) {
-            effect_random_offset(&dir, &p, pos, (int)e, -e->height, -48);
+            effect_random_offset(&dir, &p, pos, KF_PTR_INT(int, e), -e->height, -48);
             fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 1536, e->model_slot);
             if (fx) {
                 fx->attack_delay = 3;
@@ -183,7 +184,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos) {
     case 0x9b:
     case 0xa3:
         for (i = 0; i < 4; i++) {
-            effect_random_offset(&dir, &p, pos, (int)e, 0, -48);
+            effect_random_offset(&dir, &p, pos, KF_PTR_INT(int, e), 0, -48);
             fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 1536, e->model_slot);
             if (fx) {
                 fx->attack_delay = 3;

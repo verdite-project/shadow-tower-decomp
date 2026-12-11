@@ -6,6 +6,7 @@
 #include <kf/lib/null.h>
 #include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
+#include <kf/lib/offsetof.h>
 #include <game/cd/cd.h>
 #include <game/core/data.h>
 #include <game/menu/menu.h>
@@ -243,7 +244,7 @@ void menu_options_run(void) {
             }
 
             if (pad_state.pressed_repeat & PAD_BUTTON_RIGHT) {
-                u8 *option = &game_settings.sfx_volume;
+                u8 *option = (u8 *)&game_settings + offsetof(GameSettings, sfx_volume);
 
                 play_cursor_sound();
                 pad_state.pressed_repeat = 0;
@@ -257,7 +258,7 @@ void menu_options_run(void) {
             }
 
             if (pad_state.pressed_repeat & PAD_BUTTON_LEFT) {
-                u8 *option = &game_settings.sfx_volume;
+                u8 *option = (u8 *)&game_settings + offsetof(GameSettings, sfx_volume);
 
                 play_cursor_sound();
                 pad_state.pressed_repeat = 0;

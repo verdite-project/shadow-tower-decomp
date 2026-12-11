@@ -23,6 +23,18 @@ small_data = 8
 aspsx_version = "2.79"
 cc1_flags = []
 
+# The default without GCC's builtins: an object that declares a LIBC function
+# with its own prototype so that each call stays a call (ST.EXE's XA stream
+# start copies 4-byte CdlLOCs with memcpy). With the builtin present that
+# prototype draws a "conflicting types for built-in function" warning.
+[profiles.probe-gcc272cdk-o2-g0-no-builtin]
+language = "c"
+compiler = "gcc272cdk-native"
+optimization = "O2"
+small_data = 0
+aspsx_version = "2.79"
+cc1_flags = ["-fno-builtin"]
+
 # Add one [[unit]] per reconstructed source, in linked (ascending address) order per image.
 
 [[unit]]
@@ -405,7 +417,7 @@ profile = "probe-gcc272cdk-o2-g0"
 unit = "st.xa"
 image = "ST.EXE"
 source = "src/game/sound/xa.c"
-profile = "probe-gcc272cdk-o2-g0"
+profile = "probe-gcc272cdk-o2-g0-no-builtin"
 
 [[unit]]
 unit = "st.xa_talk"
