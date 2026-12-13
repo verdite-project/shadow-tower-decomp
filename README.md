@@ -3,8 +3,7 @@
 Binary-matching decompilation of Shadow Tower for the PlayStation, North American
 release `SLUS-00863`.
 
-Original project contributions are dedicated to the public domain under
-[CC0 1.0 Universal](LICENSE), to the extent of the contributors' rights.
+Original project contributions are licensed under the [MIT License](LICENSE).
 This does not grant rights to FromSoftware's game or Sony/Psy-Q material.
 No game data is included: supply your own disc image. The Nix environment
 downloads Sony's Runtime Library 4.2 and the Psy-Q 4.x tools separately; see
