@@ -76,4 +76,27 @@
  */
 #define KF_PORT_HOOK(name, args...)
 
+/*
+ * A point where a port may take over a whole function:
+ * KF_PORT_TAKE_OVER(name, args...), at the top of an int function's body,
+ * lets the port run its own version of the function in place of the
+ * game's. A port's copy of this header maps it to a call of its own
+ * function (port_take_over_<name>) that reports whether it took over and,
+ * if it did, the value the function returns, which it then returns at
+ * once; when the port does not take over, the game's body runs as it is.
+ * The retail build expands it to nothing.
+ *
+ * card_screen(arg), at the top of card_screen_run, is the one site: a port
+ * that keeps its saves in files of its own shows its own load and save
+ * screens there, in normal play, and returns what the game's screen would
+ * (1 after a load or a save, 0 when the player backs out; a save also sets
+ * viewer.save_point and viewer.card_screen_done as card_save_game and the
+ * screen's end do). Each caller already does its own work after a 1 or a
+ * 0, so the one site covers the title's CONTINUE, the save point, the save
+ * prompt, the pause menu's LOAD DATA and the game over's load. A port that
+ * leaves it alone, or does not take over (replays, tests, a memory card in
+ * use), runs the memory card screen as the PlayStation does.
+ */
+#define KF_PORT_TAKE_OVER(name, args...)
+
 #endif

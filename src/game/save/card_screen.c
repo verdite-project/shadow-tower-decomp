@@ -7,6 +7,7 @@
 #include <kf/lib/abi.h>
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <game/core/memory.h>
 #include <game/core/data.h>
@@ -32,6 +33,7 @@ int card_screen_run(int arg) {
     int result;
     u8 *buf;
 
+    KF_PORT_TAKE_OVER(card_screen, arg);
     sp->state.half[0] = 0;
     sp->state.half[1] = 0;
     sp->show_backdrop = arg;
