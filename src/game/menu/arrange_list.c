@@ -6,6 +6,7 @@
  * PAD come from <game/menu/equip_arrange_local.h>.
  * Part of ST.EXE object st.menu_equip_arrange (config/units.toml lists its sources).
  */
+#include <kf/lib/abi.h>
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
@@ -559,8 +560,9 @@ ADDRESS(0x80067580, 0x74)
 void menu_arrange_list_close(void) {
     MenuScratch *sp = MENU_SCRATCH;
 
-    while (cd_queue_busy())
-        ;
+    while (cd_queue_busy()) {
+        KF_BUSY_WAIT();
+    }
 
     menu_load_main_messages();
     mem_free(sp->state.grid.hand_ids);

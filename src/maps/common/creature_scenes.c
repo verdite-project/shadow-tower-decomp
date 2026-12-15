@@ -4,6 +4,7 @@
  * are FDAT_002.BIN's addresses; the other overlays bind by name.
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
@@ -241,6 +242,7 @@ void creature_finish_fade_in(Creature *e) {
 
     do {
         anim_get_file(e->model_slot + MODEL_SLOT_CREATURES, &file);
+        KF_PORT_HOOK(creature_model_wait, file);
     } while (file == NULL);
 
     while (1) {
