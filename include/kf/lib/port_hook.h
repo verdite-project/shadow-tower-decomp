@@ -50,6 +50,13 @@
  * no floor, so walking back drives it ever lower; a port may hold it at 0.
  * A port that leaves them alone changes nothing.
  *
+ * creature_model_wait(file), in creature_finish_fade_in's wait for a
+ * creature's model (src/maps/common/creature_scenes.c), runs on each pass
+ * with the file found, NULL while it loads. The PS1's CD interrupts finish
+ * the load under the loop; a port without interrupts must let time pass
+ * here while file is NULL, or the loop never ends. It is a hook and not
+ * KF_BUSY_WAIT (kf/lib/abi.h) so that a model already loaded costs no time.
+ *
  * menu_focus(screen, id) marks what a menu screen shows in focus as it is
  * drawn (the equipment, shop, arrange, equip info, item use, attribute point
  * and creature book screens): `screen` is one of the port's PORT_FOCUS_*
