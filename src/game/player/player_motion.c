@@ -365,6 +365,7 @@ void player_update_look(void) {
         }
     }
 
+    KF_PORT_HOOK(player_turn_speed);
     viewer.view_rot.vy = (viewer.view_rot.vy + viewer.yaw_speed) & 0xfff;
     if (pad_state.held & pad_state.buttons[PAD_ACTION_LOOK_UP]) {
         if (pad_state.held & pad_state.buttons[PAD_ACTION_LOOK_DOWN]) {
@@ -414,6 +415,7 @@ void player_update_look(void) {
         }
     }
 
+    KF_PORT_HOOK(player_look_speed);
     if (viewer.pitch_speed > 0) {
         viewer.view_rot.vx = (viewer.view_rot.vx + viewer.pitch_speed) & 0xfff;
         if (angle_signed_greater(viewer.view_rot.vx, 700)) {
@@ -496,6 +498,7 @@ void player_update_walk(void) {
         }
     }
 
+    KF_PORT_HOOK(player_walk_velocity);
     gte_ldlvl(&viewer.walk_velocity);
     gte_sqr0();
     gte_stlvnl(&sq);

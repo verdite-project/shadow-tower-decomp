@@ -20,6 +20,13 @@
  * flipped by L1 and R1 (the area list, a creature's entry), so that a port's
  * keyboard can flip them with its left and right keys too.
  *
+ * player_turn_speed, player_look_speed and player_walk_velocity are input
+ * hooks too, for a controller's analog sticks: each runs once the held
+ * buttons have moved a speed (viewer.yaw_speed and viewer.pitch_speed in
+ * player_update_look, viewer.walk_velocity in player_update_walk) and
+ * before the speed is used, so that a port can set it to the stick's share
+ * of the game's own top speed. With the sticks at rest they change nothing.
+ *
  * menu_screen(screen) marks the menu screen being drawn, at the start of
  * each screen's per-frame draw function (the pause menu and its pages, the
  * equipment, equip info, arrange, creature book, shop, memory card and
