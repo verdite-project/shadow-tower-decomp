@@ -880,7 +880,7 @@ void player_cast_magic(u8 magic, u8 hand) {
         return;
     }
 
-    KF_PORT_HOOK(magic_cast, magic, hand);
+    KF_PORT_HOOK(magic_cast, magic, &cost);
     viewer.mp -= cost;
     viewer.shot_magic[hand] = magic;
     switch (magic) {
