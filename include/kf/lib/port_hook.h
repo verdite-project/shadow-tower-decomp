@@ -84,6 +84,15 @@
  * (the weapon gauge's refill step in player_update_hand_action) may add the
  * FOCUS and SPEED parts that the integer division leaves at 0.
  *
+ * The mods' hooks tell a port's scripts what happens, and with a mod that
+ * asks for it may change a number before the game uses it: player_hurt(&n)
+ * (player_take_damage, and an effect that drains the player) and
+ * creature_hurt(e, kind, &damage) (creature_take_damage, `kind` 1 for magic)
+ * the hit points about to be lost; item_used(id, &result) (item_use, not for
+ * the keys) whether the item is used up. creature_spawned(e),
+ * creature_killed(e) and creature_gone(e) follow a creature,
+ * item_picked_up(id) and magic_cast(magic, hand) only observe.
+ *
  * The GNU spelling `args...` is used because the retail preprocessors (GCC
  * 2.5.7 to 2.7.2) do not accept C99's `...`/__VA_ARGS__; a call with only the
  * name, KF_PORT_HOOK(frame_begin), is fine.

@@ -5,6 +5,7 @@
  * ST.EXE object st.effect_update.
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -1134,6 +1135,7 @@ wound:
         } else {
             s16 left = viewer.hp;
 
+            KF_PORT_HOOK(player_hurt, &n);
             left -= n;
             if (left <= 0) {
                 left = 0;

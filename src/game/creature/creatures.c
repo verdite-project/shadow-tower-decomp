@@ -4,6 +4,7 @@
  * helpers 0x8004da2c..0x8004de24 lie just before it and may share its file).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <kf/lib/abi.h>
@@ -81,12 +82,15 @@ int creature_take_damage(Creature *e, int kind, int power, u16 *levels, int crit
         dmg <<= 1;
     }
 
+    KF_PORT_HOOK(creature_hurt, e, kind, &dmg);
+
     found = 0;
     e->status.bytes[2] &= 0xca;
     index = 0;
     if (dmg >= e->hp) {
         if (e->status.bytes[3] != 3) {
             e->state = CREATURE_STATE_DYING;
+            KF_PORT_HOOK(creature_killed, e);
             creature_roll_drops(e);
             creature_award_kill_bonuses(e);
             game_progress.creature_kind_bits[1][t->kind >> 5] |= 1 << (t->kind & 0x1f);

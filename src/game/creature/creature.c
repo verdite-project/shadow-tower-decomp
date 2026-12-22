@@ -3,6 +3,7 @@
  * 0x8004af24 follow in the next band and may share its file).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -99,6 +100,7 @@ void creature_despawn(Creature *e) {
     }
 
     e->state = CREATURE_STATE_GONE;
+    KF_PORT_HOOK(creature_gone, e);
     vis_table_a.unk612C -= r->unk12;
     vis_table_a.spawn_cost_total -= e->spawn_cost;
     creature_return_home(e);
@@ -112,6 +114,8 @@ void creature_spawn(Creature *e, CreatureType *r) {
     if (r->unk00 == 2) {
         e->visibility = 2;
     }
+
+    KF_PORT_HOOK(creature_spawned, e);
 }
 
 ADDRESS(0x8004af7c, 0x60)

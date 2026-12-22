@@ -4,6 +4,7 @@
  * item handler (WIP module).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
@@ -296,6 +297,7 @@ void item_use(int id) {
     }
 
 used:
+    KF_PORT_HOOK(item_used, id, &USE_RESULT);
     if (USE_RESULT == 1) {
         item_take(id);
     }

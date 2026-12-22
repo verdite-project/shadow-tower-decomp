@@ -5,6 +5,7 @@
  * Part of ST.EXE object st.player (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <kf/lib/abi.h>
 #include <kf/lib/null.h>
@@ -93,6 +94,7 @@ void player_take_damage(int damage, int flags, long *from) {
     int shake_amount;
     short time;
 
+    KF_PORT_HOOK(player_hurt, &damage);
     if (viewer.state == VIEWER_STATE_DYING || damage == 0) {
         return;
     }
