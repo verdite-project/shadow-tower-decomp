@@ -245,6 +245,7 @@ void creature_set_script_by_id(Creature *e, u8 id) {
 ADDRESS(0x8004b270, 0x44)
 void creature_end_script(void) {
     vis_table_a.current->script_state = 255;
+    KF_PORT_HOOK(creature_choosing, vis_table_a.current);
     area_state.hooks->creature_pick_move();
 }
 

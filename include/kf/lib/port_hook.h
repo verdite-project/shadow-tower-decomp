@@ -89,9 +89,10 @@
  * (player_take_damage, and an effect that drains the player) and
  * creature_hurt(e, kind, &damage) (creature_take_damage, `kind` 1 for magic)
  * the hit points about to be lost; item_used(id, &result) (item_use, not for
- * the keys) whether the item is used up. creature_spawned(e),
- * creature_killed(e) and creature_gone(e) follow a creature,
- * item_picked_up(id) and magic_cast(magic, hand) only observe.
+ * the keys) whether the item is used up. creature_spawned(e) and
+ * creature_gone(e) follow a creature, item_picked_up(id) and magic_cast(magic, hand) only observe.
+ * creature_choosing(e), before an active creature's creature_pick_move, may
+ * start one of its scripts, which pick_move then leaves alone.
  *
  * The GNU spelling `args...` is used because the retail preprocessors (GCC
  * 2.5.7 to 2.7.2) do not accept C99's `...`/__VA_ARGS__; a call with only the

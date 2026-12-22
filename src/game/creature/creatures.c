@@ -90,7 +90,6 @@ int creature_take_damage(Creature *e, int kind, int power, u16 *levels, int crit
     if (dmg >= e->hp) {
         if (e->status.bytes[3] != 3) {
             e->state = CREATURE_STATE_DYING;
-            KF_PORT_HOOK(creature_killed, e);
             creature_roll_drops(e);
             creature_award_kill_bonuses(e);
             game_progress.creature_kind_bits[1][t->kind >> 5] |= 1 << (t->kind & 0x1f);
@@ -282,6 +281,7 @@ void creatures_update(void) {
 
             if (e->state == CREATURE_STATE_ACTIVE) {
                 if ((vis_table_a.frame & 3) == (vis_table_a.active_count & 3)) {
+                    KF_PORT_HOOK(creature_choosing, e);
                     area_state.hooks->creature_pick_move();
                 }
 
