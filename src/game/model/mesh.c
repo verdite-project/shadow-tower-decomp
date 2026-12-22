@@ -42,6 +42,7 @@ void model_offset_textures(Model *model, DVECTOR *uv, DVECTOR *clut, u8 count) {
     TexPrim *t;
     int n, i;
 
+    KF_PORT_SKIP(model_offset_textures, model);
     n = count;
     if (n == 0) {
         n = model->parts_count;

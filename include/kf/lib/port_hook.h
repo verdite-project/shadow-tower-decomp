@@ -108,6 +108,9 @@
  * once; when the port does not take over, the game's body runs as it is.
  * The retail build expands it to nothing.
  *
+ * held_model(id, &model) (player_load_equipment_model) may give an item another
+ * model in the hand than its own number's.
+ *
  * creature_choice(e), in creature_pick_weighted_script, is where every area's
  * creatures choose what to do next: a port that starts one of e's scripts
  * itself returns 1, as the function does.
@@ -124,5 +127,12 @@
  * use), runs the memory card screen as the PlayStation does.
  */
 #define KF_PORT_TAKE_OVER(name, args...)
+
+/*
+ * KF_PORT_SKIP(name, args...), at the top of a void function's body: a port may
+ * do without the call. model_offset_textures(model) is the one site: a model
+ * whose textures the port keeps outside VRAM is not to be moved in it.
+ */
+#define KF_PORT_SKIP(name, args...)
 
 #endif

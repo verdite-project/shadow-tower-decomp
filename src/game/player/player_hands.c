@@ -124,6 +124,7 @@ void player_load_equipment_model(u16 id, u8 slot, u8 reload) {
     if (id != 0xffff) {
         item = &vis_table_c.types[id];
         model = item->model;
+        KF_PORT_HOOK(held_model, id, &model);
     } else {
         model = 255;
     }
