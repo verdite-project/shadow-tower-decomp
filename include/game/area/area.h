@@ -26,6 +26,14 @@ void image_stream_set_ready(StCdRequest *request);
 void area_reload_images(void);
 void game_load_common_data(void);
 
+/* (a port may give them more room, for maps that never were on the disc) */
+#ifndef AREA_COLLISION_BYTES
+#define AREA_COLLISION_BYTES 0x9800
+#endif
+#ifndef AREA_WORLD_BYTES
+#define AREA_WORLD_BYTES 0x20000
+#endif
+
 /* 0x800f2c88 (after the block heap) and 0x800fc488: the buffers
  * area_load_current_blocking puts in world_state.area_geometry[1] and [0]; WIP extents. */
 extern u_long area_collision_buffer[];

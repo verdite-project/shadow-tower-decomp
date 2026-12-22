@@ -17,6 +17,6 @@
 DATA(0x8009c888, 0x56400, ".bss")
 StBlock model_heap[0x56400 / sizeof(StBlock)];
 DATA(0x800f2c88, 0x9800, ".bss")
-u_long area_collision_buffer[0x9800 / 4];
+u_long area_collision_buffer[AREA_COLLISION_BYTES / 4];
 DATA(0x800fc488, 0x20000, ".bss")
-u_long area_world_buffer[0x20000 / 4];
+u_long area_world_buffer[AREA_WORLD_BYTES / 4];
