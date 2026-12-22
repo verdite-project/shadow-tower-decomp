@@ -281,7 +281,6 @@ void creatures_update(void) {
 
             if (e->state == CREATURE_STATE_ACTIVE) {
                 if ((vis_table_a.frame & 3) == (vis_table_a.active_count & 3)) {
-                    KF_PORT_HOOK(creature_choosing, e);
                     area_state.hooks->creature_pick_move();
                 }
 

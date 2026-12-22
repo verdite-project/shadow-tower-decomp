@@ -34,6 +34,7 @@ int creature_pick_weighted_script(void) {
     int pick;
     int i;
 
+    KF_PORT_TAKE_OVER(creature_choice, e);
     for (i = 0; i < limit; i++) {
         s = *p++;
         if (s == NULL) {

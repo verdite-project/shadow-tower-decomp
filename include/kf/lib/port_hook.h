@@ -91,8 +91,6 @@
  * the hit points about to be lost; item_used(id, &result) (item_use, not for
  * the keys) whether the item is used up. creature_spawned(e) and
  * creature_gone(e) follow a creature, item_picked_up(id) and magic_cast(magic, hand) only observe.
- * creature_choosing(e), before an active creature's creature_pick_move, may
- * start one of its scripts, which pick_move then leaves alone.
  *
  * The GNU spelling `args...` is used because the retail preprocessors (GCC
  * 2.5.7 to 2.7.2) do not accept C99's `...`/__VA_ARGS__; a call with only the
@@ -110,7 +108,11 @@
  * once; when the port does not take over, the game's body runs as it is.
  * The retail build expands it to nothing.
  *
- * card_screen(arg), at the top of card_screen_run, is the one site: a port
+ * creature_choice(e), in creature_pick_weighted_script, is where every area's
+ * creatures choose what to do next: a port that starts one of e's scripts
+ * itself returns 1, as the function does.
+ *
+ * card_screen(arg), at the top of card_screen_run, is the other site: a port
  * that keeps its saves in files of its own shows its own load and save
  * screens there, in normal play, and returns what the game's screen would
  * (1 after a load or a save, 0 when the player backs out; a save also sets
