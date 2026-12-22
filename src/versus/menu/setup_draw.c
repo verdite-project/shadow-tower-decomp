@@ -4,6 +4,7 @@
  * (src/game/menu/creature_book_draw.c).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -132,6 +133,7 @@ void menu_vs_setup_draw(int page) {
         break;
     }
 
+    KF_PORT_HOOK(vs_setup_draw);
     menu_vs_setup_draw_options();
     ui_draw_panel(24, 16, 592, 208);
     menu_draw_background();

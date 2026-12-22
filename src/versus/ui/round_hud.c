@@ -10,6 +10,7 @@
  * texture step are $gp-relative.
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <kf/lib/countof.h>
 #include <sys/types.h>
@@ -262,6 +263,7 @@ void hud_draw_clock(int time) {
                     -128 - warn * 16 - frame * (8 - warn));
         }
 
+        KF_PORT_HOOK(vs_clock_digit, p, i, 0);
         addPrim(&vs_gfx_state.ot_cur[3], p);
     }
 }
@@ -406,6 +408,7 @@ void hud_draw_clock_value(int value, int level) {
     int i;
     int digit;
 
+    KF_PORT_HOOK(vs_clock_value, &value);
     if (level > 16) {
         level = 16;
     }
@@ -445,6 +448,7 @@ void hud_draw_clock_value(int value, int level) {
         p->clut = 32290;
         p->tpage = 61;
         setRGB0(p, level * 8, level * 8, level * 8);
+        KF_PORT_HOOK(vs_clock_digit, p, i, 1);
         addPrim(&vs_gfx_state.ot_cur[3], p);
     }
 }
@@ -879,6 +883,7 @@ int round_draw_opening(int frame) {
             gte_rtpt();
             gte_stsxy01(&v[30], &v[31]);
             gte_stsz3(&v[30].vz, &v[31].vz, &sz);
+            KF_PORT_HOOK(vs_prims_begin);
             for (i = 0; i < 16; i++) {
                 p = (POLY_G4 *)vs_gfx_state.packet->cur;
                 vs_gfx_state.packet->cur = (u_long *)(p + 1);
@@ -924,6 +929,8 @@ int round_draw_opening(int frame) {
                 addPrim(vs_gfx_state.ot_cur + z, p);
                 RING_MODE(z);
             }
+
+            KF_PORT_HOOK(vs_ring, n, r, open, frame > 45, v, ring, fade);
         }
     }
 
@@ -971,6 +978,7 @@ int round_draw_opening(int frame) {
             }
 
             addPrim(vs_gfx_state.ot_cur + 4091, q);
+            KF_PORT_HOOK(vs_ground_quad, i, r, q, 4091);
         }
     }
 

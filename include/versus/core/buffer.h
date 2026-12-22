@@ -12,7 +12,11 @@
 #include <versus/save/card.h>
 #include <versus/core/data.h>
 
-#define VS_BANK_BODY_SIZE 0x4e0e8
+/* A bank's body is loaded over its fighter (fighters_load_round reads it to the
+ * VsFighter's start, sound_bank_open sends it from there), so the two halves
+ * are the fighters': 0x4e0e8 bytes on the PS1 (VsFighterSize), more where a
+ * port's pointers are wider. */
+#define VS_BANK_BODY_SIZE sizeof(VsFighter)
 
 typedef union {
     StSaveData save; /* card_load_game's card read */

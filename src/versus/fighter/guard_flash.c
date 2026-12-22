@@ -2,6 +2,7 @@
  * VS.EXE: the guard flash (WIP module).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -243,6 +244,7 @@ void fighter_draw_guard_flash(int id) {
     sp->header = MODEL_PARTS(guard_flash_model);
     sp->local_vertices = guard_flash_model + MODEL_HEADER_SIZE + sp->header->vertices;
     PROJECT(sp, out, in, n);
+    KF_PORT_HOOK(vs_prims_begin);
     for (i = 1; i < 16; i++) {
         FLASH_G3(sp, 0, i, i + 1, c[0], c[1]);
         FLASH_G4(sp, i, i + 1, i + 16, i + 17, c[1], c[2]);
@@ -252,4 +254,5 @@ void fighter_draw_guard_flash(int id) {
     FLASH_G3(sp, 0, 16, 1, c[0], c[1]);
     FLASH_G4(sp, 16, 1, 32, 17, c[1], c[2]);
     FLASH_G4(sp, 32, 17, 48, 33, c[2], c[3]);
+    KF_PORT_HOOK(vs_guard_flash, id, c);
 }

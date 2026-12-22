@@ -6,6 +6,7 @@
  * Part of VS.EXE object vs.main (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <kf/lib/countof.h>
 #include <kf/lib/memory_layout.h>
@@ -377,12 +378,14 @@ void round_draw_frame(void) {
     vs_gfx_state.unk8338[2] = 0;
     vs_gfx_state.unk8338[3] = 0;
     vs_gfx_state.unk8338[4] = 0;
+    KF_PORT_HOOK(vs_frame_begin);
     anim_sets_retire();
     anim_slots_retire();
     if (round_phase == 0 && round_draw_opening(round_timer++)) {
         fight_banner = 3;
         round_phase = 1;
         round_timer = vs_pad_state.vsync_count + 1800;
+        KF_PORT_HOOK(vs_round_time, &round_timer);
         screen_start_frame = vs_pad_state.vsync_count;
         while (!CdRead2(CdlModeSpeed | CdlModeRT | CdlModeSF))
             ;
@@ -604,6 +607,7 @@ menu:
     if (round_phase != 0) {
         for (i = 0; i < ARRAY_COUNT(shared_buffer.fighter); i++) {
             current_fighter = &shared_buffer.fighter[i];
+            KF_PORT_HOOK(vs_fighter_draw, i);
             switch (current_fighter->model_kind) {
             case 1:
                 fighter_draw_skeletal();
@@ -614,6 +618,7 @@ menu:
                 break;
             }
 
+            KF_PORT_HOOK(vs_fighter_drawn, i);
             if (current_fighter->guard_flash) {
                 fighter_draw_guard_flash(i);
                 current_fighter->guard_flash--;
@@ -676,6 +681,7 @@ menu:
     FntFlush(-1);
     PutDispEnv(&vs_gfx_state.disp[vs_gfx_state.frame]);
     PutDrawEnv(&vs_gfx_state.draw[vs_gfx_state.frame]);
+    KF_PORT_HOOK(vs_frame_draw);
     DrawOTag(vs_gfx_state.ot_cur + VS_OT_LENGTH - 1);
     anim_sets_free_idle();
     anim_slots_free_idle();
@@ -725,6 +731,7 @@ void round_play(void) {
     int ko;
     int side;
 
+    KF_PORT_HOOK(vs_round_start);
     camera_speed = 100;
     round_phase = PHASE_START;
     round_timer = 0;
@@ -736,6 +743,7 @@ void round_play(void) {
 
     DAT_80063310 = 0;
     fighters_load_round();
+    KF_PORT_HOOK(vs_fighters_loaded);
     effects_clear();
     sparks_clear_all();
     vs_gfx_state.camera_pos.vy = -14000;
@@ -756,6 +764,7 @@ void round_play(void) {
             choice = 0;
             choice_slider = 0;
             for (;;) {
+                KF_PORT_HOOK(vs_choice_frame, &choice);
                 if ((vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed) & PAD_BUTTON_UP) {
                     choice = 0;
                 }
@@ -891,8 +900,10 @@ void round_play(void) {
 
         effects_run();
         if (round_phase != PHASE_START && round_phase != PHASE_PAUSE) {
+            KF_PORT_HOOK(vs_fight_frame);
             fighter_update(round_timer & 1);
             fighter_update(1 - (round_timer & 1));
+            KF_PORT_HOOK(vs_fight_frame_end);
             fighters_push_apart();
         }
 
@@ -1015,6 +1026,7 @@ void match_end_screen_run(void) {
         vs_pad_state.pads[0].pressed = 0;
         vs_pad_state.pads[1].pressed = 0;
         for (;;) {
+            KF_PORT_HOOK(vs_choice_frame, &choice);
             bits = vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed;
             if (bits & 0x10) {
                 choice = 0;

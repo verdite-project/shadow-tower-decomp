@@ -9,6 +9,7 @@
  * Part of VS.EXE object vs.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <kf/lib/countof.h>
@@ -136,6 +137,7 @@ int menu_vs_setup_run(void) {
     pad_clear_input();
     sp->font_mode = MENU_FONT_HIGH_RES;
     for (;;) {
+        KF_PORT_HOOK(vs_setup_frame);
         if (sp->mode == 0) {
             if (PRESSED & PAD_BUTTON_CROSS) {
                 switch (sp->main_row) {
@@ -711,6 +713,7 @@ void menu_creature_select_loop(VsMenuScratch *sp, int player) {
         }
 
         top = sp->scroll;
+        KF_PORT_HOOK(vs_creature_frame, player, edit.holding);
         if (sp->mode == 1) {
             int cursor = sp->cursor;
 
