@@ -109,7 +109,8 @@
  * The retail build expands it to nothing.
  *
  * held_model(id, &model) (player_load_equipment_model) may give an item another
- * model in the hand than its own number's.
+ * model in the hand than its own number's; held_model_read(id, file, room)
+ * (the same) may change that model's file, which was just read.
  *
  * creature_choice(e), in creature_pick_weighted_script, is where every area's
  * creatures choose what to do next: a port that starts one of e's scripts

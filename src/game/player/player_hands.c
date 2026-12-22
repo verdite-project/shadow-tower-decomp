@@ -156,6 +156,7 @@ void player_load_equipment_model(u16 id, u8 slot, u8 reload) {
             anim_register(pair + 32, viewer.slot_model_files[pair]);
         } else {
             cd_read_member(ARCHIVE_FDAT, model * 4 + 484, (u_long *)viewer.slot_model_files[slot]);
+            KF_PORT_HOOK(held_model_read, id, viewer.slot_model_files[slot], sizeof(equipment_model_buffers[0]));
             anim_register(slot + 32, viewer.slot_model_files[slot]);
             model_offset_textures((Model *)sp->model, &pix[slot], &clut[slot], 1);
         }
