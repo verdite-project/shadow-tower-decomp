@@ -5,6 +5,7 @@
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -337,6 +338,7 @@ void hud_draw_records(u8 first) {
     CVECTOR color = { 96, 96, 96, 0 };
     StHudSprite *rec;
 
+    KF_PORT_SKIP(hud_records);
     for (rec = &hud_sprites[first]; rec->flags != HUD_END; rec++) {
         if (rec->flags & 1) {
             if (rec->flags & 4) {

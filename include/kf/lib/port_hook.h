@@ -97,6 +97,9 @@
  * and move the player; player_vertical_speed (player_update_motion, after its
  * step of viewer.vertical_speed) may set it.
  *
+ * KF_PORT_SKIP(hud_records) in hud_draw_records: a mod has the game's HUD
+ * hidden, and shows its own.
+ *
  * The GNU spelling `args...` is used because the retail preprocessors (GCC
  * 2.5.7 to 2.7.2) do not accept C99's `...`/__VA_ARGS__; a call with only the
  * name, KF_PORT_HOOK(frame_begin), is fine.
