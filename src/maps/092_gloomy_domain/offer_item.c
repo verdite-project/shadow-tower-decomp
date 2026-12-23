@@ -44,7 +44,7 @@ void map_offer_item_at_player(void) {
     item->state = GROUND_ITEM_RESTING;
     item->depth_bias -= 3;
     for (;;) {
-        anim_get_file(kind->model + MODEL_SLOT_ITEMS, &file);
+        anim_get_file(ITEM_MODEL(kind) + MODEL_SLOT_ITEMS, &file);
         if (file != NULL) {
             break;
         }

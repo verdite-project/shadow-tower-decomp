@@ -5,6 +5,7 @@
  * data threshold, and ASPSX still forms their addresses with lui/addiu.
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <psyq/kernel.h>
@@ -255,6 +256,7 @@ void cd_archive_open(u16 archive, char *name) {
     source = header.sectors;
     a->sectors = sectors;
     copy_halfwords(sectors, source, count);
+    KF_PORT_HOOK(archive_opened, archive, name);
 }
 
 ADDRESS(0x80016374, 0xe0)

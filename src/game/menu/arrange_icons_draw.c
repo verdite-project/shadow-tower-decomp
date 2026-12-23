@@ -8,6 +8,7 @@
 #include <kf/lib/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
+#include <game/cd/archives.h>
 #include <game/gfx/gfx.h>
 #include <game/world/vis.h>
 #include <game/menu/menu.h>
@@ -180,8 +181,8 @@ void menu_arrange_icons_draw_caption(void) {
     KF_PORT_HOOK(menu_focus, PORT_FOCUS_ARRANGE, id);
     sp->style[0].cd |= 0x80;
     if (id != -1) {
-        ui_draw_text(ITEM_NAME(sp->state.grid.messages, id),
-                18, 202, &sp->style[0]);
+        ui_draw_text(ITEM_NAME(sp->state.grid.messages, STAT_ITEM_NAMES_HIGH_RES, id), 18, 202,
+                &sp->style[0]);
     }
 
     sp->style[0].cd &= 0x7f;

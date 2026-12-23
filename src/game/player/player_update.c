@@ -488,7 +488,7 @@ void player_update(void) {
                         item_use(ids[viewer.quick_item_index]);
                         if (game_progress.item_use_result == 1) {
                             play_confirm_sound();
-                            if (ids[viewer.quick_item_index] == ITEM_DIVINE_SYMBOL) {
+                            if (ITEM_LIKE(ids[viewer.quick_item_index]) == ITEM_DIVINE_SYMBOL) {
                                 player_compute_derived_stats(0);
                             }
 

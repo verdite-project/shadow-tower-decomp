@@ -214,7 +214,7 @@ void game_load_start_file(void) {
     mem_free(buf);
     if (all_items) {
         for (i = 0; i < ITEM_LIMIT; i++) {
-            if (vis_table_c.types[i].model != 0xff) {
+            if (ITEM_MODEL(&vis_table_c.types[i]) != 0xff) {
                 inventory.counts[i].count++;
             }
 

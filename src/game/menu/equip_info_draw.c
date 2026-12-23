@@ -12,6 +12,7 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
+#include <game/cd/archives.h>
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
 #include <game/world/vis.h>
@@ -110,10 +111,10 @@ void menu_equip_info_draw_slots(void) {
         if (i == 2) {
             mode = 48;
         } else if ((i == 3 && KF_PAST_END_RECORD(vis_table_c.types,
-                                      viewer.equipment[EQUIP_SLOT_LEFT_HAND], 314)
+                                      viewer.equipment[EQUIP_SLOT_LEFT_HAND], ITEM_LIMIT)
                                               .category == 9) ||
                    (i == 4 && KF_PAST_END_RECORD(vis_table_c.types,
-                                      viewer.equipment[EQUIP_SLOT_LEFT_RESERVE], 314)
+                                      viewer.equipment[EQUIP_SLOT_LEFT_RESERVE], ITEM_LIMIT)
                                               .category == 9)) {
             mode = 48;
         } else {
@@ -399,10 +400,11 @@ void menu_equip_info_draw_item(void) {
     }
 
     sp->style[0].cd |= 0x80;
-    ui_draw_text(ITEM_NAME(sp->item_messages, sp->choice_id), 14,
-            136, &sp->style[0]);
+    ui_draw_text(ITEM_NAME(sp->item_messages, STAT_ITEM_NAMES_HIGH_RES, sp->choice_id), 14, 136,
+            &sp->style[0]);
     sp->style[0].cd &= 0x7f;
     ui_draw_cell_grid(&pos, &sp->state.vram[0], &sp->state.vram[1], &sp->style[0], 983044);
+    KF_PORT_HOOK(equip_info_words, sp->choice_id);
     if (vis_table_c.types[sp->choice_id].weight) {
         menu_figure_whole = vis_table_c.types[sp->choice_id].weight * 100 / 454;
         menu_figure_tenths = vis_table_c.types[sp->choice_id].weight * 1000 / 454;

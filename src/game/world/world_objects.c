@@ -406,9 +406,9 @@ void world_draw_ground_items(void) {
     StAnimFile *model;
     int i;
 
-    sp->model_needed_cur = sp->model_needed;
+    sp->model_needed_cur = ITEM_MODEL_FLAGS(sp);
     sp->unkF4 = sp->unk244;
-    fill_words(sp->model_needed, 0, 32);
+    fill_words(ITEM_MODEL_FLAGS(sp), 0, MODEL_ITEM_SLOTS / 4);
     i = vis_table_c.count;
     sp->clut_base = 0;
     while (--i != -1) {
@@ -432,8 +432,8 @@ void world_draw_ground_items(void) {
         {
             SVECTOR scale = { 4096, 4096, 4096 };
 
-            sp->model_needed[r->model] = 1;
-            anim_get_file(r->model + MODEL_SLOT_ITEMS, &model);
+            ITEM_MODEL_FLAGS(sp)[ITEM_MODEL(r)] = 1;
+            anim_get_file(ITEM_MODEL(r) + MODEL_SLOT_ITEMS, &model);
             if (model == NULL) {
                 continue;
             }
@@ -447,8 +447,9 @@ void world_draw_ground_items(void) {
                 sp->ot = world_state.ot_cur + e->depth_bias;
                 sp->near_z = 4 - e->depth_bias;
                 sp->far_z = 4096 - e->depth_bias;
-                model_draw(0, r->model + MODEL_SLOT_ITEMS, &e->position, &sp->model_rot, &scale,
-                        &e->anim_slot, &world_state.view_matrix, 128, 0, 0, 4096, e->draw_flags, 0);
+                model_draw(0, ITEM_MODEL(r) + MODEL_SLOT_ITEMS, &e->position, &sp->model_rot,
+                        &scale, &e->anim_slot, &world_state.view_matrix, 128, 0, 0, 4096,
+                        e->draw_flags, 0);
                 sp->model_rot.vx = sp->model_rot.vy = sp->model_rot.vz = 0;
                 sp->ot = world_state.ot_cur + e->depth_bias;
                 sp->near_z = 4 - e->depth_bias;
@@ -458,23 +459,24 @@ void world_draw_ground_items(void) {
                     RotMatrixX(e->rotation.vx, &m);
                 }
 
-                model_draw(0, r->model + MODEL_SLOT_ITEMS, &e->position, &sp->model_rot, &scale,
-                        &e->anim_slot, &m, 129, 0, 0, 4096, e->draw_flags, 0);
+                model_draw(0, ITEM_MODEL(r) + MODEL_SLOT_ITEMS, &e->position, &sp->model_rot,
+                        &scale, &e->anim_slot, &m, 129, 0, 0, 4096, e->draw_flags, 0);
             } else {
                 sp->ot = world_state.ot_cur + e->depth_bias;
                 sp->near_z = 4 - e->depth_bias;
                 sp->far_z = 4096 - e->depth_bias;
-                model_draw(0, r->model + MODEL_SLOT_ITEMS, &e->position, &sp->model_rot, &scale,
-                        &e->anim_slot, &world_state.view_matrix, 128, 0, 0, 4096, e->draw_flags, 0);
+                model_draw(0, ITEM_MODEL(r) + MODEL_SLOT_ITEMS, &e->position, &sp->model_rot,
+                        &scale, &e->anim_slot, &world_state.view_matrix, 128, 0, 0, 4096,
+                        e->draw_flags, 0);
             }
         }
     }
 
     if (area_state.skip_model_sync == 0) {
-        item_models_sync(ARCHIVE_ITEM, 0, MODEL_SLOT_ITEMS, 128);
+        item_models_sync(ARCHIVE_ITEM, 0, MODEL_SLOT_ITEMS, MODEL_ITEM_SLOTS);
     }
 
-    sp->model_needed_cur = &sp->model_needed[128];
+    sp->model_needed_cur = &ITEM_MODEL_FLAGS(sp)[MODEL_ITEM_SLOTS];
 }
 
 ADDRESS(0x800255f0, 0x634)

@@ -180,7 +180,8 @@ void menu_equip_info_run(void) {
         } else if (vis_table_c.types[i].category == 10) {
             sp->category_lists[1][sp->category_counts[1]++] = i;
         } else if (vis_table_c.types[i].category == 20 || vis_table_c.types[i].category == 30) {
-            if (i == ITEM_CUNES || i == 310 || i == 311 || i == 312 || i == 313) {
+            if (ITEM_LIKE(i) == ITEM_CUNES || ITEM_LIKE(i) == 310 || ITEM_LIKE(i) == 311 ||
+                    ITEM_LIKE(i) == 312 || ITEM_LIKE(i) == 313) {
                 continue;
             }
 
@@ -496,11 +497,11 @@ void menu_equip_info_run(void) {
                     sp->tex_pos.vx = 640;
                     sp->tex_pos.vy = 0;
                     if (sp->cursor == 6) {
-                        sp->ring_magic = sp->ring_magic_bits +
-                                         (viewer.equipment[EQUIP_SLOT_RIGHT_RING] - 196);
+                        sp->ring_magic = ITEM_RING_BITS(
+                                sp->ring_magic_bits, viewer.equipment[EQUIP_SLOT_RIGHT_RING]);
                     } else {
-                        sp->ring_magic = sp->ring_magic_bits +
-                                         (viewer.equipment[EQUIP_SLOT_LEFT_RING] - 196);
+                        sp->ring_magic = ITEM_RING_BITS(
+                                sp->ring_magic_bits, viewer.equipment[EQUIP_SLOT_LEFT_RING]);
                     }
 
                     cd_read_member(ARCHIVE_EQUIP, 975, CD_BUFFER);
@@ -525,7 +526,7 @@ void menu_equip_info_run(void) {
                         file = base;
                     } else {
                         sp->choice_id = sp->choices[sel];
-                        file = sp->choice_id + offset;
+                        file = ITEM_EQUIP_PICTURE(sp->choice_id, offset);
                     }
 
                     cd_read_member(ARCHIVE_EQUIP, file * 3, CD_BUFFER);
@@ -716,7 +717,7 @@ moved:
                     if (sp->choice_index == -1) {
                         file = base;
                     } else {
-                        file = sp->choice_id + offset;
+                        file = ITEM_EQUIP_PICTURE(sp->choice_id, offset);
                     }
 
                     cd_read_member(ARCHIVE_EQUIP, file * 3, CD_BUFFER);

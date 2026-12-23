@@ -675,7 +675,7 @@ phase3:
                 }
             }
 
-            for (i = 127; i != -1; i--) {
+            for (i = MODEL_ITEM_SLOTS - 1; i != -1; i--) {
                 if (world_state.model_files[MODEL_SLOT_ITEMS + i]) {
                     heap_free(world_state.model_files[MODEL_SLOT_ITEMS + i]);
                 }

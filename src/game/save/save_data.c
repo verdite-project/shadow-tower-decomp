@@ -3,6 +3,7 @@
  * hook (WIP module, 0x800562d4..0x8005738c).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -197,6 +198,7 @@ void save_pack_data(StSaveData *save, int fresh) {
     copy_halfwords(save->shop_ids, inventory.shop_ids, 14);
     *(StHalves7 *)save->shop_stock = *(StHalves7 *)inventory.shop_stock;
     copy_halfwords(save->buttons, pad_state.buttons, 12);
+    KF_PORT_HOOK(save_packed, save);
 }
 
 /* Restores the state save_pack_data saved. */
@@ -392,6 +394,7 @@ void save_unpack_data(StSaveData *save) {
     copy_halfwords(inventory.shop_ids, save->shop_ids, 14);
     *(StHalves7 *)inventory.shop_stock = *(StHalves7 *)save->shop_stock;
     copy_halfwords(pad_state.buttons, save->buttons, 12);
+    KF_PORT_HOOK(save_unpacked);
 }
 
 ADDRESS(0x8005735c, 0x30)

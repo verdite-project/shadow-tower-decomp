@@ -17,6 +17,7 @@
 #include <game/core/scratch.h>
 #include <game/world/world_ids.h>
 #include <game/item/item_ids.h>
+#include <game/model/model_slots.h>
 
 /* 0x801b5948: the source id list vis_collect_sources fills and the visible id
  * list vis_build_visible builds from it; vis_record_is_visible/vis_id_is_visible search the
@@ -561,7 +562,7 @@ typedef struct {
     u32 placed_bits[ITEM_PLACED_WORDS]; /* 0x0048: one bit per loaded id (ground_items_load) */
     u32 collected_bits[ITEM_COLLECTED_WORDS]; /* 0x0070: one bit per id (266 ids) */
     u8 model_slots
-            [128]; /* 0x0094: a slot per ItemType model, 0xff unassigned (item_model_slots_clear) */
+            [MODEL_ITEM_SLOTS]; /* 0x0094: a slot per ItemType model, 0xff unassigned (item_model_slots_clear) */
     s32 next_model_slot; /* 0x0114: the next slot to assign */
     ItemType types[ITEM_ROOM]; /* 0x0118 */
     GroundItem entries[64]; /* 0x3710 */

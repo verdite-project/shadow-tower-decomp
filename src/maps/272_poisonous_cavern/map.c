@@ -572,7 +572,7 @@ void map_take_equipment_raise_object(void) {
             goto item_placed;
         }
 
-        anim_get_file(kind->model + MODEL_SLOT_ITEMS, &file);
+        anim_get_file(ITEM_MODEL(kind) + MODEL_SLOT_ITEMS, &file);
         if (file != NULL) {
             c28->position.vz += 36;
         }
@@ -714,7 +714,7 @@ void map_slide_ground_item(void) {
             break;
         }
 
-        anim_get_file(kind->model + MODEL_SLOT_ITEMS, &file);
+        anim_get_file(ITEM_MODEL(kind) + MODEL_SLOT_ITEMS, &file);
         if (file != NULL) {
             item->position.vx += step;
         }

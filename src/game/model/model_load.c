@@ -385,7 +385,8 @@ void item_models_sync(int archive, int first, int slot, int count) {
         p = world_state.model_files[slot];
         if (*flags++) {
             if (p == NULL) {
-                item_model_load(archive, i * 2, (u16)slot, vis_table_c.model_slots[slot - 588]);
+                item_model_load(archive, i * 2, (u16)slot,
+                        vis_table_c.model_slots[slot - MODEL_SLOT_ITEMS]);
             } else if (heap_get_state(p) == ST_BLOCK_RELEASABLE) {
                 heap_set_state(p, ST_BLOCK_USED);
             }

@@ -36,7 +36,7 @@ void item_use(int id) {
     pos = viewer.position;
     USE_RESULT = 2;
     pos.vy += 1600;
-    switch (id) {
+    switch (ITEM_LIKE(id)) {
     case ITEM_CUNES:
     case 267:
         break;
@@ -64,7 +64,7 @@ void item_use(int id) {
             viewer.submerged_acid = 0;
             viewer.submerged = 0;
             USE_RESULT = 1;
-            ((void (*)(int))area_state.hooks->item_used)(id);
+            ((void (*)(int))area_state.hooks->item_used)(ITEM_LIKE(id));
         }
 
         break;
@@ -88,19 +88,19 @@ void item_use(int id) {
         vis_lists.heading = 0;
         vis_lists.tests = 0;
         while ((i = object_find_usable(i, &vis_lists)) != -1) {
-            switch (object_try_key(&vis_table_b.entries[i], id)) {
+            switch (object_try_key(&vis_table_b.entries[i], ITEM_LIKE(id))) {
             case 0:
                 USE_RESULT = 2;
                 goto done;
             case 1:
-                if (id == 276) {
+                if (ITEM_LIKE(id) == 276) {
                     ((void (*)(int))area_state.hooks->item_used)(i | 0x4000);
                 } else {
                     play_unlock_sound();
                 }
 
                 USE_RESULT = 1;
-                if (id == 276 || id == 278) {
+                if (ITEM_LIKE(id) == 276 || ITEM_LIKE(id) == 278) {
                     goto used;
                 }
 
@@ -273,10 +273,10 @@ void item_use(int id) {
     case 299:
     case 303:
     case 304:
-        ((void (*)(int))area_state.hooks->item_used)(id);
+        ((void (*)(int))area_state.hooks->item_used)(ITEM_LIKE(id));
         break;
     case 305:
-        ((void (*)(int))area_state.hooks->item_used)(id);
+        ((void (*)(int))area_state.hooks->item_used)(ITEM_LIKE(id));
         goto done;
     case 310:
         play_confirm_sound();

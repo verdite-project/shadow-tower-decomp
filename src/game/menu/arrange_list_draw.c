@@ -12,6 +12,7 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
+#include <game/cd/archives.h>
 #include <game/core/memory.h>
 #include <game/gfx/gfx.h>
 #include <game/ui/text.h>
@@ -293,7 +294,8 @@ void menu_arrange_list_draw_list(u8 grid) {
             }
 
             if (id != -1) {
-                ui_draw_text(ITEM_NAME(sp->state.grid.messages, id), x, y + i * 16, color);
+                ui_draw_text(ITEM_NAME(sp->state.grid.messages, STAT_ITEM_NAMES_HIGH_RES, id), x,
+                        y + i * 16, color);
             }
         }
 

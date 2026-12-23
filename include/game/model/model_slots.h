@@ -8,9 +8,11 @@
 #ifndef ST_MODEL_SLOTS_H
 #define ST_MODEL_SLOTS_H
 
+#include <kf/lib/port_items.h>
+
 #define MODEL_SLOT_CREATURES 128 /* 16 slots */
 #define MODEL_SLOT_OBJECTS 256
 #define MODEL_SLOT_ITEMS 588 /* MODEL_ITEM_SLOTS slots */
-#define MODEL_ITEM_SLOTS 128
+#define MODEL_ITEM_SLOTS ITEM_MODEL_ROOM
 
 #endif

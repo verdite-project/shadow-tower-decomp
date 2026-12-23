@@ -38,7 +38,7 @@ void ground_items_clear(void) {
     }
 
     /* Ten words each; the tenth of collected_bits is the first of model_slots. */
-    i = 10;
+    i = ITEM_PLACED_WORDS;
     while (i--) {
         vis_table_c.placed_bits[i] = 0;
         vis_table_c.collected_bits[i] = 0;
@@ -48,7 +48,7 @@ void ground_items_clear(void) {
 /* Unassigns every ItemType slot. */
 ADDRESS(0x80052d10, 0x30)
 void item_model_slots_clear(void) {
-    int i = 128;
+    int i = MODEL_ITEM_SLOTS;
 
     while (i--) {
         vis_table_c.model_slots[i] = 0xff;
@@ -140,8 +140,8 @@ void ground_items_load(GroundItemFileEntry *src) {
         vis_table_c.placed_bits[c->item >> 5] |= 1 << (c->item & 0x1f);
         vis_table_c.ground_item_counts[1]++;
         vis_table_c.ground_item_counts[0]++;
-        if (vis_table_c.model_slots[rec->model] == 0xff) {
-            vis_table_c.model_slots[rec->model] = vis_table_c.next_model_slot++;
+        if (vis_table_c.model_slots[ITEM_MODEL(rec)] == 0xff) {
+            vis_table_c.model_slots[ITEM_MODEL(rec)] = ITEM_PICTURE_SLOT(ITEM_MODEL(rec));
         }
 
         if (i >= 28 || item_is_uncollected(c->item)) {

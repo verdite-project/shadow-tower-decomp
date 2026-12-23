@@ -40,7 +40,7 @@ void map_slide_ground_item(int which) {
             break;
         }
 
-        anim_get_file(kind->model + MODEL_SLOT_ITEMS, &file);
+        anim_get_file(ITEM_MODEL(kind) + MODEL_SLOT_ITEMS, &file);
         if (file != NULL) {
             item->position.vz += step;
         }

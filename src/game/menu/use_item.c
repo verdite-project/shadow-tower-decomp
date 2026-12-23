@@ -231,6 +231,7 @@ int menu_use_item_run(void) {
         rect.x = sp->state.page_list.icons[i].vx;
         rect.y = sp->state.page_list.icons[i].vy;
         rect.w = rect.h = 24;
+        KF_PORT_HOOK(use_item_picture, sp->state.page_list.entries[i], &p);
         LoadImage(&rect, p + 6);
     }
 
@@ -260,7 +261,7 @@ int menu_use_item_run(void) {
                 result = game_progress.item_use_result;
                 if (game_progress.item_use_result == 1) {
                     id = sp->state.page_list.entries[sp->scroll + sp->cursor];
-                    if (id >= 310 || id == ITEM_DIVINE_SYMBOL) {
+                    if (ITEM_LIKE(id) >= 310 || ITEM_LIKE(id) == ITEM_DIVINE_SYMBOL) {
                         reload = 1;
                     }
                 }
@@ -348,6 +349,7 @@ int menu_use_item_run(void) {
                 row.x = sp->state.page_list.icons[i % 5].vx;
                 row.y = sp->state.page_list.icons[i % 5].vy;
                 row.w = row.h = 24;
+                KF_PORT_HOOK(use_item_picture, sp->state.page_list.entries[i], &p);
                 LoadImage(&row, p + 6);
             }
         }

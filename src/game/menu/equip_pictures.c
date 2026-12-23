@@ -138,7 +138,7 @@ void equip_load_slot_picture(int slot) {
     if (slot == 6 || slot == 12) {
         file = *id != 0xffff ? *id + first : none;
     } else {
-        file = (*id != 0xffff ? *id + first : none) * 3 + 2;
+        file = (*id != 0xffff ? ITEM_EQUIP_PICTURE(*id, first) : none) * 3 + 2;
     }
 
     cd_read_member(ARCHIVE_EQUIP, file, cd_state.load_cursor);

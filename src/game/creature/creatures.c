@@ -449,8 +449,8 @@ void creatures_load(CreatureFileEntry *src) {
         for (j = 0; j < ARRAY_COUNT(ids); j++) {
             if (ids[j] != 0xffff) {
                 c = &vis_table_c.types[ids[j]];
-                if (vis_table_c.model_slots[c->model] == 0xff) {
-                    vis_table_c.model_slots[c->model] = vis_table_c.next_model_slot++;
+                if (vis_table_c.model_slots[ITEM_MODEL(c)] == 0xff) {
+                    vis_table_c.model_slots[ITEM_MODEL(c)] = ITEM_PICTURE_SLOT(ITEM_MODEL(c));
                 }
             }
         }

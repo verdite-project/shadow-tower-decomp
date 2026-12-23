@@ -30,7 +30,7 @@ void save_reset_new_game(void) {
     u8 unused[128];
 
     fill_words(game_progress.talk_counts, 0, WORD_COUNT(game_progress.talk_counts));
-    fill_words(&inventory, 0, 89);
+    fill_words(&inventory, 0, WORD_COUNT(inventory) - 1);
     fill_words(game_progress.vs_items_lost, 0, WORD_COUNT(game_progress.vs_items_lost));
     game_progress.vs_lineup[0] = -1;
     game_progress.vs_lineup[1] = -1;

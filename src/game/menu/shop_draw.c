@@ -8,6 +8,7 @@
 #include <kf/lib/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
+#include <game/cd/archives.h>
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
 #include <game/world/vis.h>
@@ -100,7 +101,7 @@ void shop_draw_header(void) {
 /* The list rows shown at once. */
 #define LIST_ROWS 5
 
-#define LIST_TEXT(sp, id) ITEM_NAME((sp)->state.list.messages, id)
+#define LIST_TEXT(sp, id) ITEM_NAME((sp)->state.list.messages, STAT_ITEM_NAMES, id)
 
 ADDRESS(0x8002d574, 0x98)
 void shop_draw_cursor(void) {

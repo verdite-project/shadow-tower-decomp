@@ -362,9 +362,11 @@ int menu_equip_pick_slot(int *sel) {
                 u32 *bits;
 
                 if (EQ.slot == SLOT(EQUIP_SLOT_RIGHT_MAGIC)) {
-                    bits = &equip_magic_list.bits[viewer.equipment[EQUIP_SLOT_RIGHT_RING] - 196];
+                    bits = ITEM_RING_BITS(
+                            equip_magic_list.bits, viewer.equipment[EQUIP_SLOT_RIGHT_RING]);
                 } else {
-                    bits = &equip_magic_list.bits[viewer.equipment[EQUIP_SLOT_LEFT_RING] - 196];
+                    bits = ITEM_RING_BITS(
+                            equip_magic_list.bits, viewer.equipment[EQUIP_SLOT_LEFT_RING]);
                 }
 
                 equip_magic_list.count = 0;
@@ -575,9 +577,9 @@ void menu_equip_pick_magic(void) {
     } else if (PAD.pressed & PAD_BUTTON_CROSS) {
         PAD.pressed = 0;
         if (EQ.slot == SLOT(EQUIP_SLOT_RIGHT_MAGIC)) {
-            bits = &equip_magic_list.bits[viewer.equipment[EQUIP_SLOT_RIGHT_RING] - 196];
+            bits = ITEM_RING_BITS(equip_magic_list.bits, viewer.equipment[EQUIP_SLOT_RIGHT_RING]);
         } else {
-            bits = &equip_magic_list.bits[viewer.equipment[EQUIP_SLOT_LEFT_RING] - 196];
+            bits = ITEM_RING_BITS(equip_magic_list.bits, viewer.equipment[EQUIP_SLOT_LEFT_RING]);
         }
 
         list = &equip_magic_list;
