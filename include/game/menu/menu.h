@@ -9,6 +9,7 @@
 #ifndef ST_MENU_H
 #define ST_MENU_H
 
+#include <kf/lib/port_book.h>
 #include <kf/lib/types.h>
 #include <kf/lib/memory_layout.h>
 #include <kf/lib/offsetof.h>
@@ -79,7 +80,7 @@ typedef struct {
 typedef struct {
     CreatureBookEntry *entries; /* 0x00 */
     MenuMessages *names; /* 0x04 */
-    u8 *kinds; /* 0x08 */
+    BookKind *kinds; /* 0x08 */
     s16 count; /* 0x0c */
     s16 rows; /* 0x0e */
     s16 last; /* 0x10: cells on the last row */

@@ -64,7 +64,7 @@ void world_draw_creatures(void) {
             depth = e->fade;
         }
 
-        if (t->kind != 0xffff) {
+        if (CREATURE_KIND_MET(e->type, t->kind) != 0xffff) {
             bit = t->kind;
             game_progress.creature_kind_bits[0][bit >> 5] |= 1 << (bit & 0x1f);
         }

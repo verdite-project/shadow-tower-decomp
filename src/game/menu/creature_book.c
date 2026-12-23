@@ -6,6 +6,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -86,7 +87,7 @@ void menu_creature_book_run(void) {
     sp->state.book.cell_tex[14].vy = 448;
     sp->state.book.image.vx = 640;
     sp->state.book.image.vy = 0;
-    sp->state.book.kinds = (u8 *)mem_alloc(151);
+    sp->state.book.kinds = (BookKind *)mem_alloc(BOOK_ROOM * sizeof(BookKind));
     sp->state.book.count = 0;
     n = 0;
     bits = game_progress.creature_kind_bits[0];
@@ -105,6 +106,8 @@ void menu_creature_book_run(void) {
         bit <<= 1;
         n++;
     }
+
+    KF_PORT_HOOK(book_listed, sp->state.book.kinds, &sp->state.book.count);
 
     sp->state.book.rows = sp->state.book.count / 5;
     sp->state.book.last = sp->state.book.count % 5;
@@ -150,7 +153,8 @@ void menu_creature_book_run(void) {
 
             {
                 int size =
-                        cd_read_member(ARCHIVE_CRT, sp->state.book.kinds[k], cd_state.load_cursor)
+                        cd_read_member(ARCHIVE_CRT, BOOK_CELL(sp->state.book.kinds[k]),
+                                cd_state.load_cursor)
                         << 11;
 
                 tim_load_images_at(cd_state.load_cursor, &sp->state.book.cell_tex[k % 15], NULL, 1);
@@ -259,7 +263,7 @@ void menu_creature_book_run(void) {
                     if (k != shown) {
                         u_long *file = CD_BUFFER;
 
-                        cd_read_member(ARCHIVE_CRT, sp->state.book.kinds[k] + 200, file);
+                        cd_read_member(ARCHIVE_CRT, BOOK_PAGE(sp->state.book.kinds[k]), file);
                         tim_load_images_at(file + 1, &sp->state.book.image, NULL, 1);
                         file = (u_long *)((u8 *)file + (*file + 4));
                         tim_load_images_at(file + 1, &detail, &detail_clut, 1);
@@ -292,7 +296,7 @@ void menu_creature_book_run(void) {
                         }
 
                         {
-                            int size = cd_read_member(ARCHIVE_CRT, sp->state.book.kinds[k],
+                            int size = cd_read_member(ARCHIVE_CRT, BOOK_CELL(sp->state.book.kinds[k]),
                                                cd_state.load_cursor)
                                        << 11;
 

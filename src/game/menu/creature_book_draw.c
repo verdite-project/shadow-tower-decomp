@@ -48,11 +48,10 @@ void menu_creature_book_draw_grid(void) {
     kind = sp->state.book.kinds[index];
     ui_draw_number((u16)(index + 1) | DIGITS(3), 486, 214, &sp->style[4]);
     ui_draw_glyph(14, 531, 214, &sp->style[0]);
-    ui_draw_number(150 | DIGITS(3), 551, 214, &sp->style[4]);
+    ui_draw_number(BOOK_PAGES | DIGITS(3), 551, 214, &sp->style[4]);
     if (index < sp->state.book.count) {
         sp->style[0].cd |= 0x80;
-        ui_draw_text((u16 *)(sp->state.book.names->text + sp->state.book.names->offsets[kind]), 40,
-                214, &sp->style[0]);
+        ui_draw_text(BOOK_NAME(sp->state.book.names, kind), 40, 214, &sp->style[0]);
         sp->style[0].cd &= 0x7f;
     }
 
@@ -104,7 +103,7 @@ void menu_creature_book_draw_entry(void) {
     int i;
 
     kind = sp->state.book.kinds[sp->scroll * 5 + sp->cursor];
-    item = &sp->state.book.entries[kind];
+    item = BOOK_FIGURES(sp->state.book.entries, kind);
     KF_PORT_HOOK(menu_page_flip);
     KF_PORT_HOOK(menu_focus, PORT_FOCUS_BOOK_ENTRY, kind);
     if (pad_state.pressed & PAD_BUTTON_R1) {
@@ -124,9 +123,10 @@ void menu_creature_book_draw_entry(void) {
 
     ui_add_draw_mode(1, 0, 0);
     sp->style[0].cd |= 0x80;
-    ui_draw_text(MESSAGE_IN(sp->state.book.names, kind), 32, 16, &sp->style[0]);
+    ui_draw_text(BOOK_NAME(sp->state.book.names, kind), 32, 16, &sp->style[0]);
     sp->style[0].cd &= 0x7f;
     ui_draw_cell_grid(&pos, &tex, &clut, &sp->style[0], 983045);
+    KF_PORT_HOOK(book_text, kind, &sp->style[0]);
     if (menu_second_page) {
         for (i = 0; i < ATTRIBUTES; i++) {
             ui_draw_text(MESSAGE(MSG_HI_BOOK_ATTRIBUTES + i), 336, i * 15 + 16, &sp->style[0]);

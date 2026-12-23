@@ -97,6 +97,10 @@
  * and move the player; player_vertical_speed (player_update_motion, after its
  * step of viewer.vertical_speed) may set it.
  *
+ * book_listed(kinds, &count) in menu_creature_book_run, once the kinds the
+ * player has met are listed, may add kinds of the port's (kf/lib/port_book.h);
+ * book_text(kind, color) is where a page's text, which is a picture, was drawn.
+ *
  * KF_PORT_SKIP(hud_records) in hud_draw_records: a mod has the game's HUD
  * hidden, and shows its own.
  *
