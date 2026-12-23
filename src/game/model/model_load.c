@@ -6,6 +6,7 @@
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -200,7 +201,8 @@ void creature_model_load(int archive, int index, int slot, int tag)
     }
 
     bank = index / 5;
-    self = &sound_state.slots[8 + bank];
+    KF_PORT_HOOK(creature_bank_wanted, bank);
+    self = &sound_state.slots[CREATURE_BANK(bank)];
     p = &sound_state.slots[8 + bank % 4];
     for (i = 4; i--;) {
         if (p == self) {
@@ -222,7 +224,7 @@ void creature_model_load(int archive, int index, int slot, int tag)
     }
 
     if (self->buf == NULL) {
-        sound_bank_load(archive, index + 2, bank + 8);
+        sound_bank_load(archive, index + 2, CREATURE_BANK(bank));
     } else if (self->buf->state == ST_SOUND_BUF_USED) {
         self->buf->state = ST_SOUND_BUF_RELEASABLE;
     }
@@ -256,13 +258,13 @@ void creature_second_model_load(int archive, int index, int slot, int tag)
         return;
     }
 
-    data = (u8 *)heap_alloc(model_heap, size, &world_state.model_files[slot - 16]);
+    data = (u8 *)heap_alloc(model_heap, size, &world_state.model_files[CREATURE_SECOND_SLOT(slot)]);
     if (data == NULL) {
         return;
     }
 
     heap_set_state(data, ST_BLOCK_LOADING);
-    heap_set_slot(data, slot - 16);
+    heap_set_slot(data, CREATURE_SECOND_SLOT(slot));
     heap_set_tag(data, tag);
     cd_queue_read_member(archive, member, data, (StCdDone)creature_model_loaded);
 }
@@ -332,26 +334,29 @@ void creature_models_sync(int archive, int first, int slot, int count) {
     for (i = first; i < end; i++, slot++) {
         id = slot;
         a = world_state.model_files[id];
-        b = world_state.model_files[id - 16];
+        b = world_state.model_files[CREATURE_SECOND_SLOT(id)];
         if (*flags++) {
             if (a == NULL) {
-                creature_model_load(archive, i * 5, id, sp->vram_tags[slot & 0xf]);
+                creature_model_load(archive, i * 5, id,
+                        CREATURE_TEXTURE_TAGS(sp)[slot & (CREATURE_TYPE_ROOM - 1)]);
             } else if (heap_get_state(a) == ST_BLOCK_RELEASABLE) {
-                if (heap_get_tag(a) != sp->vram_tags[slot & 0xf]) {
+                if (heap_get_tag(a) != CREATURE_TEXTURE_TAGS(sp)[slot & (CREATURE_TYPE_ROOM - 1)]) {
                     heap_free(a);
-                    creature_model_load(archive, i * 5, id, sp->vram_tags[slot & 0xf]);
+                    creature_model_load(archive, i * 5, id,
+                            CREATURE_TEXTURE_TAGS(sp)[slot & (CREATURE_TYPE_ROOM - 1)]);
                 } else {
                     heap_set_state(a, ST_BLOCK_USED);
                 }
             }
 
             if (b == NULL) {
-                creature_second_model_load(archive, i * 5, (u16)slot, sp->vram_tags[slot & 0xf]);
+                creature_second_model_load(archive, i * 5, (u16)slot,
+                        CREATURE_TEXTURE_TAGS(sp)[slot & (CREATURE_TYPE_ROOM - 1)]);
             } else if (heap_get_state(b) == ST_BLOCK_RELEASABLE) {
-                if (heap_get_tag(b) != sp->vram_tags[slot & 0xf]) {
+                if (heap_get_tag(b) != CREATURE_TEXTURE_TAGS(sp)[slot & (CREATURE_TYPE_ROOM - 1)]) {
                     heap_free(b);
-                    creature_second_model_load(
-                            archive, i * 5, (u16)slot, sp->vram_tags[slot & 0xf]);
+                    creature_second_model_load(archive, i * 5, (u16)slot,
+                            CREATURE_TEXTURE_TAGS(sp)[slot & (CREATURE_TYPE_ROOM - 1)]);
                 } else {
                     heap_set_state(b, ST_BLOCK_USED);
                 }
@@ -365,7 +370,7 @@ void creature_models_sync(int archive, int first, int slot, int count) {
                 heap_set_state(b, ST_BLOCK_RELEASABLE);
             }
 
-            vslot = &sound_state.slots[i + 8];
+            vslot = &sound_state.slots[CREATURE_BANK(i)];
             buf = vslot->buf;
             if (buf != NULL && buf->state == ST_SOUND_BUF_USED) {
                 buf->state = ST_SOUND_BUF_RELEASABLE;

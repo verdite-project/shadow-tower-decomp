@@ -94,7 +94,7 @@ void creature_despawn(Creature *e) {
     if (e->state == CREATURE_STATE_DYING) {
         vis_table_a.zone_history[0] = vis_table_a.zone_history[1] = vis_table_a.zone_history[2] =
                 vis_table_a.zone_history[3] = 255;
-    } else if (e < &vis_table_a.entries[48]) {
+    } else if (CREATURE_IS_COUNTED(e)) {
         game_progress.area_kills[area_state.area]++;
         viewer.creatures_killed++;
     }
@@ -133,7 +133,7 @@ void creatures_clear(void) {
 
     vis_table_a.frame = 0;
     e = vis_table_a.entries;
-    for (i = 0; i < 64; i++, e++) {
+    for (i = 0; i < CREATURE_ROOM; i++, e++) {
         e->spawn_chance = 255;
         e->state = CREATURE_STATE_WAITING;
         e->anim_slot.slot = NULL;
@@ -280,11 +280,12 @@ void creature_update_spawn(void) {
             }
         }
 
-        if (vis_table_a.spawn_cost_total + e->spawn_cost > 100 && vis_table_a.current_index < 32) {
+        if (vis_table_a.spawn_cost_total + e->spawn_cost > 100 &&
+                CREATURE_IS_RATIONED(vis_table_a.current_index)) {
             return;
         }
 
-        if (e->player_dist_xz < 4096 && vis_table_a.current_index < 56) {
+        if (e->player_dist_xz < 4096 && CREATURE_COMES_FROM_AFAR(vis_table_a.current_index)) {
             return;
         }
 
@@ -300,7 +301,7 @@ void creature_update_spawn(void) {
             }
 
             area_state.hooks->creature_pick_move();
-        } else if (e->spawn_chance != 0 && vis_table_a.current_index < 32) {
+        } else if (e->spawn_chance != 0 && CREATURE_IS_RATIONED(vis_table_a.current_index)) {
             e->zone = 253;
         }
 
@@ -383,7 +384,7 @@ Creature *creature_find_in_cone(
     min = 30000;
     min_d = -1;
     e = vis_table_a.entries;
-    n = 64;
+    n = CREATURE_ROOM;
     while (n--) {
         if (e->state == CREATURE_STATE_ACTIVE && e != vis_table_a.current) {
             r = range;
@@ -507,7 +508,7 @@ int creature_find_in_reach(CollisionRequest *req, int arg1) {
     min = 0x7fffffff;
     best = -1;
     mode = arg1 & 5;
-    for (e = vis_table_a.entries, i = 0; i < 64; i++, e++) {
+    for (e = vis_table_a.entries, i = 0; i < CREATURE_ROOM; i++, e++) {
         if (e->state != CREATURE_STATE_ACTIVE) {
             continue;
         }
@@ -602,7 +603,7 @@ int creature_find_touching(CollisionState *req) {
     int i;
 
     e = vis_table_a.entries;
-    for (i = 0; i < 64; i++, e++) {
+    for (i = 0; i < CREATURE_ROOM; i++, e++) {
         if (e->state != CREATURE_STATE_ACTIVE) {
             continue;
         }

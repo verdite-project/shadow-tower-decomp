@@ -67,7 +67,7 @@ void map_shift_player_and_creatures(int up) {
     }
 
     viewer.position.vz += dz;
-    i = 64;
+    i = CREATURE_ROOM;
     while (i--) {
         if (e->spawn_chance != 0xff) {
             e->position.vz += dz;

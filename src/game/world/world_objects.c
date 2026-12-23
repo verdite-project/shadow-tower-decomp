@@ -39,9 +39,9 @@ void world_draw_creatures(void) {
     u32 bit;
     int i;
 
-    sp->model_needed_cur = sp->model_needed;
+    sp->model_needed_cur = CREATURE_MODEL_FLAGS(sp);
     sp->unkF4 = sp->unk244;
-    fill_words(sp->model_needed, 0, 32);
+    fill_words(CREATURE_MODEL_FLAGS(sp), 0, 32);
     fill_words(sp->unk244, 0, 4);
     i = vis_table_a.count;
     sp->clut_base = 0;
@@ -118,12 +118,12 @@ void world_draw_creatures(void) {
             }
         }
 
-        sp->model_needed[e->model_slot] = 1;
-        sp->vram_tags[e->model_slot] = e->vram_tag;
+        CREATURE_MODEL_FLAGS(sp)[e->model_slot] = 1;
+        CREATURE_TEXTURE_TAGS(sp)[e->model_slot] = e->vram_tag;
     }
 
     if (area_state.skip_model_sync == 0) {
-        creature_models_sync(ARCHIVE_CHR, 0, MODEL_SLOT_CREATURES, 16);
+        creature_models_sync(ARCHIVE_CHR, 0, MODEL_SLOT_CREATURES, CREATURE_TYPE_ROOM);
     }
 }
 

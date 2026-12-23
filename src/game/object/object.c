@@ -515,7 +515,7 @@ void world_shift_position(int dx, int dy, int dz) {
     }
 
     e = vis_table_a.entries;
-    j = 64;
+    j = CREATURE_ROOM;
     while (j--) {
         if (e->spawn_chance != 0xff) {
             e->position.vx += dx;

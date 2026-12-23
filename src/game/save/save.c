@@ -3,6 +3,7 @@
  * in game_progress (WIP module, 0x800559bc..0x800562d4).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <game/core/memory.h>
 #include <game/core/data.h>
@@ -188,6 +189,8 @@ void area_save_snapshot(int area) {
             }
         }
     }
+
+    KF_PORT_HOOK(area_kept, area);
 }
 
 /* Restores what area_save_snapshot recorded for area `area`. */
@@ -275,4 +278,6 @@ void area_restore_snapshot(int area) {
     vis_lists.floor_kinds_off &= ~0x4;
     vis_lists.floor_kinds_off &= ~0x2;
     vis_lists.floor_kinds_off &= ~0x1;
+
+    KF_PORT_HOOK(area_restored, area);
 }

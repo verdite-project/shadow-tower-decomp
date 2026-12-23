@@ -93,7 +93,7 @@ int creature_take_damage(Creature *e, int kind, int power, u16 *levels, int crit
             creature_roll_drops(e);
             creature_award_kill_bonuses(e);
             game_progress.creature_kind_bits[1][t->kind >> 5] |= 1 << (t->kind & 0x1f);
-            if (e < &vis_table_a.entries[48]) {
+            if (CREATURE_IS_COUNTED(e)) {
                 game_progress.area_kills[area_state.area]++;
                 viewer.creatures_killed++;
             }
@@ -206,7 +206,7 @@ void creatures_update(void) {
             anim_sets_free_idle();
             anim_slots_free_all();
             anim_sets_free_all();
-            n = 16;
+            n = CREATURE_TYPE_ROOM;
             while (n--) {
                 anim_get_file(n + MODEL_SLOT_CREATURES, &file);
                 if (file) {
@@ -215,16 +215,16 @@ void creatures_update(void) {
             }
 
             creatures_bind_previous_zone();
-            n = 16;
+            n = CREATURE_TYPE_ROOM;
             while (n--) {
-                anim_get_file(n + 112, &file);
+                anim_get_file(CREATURE_SECOND_SLOT(n + MODEL_SLOT_CREATURES), &file);
                 if (file) {
                     heap_free(file);
                 }
             }
 
             e = vis_table_a.entries;
-            for (vis_table_a.current_index = 0; vis_table_a.current_index < 64;
+            for (vis_table_a.current_index = 0; vis_table_a.current_index < CREATURE_ROOM;
                     vis_table_a.current_index++, e++) {
                 t = &vis_table_a.types[e->type];
                 if (e->state == CREATURE_STATE_ACTIVE) {
@@ -248,8 +248,8 @@ void creatures_update(void) {
     }
 
     vis_table_a.active_count = 0;
-    for (e = vis_table_a.entries, vis_table_a.current_index = 0; vis_table_a.current_index < 64;
-            e++, vis_table_a.current_index++) {
+    for (e = vis_table_a.entries, vis_table_a.current_index = 0;
+            vis_table_a.current_index < CREATURE_ROOM; e++, vis_table_a.current_index++) {
         if (e->spawn_chance != 0xff) {
             creature_set_current(e);
             dx = e->position.vx - viewer.position.vx;
@@ -349,7 +349,7 @@ void creature_types_link_scripts(void) {
     int i;
     int j;
 
-    for (i = 0; i < 16; i++, t++) {
+    for (i = 0; i < CREATURE_TYPE_ROOM; i++, t++) {
         if (t->unk00 == 0xff) {
             return;
         }
@@ -368,8 +368,8 @@ void creature_types_link_scripts(void) {
 /* Loads the 64 table A entries from an area file. */
 ADDRESS(0x8004e960, 0x3f4)
 void creatures_load(CreatureFileEntry *src) {
-    u8 cnt[4];
-    u8 map[16];
+    u8 cnt[CREATURE_TYPE_ROOM / 4];
+    u8 map[CREATURE_TYPE_ROOM];
     u32 ids[3];
     Creature *e;
     CreatureType *t;
@@ -381,10 +381,11 @@ void creatures_load(CreatureFileEntry *src) {
     vis_table_a.push_z = 0;
     vis_table_a.push_y = 0;
     vis_table_a.push_x = 0;
-    fill_words(cnt, 0, 1);
+    fill_words(cnt, 0, WORD_COUNT(cnt));
     fill_words(map, -1, WORD_COUNT(map));
+    KF_PORT_HOOK(creatures_load);
     e = vis_table_a.entries;
-    i = 64;
+    i = CREATURES_IN_FILE(src);
     while (i--) {
         e->spawn_chance = src->spawn_chance;
         e->state = CREATURE_STATE_WAITING;
@@ -436,7 +437,7 @@ void creatures_load(CreatureFileEntry *src) {
         e->radius = t->radius;
         e->height = t->height;
         e->collision_tests = 178;
-        if (63 - i >= 56) {
+        if (CREATURE_IS_DOOR_LEAF(e, i)) {
             e->status.bytes[3] = 1;
         } else {
             e->status.bytes[3] = 0;

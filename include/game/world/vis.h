@@ -9,6 +9,7 @@
  * game/core/scratch.h.
  */
 #include <kf/lib/port_items.h>
+#include <kf/lib/port_area_room.h>
 #include <kf/lib/types.h>
 #include <kf/lib/memory_layout.h>
 #include <kf/lib/offsetof.h>
@@ -364,16 +365,17 @@ typedef struct {
 } CreatureType;
 
 typedef struct {
-    Creature entries[64];
+    Creature entries[CREATURE_ROOM];
     /* 0x3500: one 0x2c00-byte area file block (area_load_update): 16 type
      * records, then the script data their scripts lists point into */
-    CreatureType types[16];
-    u8 script_data[8192]; /* 0x4100: CreatureScript records (creature_types_link_scripts) */
+    CreatureType types[CREATURE_TYPE_ROOM];
+    u8 script_data
+            [CREATURE_SCRIPT_BYTES]; /* 0x4100: CreatureScript records (creature_types_link_scripts) */
     u8 count; /* 0x6100 */
     u8 skip_flags;
     u8 unk6102;
     u8 prev_zone; /* 0x6103: the previous area id */
-    u16 list[12]; /* 0x6104 */
+    u16 list[CREATURES_IN_VIEW]; /* 0x6104 */
     u8 unk611C[0xc];
     s32 spawn_cost_total; /* 0x6128: sum of the live entries' spawn_cost */
     s32 unk612C; /* 0x612c: sum of their records' unk12 */

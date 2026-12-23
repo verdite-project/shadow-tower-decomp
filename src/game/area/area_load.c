@@ -6,6 +6,7 @@
  * (0x800122a8).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -631,7 +632,7 @@ phase3:
         if (area_state.request_area != AREA_KEEP) {
             p = cd_file_buffer;
             a = vis_table_a.entries;
-            for (i = 63; i != -1; i--) {
+            for (i = CREATURE_ROOM - 1; i != -1; i--) {
                 if (a->anim_slot.slot) {
                     anim_slot_free(a->anim_slot.slot);
                     if (a->anim_slot.slot) {
@@ -669,7 +670,7 @@ phase3:
             }
 
             item_model_slots_clear();
-            for (i = 15; i != -1; i--) {
+            for (i = CREATURE_TYPE_ROOM - 1; i != -1; i--) {
                 if (world_state.model_files[MODEL_SLOT_CREATURES + i]) {
                     heap_free(world_state.model_files[MODEL_SLOT_CREATURES + i]);
                 }
@@ -717,6 +718,7 @@ phase3:
                 slot++;
             }
 
+            KF_PORT_HOOK(creature_banks_closed);
             viewer.update_all_spawns = 1;
             area_state.tables_loaded = 1;
         }

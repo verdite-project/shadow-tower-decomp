@@ -319,7 +319,7 @@ void map_slide_ground_item(void) {
 ADDRESS(0x801edef8, 0x50)
 void creatures_restart_fade_in(void) {
     Creature *e = vis_table_a.entries;
-    int i = 64;
+    int i = CREATURE_ROOM;
 
     while (i--) {
         if (e->state == CREATURE_STATE_ACTIVE) {

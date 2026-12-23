@@ -131,7 +131,7 @@ void anim_slots_init(void) {
     StAnimSlot *slot = world_state.anim_slots;
     u16 i;
 
-    i = 16;
+    i = ANIM_ROOM;
     do {
         slot->state = 4;
         slot->deltas = NULL;
@@ -144,7 +144,7 @@ void anim_slots_retire(void) {
     StAnimSlot *slot = world_state.anim_slots;
     u16 i;
 
-    i = 16;
+    i = ANIM_ROOM;
     do {
         if (slot->state & ~4) {
             slot->state = 5;
@@ -173,7 +173,7 @@ void anim_slots_free_idle(void) {
     StAnimSlot *slot = world_state.anim_slots;
     u16 i;
 
-    i = 16;
+    i = ANIM_ROOM;
     do {
         if ((slot->state & ~4) == 1) {
             anim_slot_free(slot);
@@ -189,7 +189,7 @@ void anim_slots_free_all(void) {
     StAnimSlot *slot = world_state.anim_slots;
     s16 i;
 
-    for (i = 16; i != 0; i--) {
+    for (i = ANIM_ROOM; i != 0; i--) {
         if (slot->state & ~4) {
             anim_slot_free(slot);
         }
@@ -204,7 +204,7 @@ void anim_slot_alloc(StAnimSlot **out) {
     u16 i;
 
     *out = world_state.anim_slots;
-    i = 16;
+    i = ANIM_ROOM;
     do {
         if (!((*out)->state & ~4)) {
             (*out)->clip = 255;
@@ -217,7 +217,7 @@ void anim_slot_alloc(StAnimSlot **out) {
 
     anim_slots_free_idle();
     *out = world_state.anim_slots;
-    i = 16;
+    i = ANIM_ROOM;
     do {
         if (!((*out)->state & ~4)) {
             (*out)->clip = 255;

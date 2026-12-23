@@ -8,6 +8,7 @@
 #define ST_GFX_H
 
 #include <kf/lib/types.h>
+#include <kf/lib/port_area_room.h>
 #include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -181,8 +182,8 @@ typedef struct {
      * 588..715 on an area change; objects start at 256. */
     struct StAnimFile *model_files[MODEL_SLOT_ITEMS + MODEL_ITEM_SLOTS];
     u8 unk8E7C[0xa5fc - 0x8e7c];
-    StAnimSlot anim_slots[16]; /* 0xa5fc */
-    StAnimSet anim_sets[16]; /* 0xa77c */
+    StAnimSlot anim_slots[ANIM_ROOM]; /* 0xa5fc */
+    StAnimSet anim_sets[ANIM_ROOM]; /* 0xa77c */
     MeshVertex world_vertices
             [2048]; /* 0xab3c: the renderers' transformed vertices (ScratchPad.vertices) */
     u8 unkEB3C[4];

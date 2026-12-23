@@ -28,7 +28,7 @@ void anim_sets_init(void) {
     StAnimSet *set = world_state.anim_sets;
     u16 i;
 
-    i = 16;
+    i = ANIM_ROOM;
     do {
         set->state = 8;
         set->model_id = 0xffff;
@@ -55,7 +55,7 @@ void anim_sets_retire(void) {
     StAnimSet *set = world_state.anim_sets;
     u16 i;
 
-    i = 16;
+    i = ANIM_ROOM;
     do {
         if (set->state & ~8) {
             set->state = 9;
@@ -96,7 +96,7 @@ void anim_sets_free_idle(void) {
     StAnimSet *set = world_state.anim_sets;
     u16 i;
 
-    i = 16;
+    i = ANIM_ROOM;
     do {
         if ((set->state & ~8) == 1) {
             anim_set_free(set);
@@ -112,7 +112,7 @@ void anim_sets_free_all(void) {
     StAnimSet *set = world_state.anim_sets;
     s16 i;
 
-    for (i = 16; i != 0; i--) {
+    for (i = ANIM_ROOM; i != 0; i--) {
         if (set->state & ~8) {
             anim_set_free(set);
         }
@@ -127,7 +127,7 @@ void anim_set_alloc(StAnimSet **out) {
     u16 i;
 
     *out = world_state.anim_sets;
-    i = 16;
+    i = ANIM_ROOM;
     do {
         if (!((*out)->state & ~8)) {
             (*out)->clip = 255;
@@ -140,7 +140,7 @@ void anim_set_alloc(StAnimSet **out) {
 
     anim_sets_free_idle();
     *out = world_state.anim_sets;
-    i = 16;
+    i = ANIM_ROOM;
     do {
         if (!((*out)->state & ~8)) {
             (*out)->clip = 255;

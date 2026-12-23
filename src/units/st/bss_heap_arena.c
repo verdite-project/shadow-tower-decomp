@@ -15,7 +15,7 @@
 #include <game/core/memory.h>
 
 DATA(0x8009c888, 0x56400, ".bss")
-StBlock model_heap[0x56400 / sizeof(StBlock)];
+StBlock model_heap[MODEL_HEAP_BYTES / sizeof(StBlock)];
 DATA(0x800f2c88, 0x9800, ".bss")
 u_long area_collision_buffer[AREA_COLLISION_BYTES / 4];
 DATA(0x800fc488, 0x20000, ".bss")

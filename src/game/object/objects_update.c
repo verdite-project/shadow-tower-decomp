@@ -694,8 +694,8 @@ void objects_update(void) {
                 for (j = 7; j != -1; a++, j--) {
                     a->anim_frame = 0;
                     if (a->spawn_chance != 255) {
-                        sound_play_at(
-                                a->model_slot * 10 + 48, &a->position, 127, (rand() * 5 >> 15) - 2);
+                        sound_play_at(CREATURE_SOUNDS(a->model_slot), &a->position, 127,
+                                (rand() * 5 >> 15) - 2);
                         a->anim_step = 128;
                         object_sequence_push.vx = rcos((s16)a->player_heading - 1024) / 256;
                         object_sequence_push.vz = rsin((s16)a->player_heading - 1024) / 256;

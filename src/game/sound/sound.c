@@ -129,7 +129,7 @@ void sound_init(void) {
     SsSetSerialAttr(0, 0, 1);
     sound_state.unk0 = 0;
     slot = sound_state.slots;
-    i = 322;
+    i = SOUND_BANK_ROOM;
     while (i--) {
         slot->vab = -1;
         slot->buf = NULL;
@@ -184,7 +184,7 @@ void sound_shutdown(void) {
 
     SsSetMVol(0, 0);
     slot = sound_state.slots;
-    n = 322;
+    n = SOUND_BANK_ROOM;
     while (n--) {
         if (slot->vab != -1) {
             SsVabClose(slot->vab);

@@ -7,6 +7,7 @@
 #define ST_DATA_H
 
 #include <game/item/item_ids.h>
+#include <kf/lib/port_area_room.h>
 #include <kf/lib/port_items.h>
 #include <kf/lib/types.h>
 #include <kf/lib/offsetof.h>
@@ -452,11 +453,11 @@ typedef struct {
     s32 unkC; /* 0x00c: cleared when the area loader's read completes */
     VECTOR listener; /* 0x010 */
     SVECTOR listener_rot; /* 0x020: vy is the listener's yaw */
-    StVabSlot slots[322]; /* 0x028 */
+    StVabSlot slots[SOUND_BANK_ROOM]; /* 0x028 */
     char keys[24]; /* 0xa38: SpuGetAllKeysStatus buffer */
     s16 voices[24]; /* 0xa50: the sound id keyed on per voice, -1: none */
     u8 unkA80[4];
-    StSound sounds[1232]; /* 0xa84 */
+    StSound sounds[SOUND_ROOM]; /* 0xa84 */
     StSoundBuf bufs[16]; /* 0x3aa4 */
     u8 unk3B24[0x3b28 - 0x3b24];
 } SoundState;

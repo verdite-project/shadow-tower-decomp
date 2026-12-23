@@ -271,7 +271,7 @@ void player_update(void) {
             AreaObject *entry;
             int left;
 
-            i = 16;
+            i = CREATURE_TYPE_ROOM;
             lighting.paused = 1;
             play_confirm_sound();
             anim_free_all_for_menu();

@@ -18,7 +18,6 @@
 
 #define OT_LENGTH 4096
 #define OT2_LENGTH 64
-#define PACKET_WORDS (0x20000 / 4)
 
 ADDRESS(0x80016fb8, 0x210)
 void gfx_init(void) {

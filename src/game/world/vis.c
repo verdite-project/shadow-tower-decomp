@@ -228,16 +228,16 @@ void vis_collect_creatures(void) {
 
     vis_table_a.count = 0;
     e = vis_table_a.entries;
-    i = 64;
+    i = CREATURE_ROOM;
     while (i--) {
         if (e->visibility != 2 &&
                 (e->state == CREATURE_STATE_ACTIVE || e->state == CREATURE_STATE_DYING) &&
                 (e->visibility == 1 || vis_id_is_visible(e->block))) {
-            if (vis_table_a.count >= 12) {
+            if (vis_table_a.count >= CREATURES_IN_VIEW) {
                 return;
             }
 
-            vis_table_a.list[vis_table_a.count] = 63 - i;
+            vis_table_a.list[vis_table_a.count] = CREATURE_ROOM - 1 - i;
             vis_table_a.count++;
         } else {
             e->draw_state = 0;

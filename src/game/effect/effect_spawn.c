@@ -227,7 +227,7 @@ bolt:
         case 0x38:
             e->life = 96;
             e->part = 128;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 15;
             e->unk9 = 51;
             e->light = 4096;
@@ -238,7 +238,7 @@ bolt:
         case 0x66:
             e->life = 96;
             e->part = 128;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 13;
             e->unk9 = 51;
             e->light = 4096;
@@ -250,7 +250,7 @@ bolt:
         case 0xa1:
             e->life = 96;
             e->part = 132;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 13;
             e->unk9 = 51;
             e->light = 4096;
@@ -332,7 +332,7 @@ bolt:
             }
 
             e->part = frame | 0x80;
-            e->model = (u8)KF_VARARG(args, 2) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 2));
             if (e->kind == 0x34 || e->kind == 0x8f || e->kind == 0x85 || e->kind == 0x4b ||
                     e->kind == 0x73 || e->kind == 0x99) {
                 e->draw_flags = 14;
@@ -357,7 +357,7 @@ bolt:
             e->draw_mode = 1;
             e->life = 32;
             e->part = 130;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 13;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -372,7 +372,7 @@ bolt:
             e->draw_mode = 1;
             e->life = 96;
             e->part = 128;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 13;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -388,7 +388,7 @@ bolt:
             e->draw_mode = 1;
             e->life = 96;
             e->part = 129;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 13;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -409,7 +409,7 @@ bolt:
             e->draw_mode = 1;
             e->life = 36;
             e->part = 130;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 13;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -428,7 +428,7 @@ bolt:
             e->draw_mode = 5;
             e->life = 32;
             e->part = 128;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 13;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -449,7 +449,7 @@ bolt:
             e->draw_mode = 5;
             e->life = 32;
             e->part = 128;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 13;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -476,7 +476,7 @@ bolt:
             e->draw_mode = 1;
             e->life = 32;
             e->part = 129;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 13;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -504,7 +504,7 @@ bolt:
             e->draw_mode = 1;
             e->life = 32;
             e->part = 128;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 0;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -528,7 +528,7 @@ bolt:
                 e->part = 133;
             }
 
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 13;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -568,7 +568,7 @@ mark_owner:
             e->life = 16;
             RANDOM_FRAME(frame);
             e->part = (frame + 3) | 0x80;
-            e->model = (u8)KF_VARARG(args, 2) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 2));
             e->draw_flags = 15;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -590,7 +590,7 @@ mark_owner:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 131;
-            e->model = (u8)KF_VARARG(args, 2) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 2));
             e->draw_flags = 15;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -602,7 +602,7 @@ mark_owner:
             e->draw_mode = 5;
             e->life = 64;
             e->part = 128;
-            e->model = (u8)KF_VARARG(args, 2) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 2));
             e->draw_flags = 15;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -613,7 +613,7 @@ mark_owner:
             e->life = 16;
             RANDOM_FRAME(frame);
             e->part = frame | 0x80;
-            e->model = (u8)KF_VARARG(args, 2) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 2));
             e->draw_flags = 15;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -623,7 +623,7 @@ mark_owner:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 134;
-            e->model = (u8)KF_VARARG(args, 2) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 2));
             e->draw_flags = 15;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -633,7 +633,7 @@ mark_owner:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 131;
-            e->model = (u8)KF_VARARG(args, 2) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 2));
             e->draw_flags = 15;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -643,7 +643,7 @@ mark_owner:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 132;
-            e->model = (u8)KF_VARARG(args, 2) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 2));
             e->draw_flags = 15;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -657,7 +657,7 @@ mark_owner:
             e->draw_mode = 5;
             e->life = 64;
             e->part = 128;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 13;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -671,7 +671,7 @@ mark_owner:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 132;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 128;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -682,7 +682,7 @@ mark_owner:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 132;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 13;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -693,7 +693,7 @@ mark_owner:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 129;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 13;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -717,7 +717,7 @@ mark_owner:
                 e->part = 132;
             }
 
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             if (e->kind == 0x40) {
                 e->draw_flags = 14;
             } else {
@@ -735,7 +735,7 @@ mark_owner:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 128;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 0;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -754,7 +754,7 @@ mark_owner:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 128;
-            e->model = (u8)KF_VARARG(args, 3) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 3));
             e->draw_flags = 13;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));
@@ -772,7 +772,7 @@ mark_owner:
             e->draw_mode = 5;
             e->life = 64;
             e->part = 131;
-            e->model = (u8)KF_VARARG(args, 2) + 16;
+            e->model = CREATURE_EFFECT_MODEL((u8)KF_VARARG(args, 2));
             e->draw_flags = 13;
             e->light = 4096;
             SCALE(e, KF_VARARG(args, 1));

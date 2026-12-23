@@ -788,7 +788,7 @@ void player_update_hand_action(u8 hand) {
                     hr = 0;
                     dmg = 0;
                     reach = viewer.slot_model_info[hand]->reach;
-                    for (vis_table_a.current_index = 0; vis_table_a.current_index < 64;
+                    for (vis_table_a.current_index = 0; vis_table_a.current_index < CREATURE_ROOM;
                             vis_table_a.current_index++, e++) {
                         if (e->spawn_chance != 255) {
                             creature_set_current(e);

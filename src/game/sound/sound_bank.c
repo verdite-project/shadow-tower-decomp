@@ -228,7 +228,7 @@ void sound_bank_load(int archive, int index, int slot) {
     StCdRequest *request;
     int n;
 
-    switch (slot) {
+    switch (CREATURE_BANK_LIKE(slot)) {
     case 2:
     case 3:
     case 4:
@@ -265,8 +265,8 @@ void sound_bank_load(int archive, int index, int slot) {
     case 21:
     case 22:
     case 23:
-        buf = &sound_state.bufs[(slot - 8) % 4 + 2];
-        spu = (slot - 8) % 4 * 0x9c00 + 0x3e400;
+        buf = &sound_state.bufs[(CREATURE_BANK_LIKE(slot) - 8) % 4 + 2];
+        spu = (CREATURE_BANK_LIKE(slot) - 8) % 4 * 0x9c00 + 0x3e400;
         break;
     default:
         if (slot < 324) {
