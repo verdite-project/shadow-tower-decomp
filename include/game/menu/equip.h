@@ -7,6 +7,7 @@
 #define ST_EQUIP_H
 
 #include <kf/lib/types.h>
+#include <kf/lib/port_magic.h>
 
 /* The magic sub-list (opened from the ring slots): a bit word per id from
  * 196, the number of entries listed and the entries (effect definition
@@ -14,7 +15,7 @@
 typedef struct {
     u32 *bits;
     s32 count;
-    u8 entries[16];
+    MAGIC_LIST_ENTRY entries[16];
 } EquipMagicList;
 
 /*

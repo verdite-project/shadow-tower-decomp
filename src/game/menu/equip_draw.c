@@ -9,6 +9,7 @@
 #include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <kf/lib/abi.h>
+#include <kf/lib/port_magic.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -239,14 +240,16 @@ void menu_equip_draw_slots(void) {
                 u8 entries[] = { 0, 1, 255, 2, 3, 255, 4, 5, 255, 6, 7, 255, 8, 9, 255, 10, 11,
                     255 };
 
-                ui_draw_text(MESSAGE(MSG_MAGIC_NAMES + entries[cur]), 92, y, &sp->style[0]);
+                ui_draw_text(MAGIC_NAME(cur, MESSAGE(MSG_MAGIC_NAMES + entries[MAGIC_LIKE(cur)])),
+                        92, y, &sp->style[0]);
             } else {
                 ui_draw_text(MESSAGE(MSG_NO_SELECT), 92, y, &sp->style[0]);
             }
         } else if (cur != 0xffff) {
             sp->style[0].cd |= 0x80;
             sp->style[3].cd |= 0x80;
-            ui_draw_text(MESSAGE_IN(sp->state.list.messages, cur), 92, y, &sp->style[0]);
+            ui_draw_text(
+                    ITEM_NAME(sp->state.list.messages, STAT_ITEM_NAMES, cur), 92, y, &sp->style[0]);
             sp->style[0].cd &= 0x7f;
             sp->style[3].cd &= 0x7f;
         } else {
@@ -292,9 +295,11 @@ void menu_equip_draw_magic_list(void) {
     for (; i < 5; i++) {
         if (*(list->entries + (sp->scroll + i)) != 255) {
             names = magic_name_messages;
-            ui_draw_text(
-                    (u16 *)(offsets[MSG_MAGIC_NAMES + names[*(list->entries + (sp->scroll + i))]] +
-                            text),
+            ui_draw_text(MAGIC_NAME(*(list->entries + (sp->scroll + i)),
+                                 (u16 *)(offsets[MSG_MAGIC_NAMES +
+                                                 names[MAGIC_LIKE(
+                                                         *(list->entries + (sp->scroll + i)))]] +
+                                         text)),
                     28, y, label);
             ui_draw_text((u16 *)(offsets[MSG_MP_USED] + text), 140, y2, label);
             ui_draw_number(effects.defs[*(list->entries + (sp->scroll + i))].mp_cost | DIGITS(3),

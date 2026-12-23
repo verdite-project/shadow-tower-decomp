@@ -24,6 +24,7 @@
 #include <game/input/pad.h>
 #include <game/gfx/tim.h>
 #include <kf/lib/countof.h>
+#include <kf/lib/port_magic.h>
 #include <game/item/item_ids.h>
 #include <game/player/player_ids.h>
 #include <game/menu/menu_local.h>
@@ -479,12 +480,12 @@ void menu_equip_info_run(void) {
                     if (cur == 0xffff) {
                         sp->choice_index = 0;
                     } else {
-                        sp->choice_index = cur;
+                        sp->choice_index = MAGIC_CELL(cur);
                     }
 
                     offset = 977;
                     base = 976;
-                    sp->choice_id = sp->choice_index;
+                    sp->choice_id = MAGIC_IN_CELL(sp->choice_index);
                     player_compute_derived_stats(1);
                     break;
                 default:
@@ -506,7 +507,8 @@ void menu_equip_info_run(void) {
 
                     cd_read_member(ARCHIVE_EQUIP, 975, CD_BUFFER);
                     tim_load_images_at(CD_BUFFER, &sp->tex_pos, NULL, 1);
-                    cd_read_member(ARCHIVE_EQUIP, sp->choice_index + 995, CD_BUFFER);
+                    KF_PORT_HOOK(magic_grid);
+                    cd_read_member(ARCHIVE_EQUIP, MAGIC_WORDS_FILE(sp->choice_index), CD_BUFFER);
                     tim_load_images_at(CD_BUFFER, &sp->state.vram[0], &sp->state.vram[1], 1);
                 } else {
                     if (cur == 0xffff) {
@@ -759,17 +761,19 @@ moved:
                     }
                 } else if (pad_state.pressed & PAD_BUTTON_CROSS) {
                     pad_state.pressed = 0;
-                    if (*sp->ring_magic & (1 << sp->choice_index)) {
+                    if (MAGIC_CELL_IS_LIT(sp->ring_magic, sp->choice_index)) {
                         play_confirm_sound();
                         sp->rect.x = (s16)(sp->choice_index / 3) * 48 + 640;
                         sp->rect.y = (s16)(sp->choice_index % 3) * 24;
                         sp->rect.w = 48;
                         sp->rect.h = 24;
                         if (sp->cursor == 6) {
-                            viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC] = sp->choice_index;
+                            viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC] =
+                                    MAGIC_IN_CELL(sp->choice_index);
                             MoveImage(&sp->rect, 740, 124);
                         } else {
-                            viewer.equipment[EQUIP_SLOT_LEFT_MAGIC] = sp->choice_index;
+                            viewer.equipment[EQUIP_SLOT_LEFT_MAGIC] =
+                                    MAGIC_IN_CELL(sp->choice_index);
                             MoveImage(&sp->rect, 788, 124);
                         }
 
@@ -781,9 +785,9 @@ moved:
                 }
 
                 if (row != sp->choice_index) {
-                    cd_read_member(ARCHIVE_EQUIP, sp->choice_index + 995, CD_BUFFER);
+                    cd_read_member(ARCHIVE_EQUIP, MAGIC_WORDS_FILE(sp->choice_index), CD_BUFFER);
                     tim_load_images_at(CD_BUFFER, &sp->state.vram[0], &sp->state.vram[1], 1);
-                    sp->choice_id = sp->choice_index;
+                    sp->choice_id = MAGIC_IN_CELL(sp->choice_index);
                     player_compute_derived_stats(1);
                 }
             }

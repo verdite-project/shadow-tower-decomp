@@ -20,6 +20,7 @@
 #include <game/player/player.h>
 #include <game/sound/sound.h>
 #include <kf/lib/countof.h>
+#include <kf/lib/port_magic.h>
 
 /* Plays sound `id` at the effect's position. */
 ADDRESS(0x80035cc8, 0x3c)
@@ -131,7 +132,7 @@ void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos)
         value = viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC];
     }
 
-    level = value / 6;
+    level = MAGIC_LIKE(value) / 6;
     if (level < 6) {
         /* As retail: levels 3-5 write past the six bias entries. */
         bias[level * 2] = bias[level * 2 + 1] = (u16)viewer.attributes[level + 11];

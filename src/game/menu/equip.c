@@ -25,6 +25,8 @@
 #include <game/player/player.h>
 #include <game/item/item_ids.h>
 #include <kf/lib/countof.h>
+#include <kf/lib/port_magic.h>
+#include <kf/lib/port_hook.h>
 #include <game/menu/equip_arrange_local.h>
 
 RODATA(0x80013880, 0xf4)
@@ -380,6 +382,7 @@ int menu_equip_pick_slot(int *sel) {
                     }
                 }
 
+                KF_PORT_HOOK(magic_listed);
                 if (equip_magic_list.count) {
                     play_confirm_sound();
                     sp->mode = (sp->mode | EQUIP_MENU_MAGIC_LIST) & ~EQUIP_MENU_SLOT_LIST;
@@ -583,7 +586,7 @@ void menu_equip_pick_magic(void) {
         }
 
         list = &equip_magic_list;
-        if (!(*bits & (1 << list->entries[sp->scroll + sp->cursor]))) {
+        if (!MAGIC_IS_IN(bits, list->entries[sp->scroll + sp->cursor])) {
             play_refuse_sound();
         } else {
             play_confirm_sound();

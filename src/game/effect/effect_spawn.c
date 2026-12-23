@@ -9,6 +9,7 @@
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <kf/lib/abi.h>
+#include <kf/lib/port_hook.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
@@ -51,6 +52,7 @@ StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ..
     if (e != NULL) {
         e->flags = flags;
         e->kind = kind;
+        KF_PORT_HOOK(effect_spawned, e);
         if (pos != NULL) {
             e->position = *pos;
         }

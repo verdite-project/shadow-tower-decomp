@@ -16,6 +16,7 @@
 #include <game/menu/menu_main.h>
 #include <game/player/stats.h>
 #include <kf/lib/countof.h>
+#include <kf/lib/port_magic.h>
 #include <game/player/player_ids.h>
 
 /*
@@ -117,7 +118,7 @@ void player_total_attributes(void) {
     }
 
     if (viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC] != EQUIP_NONE) {
-        at->right_magic_attr = viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC] / 3;
+        at->right_magic_attr = MAGIC_LIKE(viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC]) / 3;
         at->right_magic_bonus =
                 *(at->right_magic_attr +
                         effects.defs[viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC]].element_damage);
@@ -127,7 +128,7 @@ void player_total_attributes(void) {
     }
 
     if (viewer.equipment[EQUIP_SLOT_LEFT_MAGIC] != EQUIP_NONE) {
-        at->left_magic_attr = viewer.equipment[EQUIP_SLOT_LEFT_MAGIC] / 3;
+        at->left_magic_attr = MAGIC_LIKE(viewer.equipment[EQUIP_SLOT_LEFT_MAGIC]) / 3;
         at->left_magic_bonus =
                 *(at->left_magic_attr +
                         effects.defs[viewer.equipment[EQUIP_SLOT_LEFT_MAGIC]].element_damage);

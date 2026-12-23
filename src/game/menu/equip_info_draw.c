@@ -9,6 +9,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
+#include <kf/lib/port_magic.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -442,13 +443,17 @@ void menu_equip_info_draw_magic(void) {
     DVECTOR pos = { 20, 152 };
     int row, col, bit;
 
-    KF_PORT_HOOK(menu_focus, PORT_FOCUS_RING_MAGIC, sp->choice_index);
+    KF_PORT_HOOK(menu_focus, PORT_FOCUS_RING_MAGIC, MAGIC_IN_CELL(sp->choice_index));
     sp->style[0].cd |= 0x80;
     ui_draw_text(
-            (u16 *)(sp->item_messages->text + sp->item_messages->offsets[512 + sp->choice_index]),
+            MAGIC_NAME_WIDE(MAGIC_IN_CELL(sp->choice_index),
+                    (u16 *)(sp->item_messages->text +
+                            sp->item_messages
+                                    ->offsets[512 + MAGIC_LIKE(MAGIC_IN_CELL(sp->choice_index))])),
             14, 136, &sp->style[0]);
     sp->style[0].cd &= 0x7f;
     ui_draw_cell_grid(&pos, &sp->state.vram[0], &sp->state.vram[1], &sp->style[0], 983044);
+    KF_PORT_HOOK(magic_words, MAGIC_IN_CELL(sp->choice_index));
     sp->cursor_rect.w = 48;
     sp->cursor_rect.h = 24;
     sp->cursor_rect.x = (short)(sp->choice_index / 3) * 49 + 11;
@@ -470,7 +475,7 @@ void menu_equip_info_draw_magic(void) {
         sp->image_rect.x = 11;
         sp->tex_pos.vx = 640;
         for (col = 0, bit = row; col < 6; bit += 3, col++) {
-            if (!(*sp->ring_magic & (1 << bit))) {
+            if (!MAGIC_CELL_IS_LIT(sp->ring_magic, bit)) {
                 ui_fill_rect(&sp->image_rect, &dim, 1);
                 ui_add_draw_mode(2, 0, 0);
             }

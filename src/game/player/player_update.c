@@ -7,6 +7,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <kf/lib/null.h>
+#include <kf/lib/port_hook.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <psyq/libc.h>
@@ -152,7 +153,9 @@ void player_update_hands(void) {
     }
 
     if (viewer.shot_magic[0] != 0xff && --viewer.shot_countdown[0] == 0) {
+        KF_PORT_HOOK(magic_shot, viewer.shot_magic[0], 0);
         player_fire_magic_shot(viewer.shot_magic[0], 0);
+        KF_PORT_HOOK(magic_shot_fired);
         if (--viewer.shots_left[0] == 0) {
             viewer.shot_magic[0] = 0xff;
         } else {
@@ -161,7 +164,9 @@ void player_update_hands(void) {
     }
 
     if (viewer.shot_magic[1] != 0xff && --viewer.shot_countdown[1] == 0) {
+        KF_PORT_HOOK(magic_shot, viewer.shot_magic[1], 1);
         player_fire_magic_shot(viewer.shot_magic[1], 1);
+        KF_PORT_HOOK(magic_shot_fired);
         if (--viewer.shots_left[1] == 0) {
             viewer.shot_magic[1] = 0xff;
         } else {

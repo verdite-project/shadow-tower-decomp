@@ -6,6 +6,8 @@
 #include <kf/lib/address.h>
 #include <kf/lib/countof.h>
 #include <kf/lib/types.h>
+#include <kf/lib/port_magic.h>
+#include <kf/lib/port_hook.h>
 #include <game/effect/effect.h>
 
 ADDRESS(0x8003bc10, 0x30)
@@ -30,7 +32,8 @@ void effects_run(void) {
     for (effects.index = 0; effects.index < ST_EFFECT_SLOTS; effects.index++) {
         if (e->flags != ST_EFFECT_FREE) {
             effects.cur = e;
-            effects.def = KF_PAST_END_ADDRESS(effects.defs, e->kind, ARRAY_COUNT(effects.defs));
+            effects.def = KF_PAST_END_ADDRESS(
+                    effects.defs, MAGIC_OF_EFFECT(e), ARRAY_COUNT(effects.defs));
             if (--e->life == -1) {
                 e->flags = ST_EFFECT_FREE;
             } else {
@@ -40,4 +43,6 @@ void effects_run(void) {
 
         e++;
     }
+
+    KF_PORT_HOOK(effects_ran);
 }

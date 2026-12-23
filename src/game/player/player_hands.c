@@ -11,6 +11,7 @@
 #include <stdarg.h>
 #include <kf/lib/null.h>
 #include <kf/lib/port_hook.h>
+#include <kf/lib/port_magic.h>
 #include <RAND.H>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -44,7 +45,7 @@ void player_load_magic(u16 id, u8 slot) {
     u_long size;
 
     if (id != 0xffff) {
-        item = id;
+        item = MAGIC_LIKE(id);
     }
 
     if (viewer.magic_ids[slot] != 255) {
@@ -71,9 +72,10 @@ void player_load_magic(u16 id, u8 slot) {
     }
 
     viewer.magic_ids[slot] = item;
+    KF_PORT_HOOK(magic_loaded, id, slot);
     if (item != 255) {
-        viewer.magic_defs[slot] = &effects.defs[item];
-        cd_read_member(ARCHIVE_FDAT, item * 4 + 740, (u_long *)viewer.magic_buffers[slot]);
+        viewer.magic_defs[slot] = &effects.defs[MAGIC_IN_HAND(item, slot)];
+        cd_read_member(ARCHIVE_FDAT, MAGIC_FILE(id, item, 0), (u_long *)viewer.magic_buffers[slot]);
         p = viewer.magic_buffers[slot];
         n = *(u16 *)p;
         p += 4;
@@ -89,10 +91,10 @@ void player_load_magic(u16 id, u8 slot) {
             part++;
         }
 
-        cd_read_member(ARCHIVE_FDAT, item * 4 + 741, cd_file_buffer);
+        cd_read_member(ARCHIVE_FDAT, MAGIC_FILE(id, item, 1), cd_file_buffer);
         tim_load_images_at(cd_file_buffer, &pix[slot], &clut[slot], 0);
         DrawSync(0);
-        sound_bank_load(ARCHIVE_FDAT, item * 4 + 742, slot + 6);
+        sound_bank_load(ARCHIVE_FDAT, MAGIC_FILE(id, item, 2), slot + 6);
     }
 
     viewer.magic_gauge_delay = 30;
@@ -874,13 +876,13 @@ void player_cast_magic(u8 magic, u8 hand) {
         return;
     }
 
-    rec = &effects.defs[magic];
+    rec = &effects.defs[MAGIC_IN_HAND(magic, hand)];
     cost = rec->mp_cost;
     if (viewer.mp < cost) {
         return;
     }
 
-    KF_PORT_HOOK(magic_cast, magic, &cost);
+    KF_PORT_HOOK(magic_cast, MAGIC_IN_HAND(magic, hand), &cost);
     viewer.mp -= cost;
     viewer.shot_magic[hand] = magic;
     switch (magic) {

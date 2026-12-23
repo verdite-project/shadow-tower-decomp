@@ -10,6 +10,7 @@
 
 #include <kf/lib/types.h>
 #include <kf/lib/offsetof.h>
+#include <kf/lib/port_magic.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/gfx/gfx.h>
@@ -90,7 +91,7 @@ KF_RETAIL_LAYOUT(StEffectSize, sizeof(StEffect) == 88);
  * defs[0..169] (FDAT member 480's fourth block, 4080 bytes); the effect
  * kinds from 176 up have none (effects_run). */
 typedef struct {
-    StEffectDef defs[176];
+    StEffectDef defs[MAGIC_ROOM];
     StEffect slots[ST_EFFECT_SLOTS]; /* 0x1080 */
     StEffectDef *def; /* 0x3c80: the current effect's definition */
     StEffect *cur; /* 0x3c84: the effect being run */

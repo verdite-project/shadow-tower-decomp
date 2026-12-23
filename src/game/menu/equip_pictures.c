@@ -18,6 +18,7 @@
 #include <game/menu/menu_main.h>
 #include <game/player/stats.h>
 #include <kf/lib/countof.h>
+#include <kf/lib/port_magic.h>
 #include <game/menu/menu_local.h>
 
 RODATA(0x800128d0, 0xfb0)
@@ -136,7 +137,7 @@ void equip_load_slot_picture(int slot) {
     }
 
     if (slot == 6 || slot == 12) {
-        file = *id != 0xffff ? *id + first : none;
+        file = *id != 0xffff ? MAGIC_SLOT_FILE(*id, first) : none;
     } else {
         file = (*id != 0xffff ? ITEM_EQUIP_PICTURE(*id, first) : none) * 3 + 2;
     }
@@ -154,7 +155,7 @@ void equip_load_slot_picture(int slot) {
     }
 
     tim_load_images_at(data, &pos[slot], NULL, 1);
-    if (*id != 0xffff && vis_table_c.types[*id].category == 9) {
+    if (*id != 0xffff && WORN_CATEGORY(slot, *id) == 9) {
         if (slot == 3) {
             rect.x = pos[3].vx;
             rect.y = pos[3].vy;
@@ -170,7 +171,7 @@ void equip_load_slot_picture(int slot) {
             DrawSync(0);
             MoveImage(&rect, pos[17].vx, pos[17].vy);
         }
-    } else if (*id != 0xffff && vis_table_c.types[*id].category == 10) {
+    } else if (*id != 0xffff && WORN_CATEGORY(slot, *id) == 10) {
         image = (u_long *)((u8 *)image + (image[0] + 4));
         tim_load_images_at(image + 1, &pos[2], NULL, 1);
     }
