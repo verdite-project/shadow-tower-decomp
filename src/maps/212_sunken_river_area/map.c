@@ -45,7 +45,7 @@ void map_restore_progress(void) {
     if (game_progress.event_flags2.bit.f9 == 1) {
         b = vis_table_b.entries;
         fdat_801edcd8 = 0xff;
-        for (i = 239; i != -1; i--) {
+        for (i = OBJECT_ROOM - 1; i != -1; i--) {
             if (b->type == 151) {
                 b->visibility = 2;
             }
@@ -118,7 +118,7 @@ void map_update_events(void) {
     if (fdat_801edcdc == 1) {
         AreaObject *rising_bridge = vis_table_b.entries;
 
-        for (i = 239; i != -1; i--) {
+        for (i = OBJECT_ROOM - 1; i != -1; i--) {
             if (rising_bridge->type == 151) {
                 rising_bridge->position.vy += 24;
             }
@@ -131,7 +131,7 @@ void map_update_events(void) {
         }
     } else if (fdat_801edcdc == 2) {
         b = vis_table_b.entries;
-        for (i = 239; i != -1; i--) {
+        for (i = OBJECT_ROOM - 1; i != -1; i--) {
             if (b->type == 151) {
                 b->visibility = 2;
             }

@@ -37,7 +37,7 @@ int object_find_in_reach(CollisionRequest *req) {
     int dz;
     int dist;
 
-    for (i = 0; i < 240; i++, e++) {
+    for (i = 0; i < OBJECT_ROOM; i++, e++) {
         if (e->type == 0xffff || e == vis_table_b.current) {
             continue;
         }
@@ -91,7 +91,7 @@ int object_find_usable(int start, CollisionState *req) {
     short d;
     u8 k;
 
-    for (i = start; i < 240; i++, e++) {
+    for (i = start; i < OBJECT_ROOM; i++, e++) {
         if (e->type == 0xffff) {
             continue;
         }
@@ -203,7 +203,7 @@ void objects_toggle_by_link_id(int key)
         return;
     }
 
-    i = 240;
+    i = OBJECT_ROOM;
     while (i--) {
         switch (e->kind) {
         case 'T':
@@ -309,7 +309,7 @@ void objects_try_key(int key)
         return;
     }
 
-    i = 240;
+    i = OBJECT_ROOM;
     while (i--) {
         object_try_key(e, key);
         e++;

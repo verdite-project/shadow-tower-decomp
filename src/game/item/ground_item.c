@@ -30,7 +30,7 @@ void ground_items_clear(void) {
     vis_table_c.ground_item_counts[4] = 0;
     vis_table_c.ground_item_counts[3] = 0;
     vis_table_c.ground_item_counts[2] = 0;
-    i = 64;
+    i = GROUND_ITEM_ROOM;
     while (i--) {
         c->item = 0xffff;
         c->state = GROUND_ITEM_NONE;
@@ -89,7 +89,7 @@ void ground_item_remove(GroundItem *c) {
     int i = ((u8 *)c - (u8 *)vis_table_c.entries) / sizeof(GroundItem);
     int n;
 
-    if (i < 32) {
+    if (GROUND_ITEM_IS_PLACED(i)) {
         vis_table_c.ground_item_counts[1]--;
     } else {
         if (i < 48) {
@@ -159,6 +159,8 @@ void ground_items_load(GroundItemFileEntry *src) {
             c++;
         }
     }
+
+    KF_PORT_HOOK(ground_items_load, src - 32);
 }
 
 /* The nearest lying item in view of the viewer within the request's reach
@@ -176,7 +178,7 @@ int ground_item_find_in_reach(CollisionRequest *req, int unused) {
 
     (void)unused;
     c = vis_table_c.entries;
-    for (i = 0; i < 64; i++, c++) {
+    for (i = 0; i < GROUND_ITEM_ROOM; i++, c++) {
         if (c->state != GROUND_ITEM_FALLING && c->state != GROUND_ITEM_RESTING) {
             continue;
         }
@@ -372,7 +374,7 @@ void ground_items_update(void) {
     CollisionRequest req;
     GroundItem *c = vis_table_c.entries;
     ItemType *rec;
-    int i = 64;
+    int i = GROUND_ITEM_ROOM;
     int h;
 
     while (i--) {

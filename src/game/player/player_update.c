@@ -278,7 +278,7 @@ void player_update(void) {
             pad_clear_input();
             pad_vibrate(0);
             entry = vis_table_b.entries;
-            left = 240;
+            left = OBJECT_ROOM;
             while (left--) {
                 if (entry->kind == OBJECT_KIND_SOUND && entry->kind_data.snd.voice != -1) {
                     sound_stop(entry->kind_data.snd.voice, entry->params.snd.sound + 1108);
@@ -565,7 +565,7 @@ status:
                             viewer.red_fade = viewer.red_fade_step = viewer.yellow_fade =
                                     viewer.yellow_fade_step = 0;
                             fade_run_frames(2, 4096, 4096, 256);
-                            n = 240;
+                            n = OBJECT_ROOM;
                             while (n--) {
                                 if (b->kind == OBJECT_KIND_SOUND && b->kind_data.snd.voice != -1) {
                                     sound_stop(b->kind_data.snd.voice, b->params.snd.sound + 1108);
@@ -588,7 +588,7 @@ status:
                             AreaObject *b;
 
                             b = vis_table_b.entries;
-                            n = 240;
+                            n = OBJECT_ROOM;
                             while (n--) {
                                 if (b->kind == OBJECT_KIND_SOUND && b->kind_data.snd.voice != -1) {
                                     sound_stop(b->kind_data.snd.voice, b->params.snd.sound + 1108);

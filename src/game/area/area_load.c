@@ -578,7 +578,7 @@ void area_load_update(void) {
 
         area_state.load_step = 240;
         b = vis_table_b.entries;
-        for (i = 239; i != -1; i--) {
+        for (i = OBJECT_ROOM - 1; i != -1; i--) {
             if (b->kind == OBJECT_KIND_SOUND && b->kind_data.snd.voice != -1) {
                 sound_stop(b->kind_data.snd.voice, b->params.snd.sound + 1108);
                 b->kind_data.snd.voice = -1;
@@ -645,7 +645,7 @@ phase3:
             }
 
             b = vis_table_b.entries;
-            for (i = 239; i != -1; i--) {
+            for (i = OBJECT_ROOM - 1; i != -1; i--) {
                 if (b->anim_slot.slot) {
                     anim_slot_free(b->anim_slot.slot);
                     if (b->anim_slot.slot) {
@@ -658,7 +658,7 @@ phase3:
             }
 
             c = vis_table_c.entries;
-            for (i = 63; i != -1; i--) {
+            for (i = GROUND_ITEM_ROOM - 1; i != -1; i--) {
                 if (c->anim_slot.slot) {
                     anim_slot_free(c->anim_slot.slot);
                     if (c->anim_slot.slot) {

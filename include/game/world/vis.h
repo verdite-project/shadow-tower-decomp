@@ -488,7 +488,7 @@ typedef struct {
 
 typedef struct {
     AreaObjectType types[332]; /* records 300.. come from the area file (area_load_update) */
-    AreaObject entries[240];
+    AreaObject entries[OBJECT_ROOM];
     u8 unk71a0[4];
     s16 push_x; /* 0x71a4..0x71a8: cleared by player_update_status */
     s16 push_y;
@@ -496,7 +496,7 @@ typedef struct {
     u8 unk71AA[2];
     AreaObjectType *current_type; /* 0x71ac: the record of the entry objects_update is updating */
     AreaObject *current; /* 0x71b0: an entry object_find_in_reach skips */
-    u16 list[96]; /* 0x71b4 */
+    u16 list[OBJECTS_IN_VIEW]; /* 0x71b4 */
     u8 count; /* 0x7274 */
     u8 unk7275;
     s16 unk7276; /* 0x7276..0x727a: cleared by objects_clear */
@@ -559,7 +559,7 @@ typedef struct {
     u8 ground_item_counts
             [6]; /* [0]: drops made; [2], [3]: slots used of entries[32..47], [48..63] */
     u8 count; /* 0x0006 */
-    u8 list[64]; /* 0x0007 */
+    u8 list[GROUND_ITEM_ROOM]; /* 0x0007 */
     u8 unk0047;
     u32 placed_bits[ITEM_PLACED_WORDS]; /* 0x0048: one bit per loaded id (ground_items_load) */
     u32 collected_bits[ITEM_COLLECTED_WORDS]; /* 0x0070: one bit per id (266 ids) */
@@ -567,7 +567,7 @@ typedef struct {
             [MODEL_ITEM_SLOTS]; /* 0x0094: a slot per ItemType model, 0xff unassigned (item_model_slots_clear) */
     s32 next_model_slot; /* 0x0114: the next slot to assign */
     ItemType types[ITEM_ROOM]; /* 0x0118 */
-    GroundItem entries[64]; /* 0x3710 */
+    GroundItem entries[GROUND_ITEM_ROOM]; /* 0x3710 */
 } ItemTable;
 
 KF_RETAIL_LAYOUT(CollisionStateWallNormalAt0x8C, offsetof(CollisionState, wall_normal) == 0x8c);

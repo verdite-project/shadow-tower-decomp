@@ -37,7 +37,7 @@ void player_warp(StWarp *to, int keep_arg) {
     u8 area;
     int j;
 
-    for (i = 240; i != 0; i--) {
+    for (i = OBJECT_ROOM; i != 0; i--) {
         if (e->kind == OBJECT_KIND_WARP) {
             e->kind_data.b[0] = 1;
         }

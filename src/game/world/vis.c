@@ -254,17 +254,17 @@ void vis_collect_objects(void) {
 
     e = vis_table_b.entries;
     vis_table_b.count = 0;
-    i = 240;
+    i = OBJECT_ROOM;
     while (i--) {
         if (e->type < 280) {
             e->flags &= 0x7f;
             if (vis_id_is_visible(e->block) || e->kind == OBJECT_KIND_SOUND) {
-                if (vis_table_b.count >= 96) {
+                if (vis_table_b.count >= OBJECTS_IN_VIEW) {
                     return;
                 }
 
                 e->flags |= 0x80;
-                vis_table_b.list[vis_table_b.count] = 239 - i;
+                vis_table_b.list[vis_table_b.count] = OBJECT_ROOM - 1 - i;
                 vis_table_b.count++;
             }
         } else {
@@ -282,10 +282,10 @@ void vis_collect_ground_items(void) {
 
     e = vis_table_c.entries;
     vis_table_c.count = 0;
-    i = 64;
+    i = GROUND_ITEM_ROOM;
     while (i--) {
         if (e->item != 0xffff && e->area == area_state.area && vis_id_is_visible(e->block)) {
-            vis_table_c.list[vis_table_c.count] = 63 - i;
+            vis_table_c.list[vis_table_c.count] = GROUND_ITEM_ROOM - 1 - i;
             vis_table_c.count++;
         }
 

@@ -21,7 +21,7 @@ void map_restore_progress(void) {
 
     if (door->state == 0xff) {
         b = vis_table_b.entries;
-        i = 240;
+        i = OBJECT_ROOM;
         while (i--) {
             if (b->type == 41 || b->type == 43 || b->type == 148) {
                 b->kind = OBJECT_KIND_NONE;
@@ -62,7 +62,7 @@ void map_update_switch_objects(void) {
     if (fdat_801eda08 == 0 && sw->state == 0xff) {
         AreaObject *b;
 
-        for (i = 239, b = vis_table_b.entries; i != -1; i--, b++) {
+        for (i = OBJECT_ROOM - 1, b = vis_table_b.entries; i != -1; i--, b++) {
             if (b->type == 41 || b->type == 43 || b->type == 148) {
                 b->kind = OBJECT_KIND_NONE;
                 if (b->type == 148) {
@@ -83,7 +83,7 @@ void map_update_switch_objects(void) {
     } else if (fdat_801eda08 == 0xff && sw->state == 0) {
         AreaObject *b;
 
-        for (i = 239, b = vis_table_b.entries; i != -1; i--, b++) {
+        for (i = OBJECT_ROOM - 1, b = vis_table_b.entries; i != -1; i--, b++) {
             if (b->type == 41) {
                 b->kind = 3;
             }

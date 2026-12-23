@@ -28,6 +28,14 @@
  * sounds, CREATURE_BANK(type) the slot of their bank, and
  * CREATURE_BANK_LIKE(slot) the disc's slot that has the same buffer.
  *
+ * OBJECT_ROOM is how many objects the table holds, OBJECTS_IN_FILE(src) how
+ * many the area file's list at `src` has, OBJECTS_IN_VIEW how many are drawn.
+ * Whether one was taken away, unlocked or opened for good when its area was
+ * left is asked with OBJECT_WAS_REMOVED, _UNLOCKED and _FINISHED.
+ *
+ * GROUND_ITEM_ROOM is how many items can lie about: the area's first
+ * (GROUND_ITEM_IS_PLACED), then what was dropped.
+ *
  * ANIM_ROOM is how many models can move at once, MODEL_HEAP_BYTES the memory
  * the models of an area share, FILE_BUFFER_BYTES what the largest file read
  * at once (an area's lists) may have, PACKET_WORDS the words of what is drawn
@@ -51,6 +59,17 @@
 #define CREATURE_BANK_LIKE(slot) (slot)
 #define SOUND_ROOM 1232
 #define SOUND_BANK_ROOM 322
+#define OBJECT_ROOM 240
+#define OBJECTS_IN_FILE(src) 240
+#define OBJECTS_IN_VIEW 96
+#define OBJECT_WAS_REMOVED(area, i) \
+    (game_progress.objects_removed[area][(i) / 32] & (1 << ((i) % 32)))
+#define OBJECT_WAS_UNLOCKED(area, i) \
+    (game_progress.objects_unlocked[area][(i) / 32] & (1 << ((i) % 32)))
+#define OBJECT_WAS_FINISHED(area, i) \
+    (game_progress.objects_finished[area][(i) / 32] & (1 << ((i) % 32)))
+#define GROUND_ITEM_ROOM 64
+#define GROUND_ITEM_IS_PLACED(index) ((index) < 32)
 #define ANIM_ROOM 16
 #define MODEL_HEAP_BYTES 0x56400
 #define FILE_BUFFER_BYTES 0x12000

@@ -22,7 +22,7 @@ void object_play_sound(AreaObject *e, int sound) {
 ADDRESS(0x8004eda8, 0x58)
 void objects_clear(void) {
     AreaObject *e = vis_table_b.entries;
-    u16 i = 240;
+    u16 i = OBJECT_ROOM;
 
     while (i--) {
         e->type = 0xffff;

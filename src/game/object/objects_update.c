@@ -66,7 +66,7 @@ void objects_update(void) {
     int off;
     u16 n;
 
-    for (i = 240; i != 0; e++, i--) {
+    for (i = OBJECT_ROOM; i != 0; e++, i--) {
         if (e->type == 0xffff) {
             continue;
         }
@@ -459,7 +459,7 @@ void objects_update(void) {
                 }
 
                 group = e->params.b[3];
-                for (o = vis_table_b.entries, j = 0; j < 240; j++, o++) {
+                for (o = vis_table_b.entries, j = 0; j < OBJECT_ROOM; j++, o++) {
                     if ((o->kind == OBJECT_KIND_DOOR || o->kind == OBJECT_KIND_GATE) &&
                             o->params.door.lock == group) {
                         if (o->state == DOOR_STATE_SHUT) {
@@ -488,7 +488,7 @@ void objects_update(void) {
                     }
 
                     group = e->params.b[3];
-                    for (o = vis_table_b.entries, j = 0; j < 240; j++, o++) {
+                    for (o = vis_table_b.entries, j = 0; j < OBJECT_ROOM; j++, o++) {
                         if (o->kind == OBJECT_KIND_DOOR && o->params.door.lock == group) {
                             if (o->state == DOOR_STATE_SHUT) {
                                 o->params.door.mode = DOOR_MODE_STAY_OPEN;
@@ -554,7 +554,7 @@ void objects_update(void) {
             break;
         }
         case 3:
-            object_spawn_side_parts(e, (u16)(240 - i));
+            object_spawn_side_parts(e, (u16)(OBJECT_ROOM - i));
             break;
         case 4:
         case 8:
@@ -612,7 +612,7 @@ void objects_update(void) {
 
             break;
         case 5:
-            object_spawn_forward_parts(e, (u16)(240 - i));
+            object_spawn_forward_parts(e, (u16)(OBJECT_ROOM - i));
             break;
         case 6:
             if (e->params.b[0]) {
@@ -664,7 +664,7 @@ void objects_update(void) {
 
             break;
         case 7:
-            object_spawn_side_parts_alt(e, (u16)(240 - i));
+            object_spawn_side_parts_alt(e, (u16)(OBJECT_ROOM - i));
             break;
         case OBJECT_KIND_SEQUENCE: {
             Creature *a;
@@ -798,7 +798,7 @@ void objects_update(void) {
             viewer.warp_return.dy = viewer.position.vy - (viewer.warp_return.y << 12);
             viewer.warp_return.dz = viewer.position.vz - (viewer.warp_return.z << 12);
             viewer.warp_return.yaw = e->rotation.vy + 2048;
-            for (j = 240, o = vis_table_b.entries; j != 0; j--, o++) {
+            for (j = OBJECT_ROOM, o = vis_table_b.entries; j != 0; j--, o++) {
                 if (o->kind == e->kind) {
                     o->kind_data.b[0] = 1;
                 }

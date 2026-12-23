@@ -226,7 +226,7 @@ void player_examine(long *pos, SVECTOR *rot) {
                 pad_clear_input();
                 pad_vibrate(0);
                 b = vis_table_b.entries;
-                n = 240;
+                n = OBJECT_ROOM;
                 while (n--) {
                     if (b->kind == OBJECT_KIND_SOUND && b->kind_data.snd.voice != -1) {
                         sound_stop(b->kind_data.snd.voice, b->params.snd.sound + 1108);

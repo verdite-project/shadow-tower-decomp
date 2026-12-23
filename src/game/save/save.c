@@ -215,28 +215,28 @@ void area_restore_snapshot(int area) {
         }
     }
 
-    for (i = 0; i < 240; b++, i++) {
-        if (game_progress.objects_removed[area][i / 32] & BIT(i)) {
+    for (i = 0; i < OBJECT_ROOM; b++, i++) {
+        if (OBJECT_WAS_REMOVED(area, i)) {
             b->type = 0xffff;
         } else {
             switch (b->kind) {
             default:
-                if (game_progress.objects_unlocked[area][i / 32] & BIT(i)) {
+                if (OBJECT_WAS_UNLOCKED(area, i)) {
                     b->params.door.lock = DOOR_UNLOCKED;
                 }
 
-                if (game_progress.objects_finished[area][i / 32] & BIT(i)) {
+                if (OBJECT_WAS_FINISHED(area, i)) {
                     b->state = 255;
                 }
 
                 break;
             case OBJECT_KIND_DOOR:
             case OBJECT_KIND_MODEL_DOOR:
-                if (game_progress.objects_unlocked[area][i / 32] & BIT(i)) {
+                if (OBJECT_WAS_UNLOCKED(area, i)) {
                     b->params.door.lock = DOOR_UNLOCKED;
                 }
 
-                if (game_progress.objects_finished[area][i / 32] & BIT(i)) {
+                if (OBJECT_WAS_FINISHED(area, i)) {
                     n = b->params.door.n_blocks;
                     while (n--) {
                         t = vis_records[b->params.door.block_b + n].part;
@@ -257,11 +257,11 @@ void area_restore_snapshot(int area) {
 
                 break;
             case OBJECT_KIND_GROUP_GATE:
-                if (game_progress.objects_unlocked[area][i / 32] & BIT(i)) {
+                if (OBJECT_WAS_UNLOCKED(area, i)) {
                     b->params.door.lock = DOOR_UNLOCKED;
                 }
 
-                if (game_progress.objects_finished[area][i / 32] & BIT(i)) {
+                if (OBJECT_WAS_FINISHED(area, i)) {
                     b->state = 255;
                     b->anim_frame = 0;
                     b->anim = 1;

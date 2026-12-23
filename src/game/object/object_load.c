@@ -3,6 +3,7 @@
  * 240 24-byte entries (WIP module).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <game/cd/cd.h>
 #include <game/core/data.h>
@@ -34,7 +35,8 @@ void objects_load(u8 *src) {
         table->push_y = 0;
         table->push_x = 0;
     }
-    for (i = 239; i != -1; i--) {
+    KF_PORT_HOOK(objects_load);
+    for (i = OBJECTS_IN_FILE(src) - 1; i != -1; i--) {
         if (*(u16 *)(src + 4) == 0xffff) {
             e->type = 0xffff;
         } else {
