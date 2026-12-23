@@ -133,6 +133,9 @@
  * KF_PORT_SKIP(name, args...), at the top of a void function's body: a port may
  * do without the call. model_offset_textures(model) is the one site: a model
  * whose textures the port keeps outside VRAM is not to be moved in it.
+ * creature_examined(e), in player_examine, is not at a top but where the
+ * function has nothing left to do but talk to e, the creature the player
+ * faces: a mod's own talk may stand in its place.
  */
 #define KF_PORT_SKIP(name, args...)
 

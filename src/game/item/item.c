@@ -121,6 +121,7 @@ void player_examine(long *pos, SVECTOR *rot) {
         }
 
         if (angle_is_after((short)down, rot->vx) && angle_is_after(rot->vx, (short)up)) {
+            KF_PORT_SKIP(creature_examined, a);
             if (angle_within(rot->vy, a->rotation.vy, 512)) {
                 creature_talk(a, 0, 0);
             }
