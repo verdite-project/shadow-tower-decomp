@@ -295,6 +295,7 @@ done:
         viewer.vertical_speed = 0;
     }
 
+    KF_PORT_HOOK(player_vertical_speed);
     if (viewer.vertical_speed > 128) {
         vertical_speed_pitch = (viewer.vertical_speed - 128) / 2;
     } else if (viewer.vertical_speed < -128) {

@@ -92,6 +92,11 @@
  * the keys) whether the item is used up. creature_spawned(e) and
  * creature_gone(e) follow a creature, item_picked_up(id) and magic_cast(magic, hand) only observe.
  *
+ * player_limits (player_update.c, once this tick's walk_speed_max and
+ * yaw_speed_max are worked out and before the player moves) may change them
+ * and move the player; player_vertical_speed (player_update_motion, after its
+ * step of viewer.vertical_speed) may set it.
+ *
  * The GNU spelling `args...` is used because the retail preprocessors (GCC
  * 2.5.7 to 2.7.2) do not accept C99's `...`/__VA_ARGS__; a call with only the
  * name, KF_PORT_HOOK(frame_begin), is fine.

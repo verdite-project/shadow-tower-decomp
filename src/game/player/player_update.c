@@ -423,6 +423,7 @@ void player_update(void) {
             }
         }
 
+        KF_PORT_HOOK(player_limits);
         switch (viewer.state) {
         case VIEWER_STATE_NORMAL:
             player_update_hands();
