@@ -293,7 +293,7 @@ void menu_arrange_list_draw_list(u8 grid) {
             }
 
             if (id != -1) {
-                ui_draw_text(MESSAGE_IN(sp->state.grid.messages, id), x, y + i * 16, color);
+                ui_draw_text(ITEM_NAME(sp->state.grid.messages, id), x, y + i * 16, color);
             }
         }
 

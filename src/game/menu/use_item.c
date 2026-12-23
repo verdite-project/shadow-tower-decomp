@@ -205,9 +205,9 @@ int menu_use_item_run(void) {
     tim_load_images_at((u_long *)(image + 4), &sp->image_vram[2], &sp->image_vram[3], 1);
     cd_state.load_cursor = CD_BUFFER;
     cd_read_member(ARCHIVE_ICON, 800, cd_state.load_cursor);
-    sp->state.page_list.entries = (s16 *)mem_alloc(92);
+    sp->state.page_list.entries = (s16 *)mem_alloc(ITEM_LIST_BYTES(92));
     sp->state.page_list.count = 0;
-    for (i = 268; i < ITEM_TYPES; i++) {
+    for (i = 268; i < ITEM_LIMIT; i++) {
         if ((vis_table_c.types[i].category == 20 || vis_table_c.types[i].category == 30) &&
                 inventory.counts[i].count != 0 && inventory.counts[i].in_bag == 0) {
             sp->state.page_list.entries[sp->state.page_list.count++] = i;
@@ -222,7 +222,7 @@ int menu_use_item_run(void) {
     }
 
     for (i = 0; i < n; i++) {
-        k = icons[sp->state.page_list.entries[i] - 266];
+        k = ITEM_USE_ICON(sp->state.page_list.entries[i], icons);
         p = CD_BUFFER;
         while (k--) {
             p = (u_long *)((u8 *)p + (*p + 4));
@@ -339,7 +339,7 @@ int menu_use_item_run(void) {
             }
 
             for (i = from; i < to; i++) {
-                k = icons[sp->state.page_list.entries[i] - 266];
+                k = ITEM_USE_ICON(sp->state.page_list.entries[i], icons);
                 p = CD_BUFFER;
                 while (k--) {
                     p = (u_long *)((u8 *)p + (*p + 4));

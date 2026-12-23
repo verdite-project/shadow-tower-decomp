@@ -192,7 +192,7 @@ void menu_equip_pick_item(void) {
         if (EQ.shown_id == -1) {
             cd_read_member(ARCHIVE_ICON, 801, cd_file_buffer);
         } else {
-            cd_read_member(ARCHIVE_ICON, vis_table_c.types[EQ.shown_id].icon + 600, cd_file_buffer);
+            cd_read_member(ARCHIVE_ICON, ITEM_ICON(EQ.shown_id) + 600, cd_file_buffer);
         }
 
         tim_load_images_at(cd_file_buffer, &pos, NULL, 1);
@@ -396,10 +396,11 @@ int menu_equip_pick_slot(int *sel) {
         }
 
         play_confirm_sound();
-        sp->state.list.ids = (s16 *)mem_alloc(ITEM_CUNES * sizeof(s16));
+        sp->state.list.ids = (s16 *)mem_alloc(ITEM_LIST_BYTES(ITEM_CUNES * sizeof(s16)));
         sp->state.list.count = 0;
         table = &vis_table_c;
-        for (i = 0; i < ITEM_CUNES; i++) {
+        for (i = 0; i < ITEM_GEAR_LIMIT; i++) {
+            ITEM_GEAR_ONLY(i)
             if (!inventory.counts[i].count || inventory.counts[i].in_bag ||
                     table->types[i].category == 255) {
                 continue;
@@ -494,7 +495,7 @@ int menu_equip_pick_slot(int *sel) {
         }
 
         if (cur != 0xffff) {
-            i = vis_table_c.types[cur].icon;
+            i = ITEM_ICON(cur);
         } else {
             i = -1;
         }

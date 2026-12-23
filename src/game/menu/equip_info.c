@@ -151,22 +151,22 @@ void menu_equip_info_run(void) {
     sp->state.vram[0].vy = 256;
     sp->state.vram[1].vx = 560;
     sp->state.vram[1].vy = 498;
-    sp->category_lists[0] = (s16 *)mem_alloc(40);
-    sp->category_lists[1] = (s16 *)mem_alloc(60);
-    sp->category_lists[2] = (s16 *)mem_alloc(40);
-    sp->category_lists[3] = (s16 *)mem_alloc(40);
-    sp->category_lists[4] = (s16 *)mem_alloc(70);
-    sp->category_lists[5] = (s16 *)mem_alloc(30);
-    sp->category_lists[6] = (s16 *)mem_alloc(140);
-    sp->category_lists[7] = (s16 *)mem_alloc(70);
-    sp->category_lists[8] = (s16 *)mem_alloc(40);
-    sp->category_lists[9] = (s16 *)mem_alloc(92);
-    sp->choices = (s16 *)mem_alloc(140);
+    sp->category_lists[0] = (s16 *)mem_alloc(ITEM_LIST_BYTES(40));
+    sp->category_lists[1] = (s16 *)mem_alloc(ITEM_LIST_BYTES(60));
+    sp->category_lists[2] = (s16 *)mem_alloc(ITEM_LIST_BYTES(40));
+    sp->category_lists[3] = (s16 *)mem_alloc(ITEM_LIST_BYTES(40));
+    sp->category_lists[4] = (s16 *)mem_alloc(ITEM_LIST_BYTES(70));
+    sp->category_lists[5] = (s16 *)mem_alloc(ITEM_LIST_BYTES(30));
+    sp->category_lists[6] = (s16 *)mem_alloc(ITEM_LIST_BYTES(140));
+    sp->category_lists[7] = (s16 *)mem_alloc(ITEM_LIST_BYTES(70));
+    sp->category_lists[8] = (s16 *)mem_alloc(ITEM_LIST_BYTES(40));
+    sp->category_lists[9] = (s16 *)mem_alloc(ITEM_LIST_BYTES(92));
+    sp->choices = (s16 *)mem_alloc(ITEM_LIST_BYTES(140));
     sp->category_counts[0] = sp->category_counts[1] = sp->category_counts[2] =
             sp->category_counts[3] = sp->category_counts[4] = sp->category_counts[5] =
                     sp->category_counts[6] = sp->category_counts[7] = sp->category_counts[8] =
                             sp->category_counts[9] = 0;
-    for (i = 0; i < ITEM_TYPES; i++) {
+    for (i = 0; i < ITEM_LIMIT; i++) {
         if (inventory.counts[i].count == 0 || inventory.counts[i].in_bag) {
             continue;
         }

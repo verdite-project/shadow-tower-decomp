@@ -6,6 +6,8 @@
 #ifndef ST_DATA_H
 #define ST_DATA_H
 
+#include <game/item/item_ids.h>
+#include <kf/lib/port_items.h>
 #include <kf/lib/types.h>
 #include <kf/lib/offsetof.h>
 #include <sys/types.h>
@@ -347,7 +349,7 @@ typedef struct {
 
 /* The counts of the 314 table C ids, then a halfword id table. */
 typedef struct {
-    ItemCount counts[314];
+    ItemCount counts[ITEM_ROOM];
     u16 shop_ids[14]; /* 0x13a: the shop's item ids */
     u8 shop_stock[14]; /* 0x156: their stock (src/game/save/save.c) */
     u8 unk164[4];

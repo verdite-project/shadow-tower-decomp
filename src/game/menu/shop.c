@@ -102,9 +102,10 @@ void shop_run(void) {
         }
     } else if ((sp->mode & SHOP_MODE_TRADE_HEALING_POTION) ||
                (sp->mode & SHOP_MODE_TRADE_MAGIC_POTION)) {
-        sp->state.list.ids = (s16 *)mem_alloc(530);
+        sp->state.list.ids = (s16 *)mem_alloc(ITEM_LIST_BYTES(530));
         sp->state.list.count = 0;
-        for (i = 0; i < ITEM_CUNES; i++) {
+        for (i = 0; i < ITEM_GEAR_LIMIT; i++) {
+            ITEM_GEAR_ONLY(i)
             if (inventory.counts[i].count != 0 && i != viewer.equipment[EQUIP_SLOT_RIGHT_RING] &&
                     i != viewer.equipment[EQUIP_SLOT_RIGHT_BRACELET] &&
                     i != viewer.equipment[EQUIP_SLOT_GLOVES] &&
@@ -128,9 +129,10 @@ void shop_run(void) {
             }
         }
     } else {
-        sp->state.list.ids = (s16 *)mem_alloc(530);
+        sp->state.list.ids = (s16 *)mem_alloc(ITEM_LIST_BYTES(530));
         sp->state.list.count = 0;
-        for (i = 0; i < ITEM_CUNES; i++) {
+        for (i = 0; i < ITEM_GEAR_LIMIT; i++) {
+            ITEM_GEAR_ONLY(i)
             if (inventory.counts[i].count != 0 &&
                     vis_table_c.types[i].max_durability != vis_table_c.types[i].durability) {
                 sp->state.list.ids[sp->state.list.count++] = i;
@@ -283,12 +285,10 @@ void shop_run(void) {
                     play_refuse_sound();
                 } else {
                     if (sp->mode & SHOP_MODE_BUY) {
-                        kind = vis_table_c
-                                       .types[inventory.shop_ids[sp->state.list
-                                                       .ids[sp->scroll + sp->cursor]]]
-                                       .icon;
+                        kind = ITEM_ICON(
+                                inventory.shop_ids[sp->state.list.ids[sp->scroll + sp->cursor]]);
                     } else {
-                        kind = vis_table_c.types[sp->state.list.ids[sp->scroll + sp->cursor]].icon;
+                        kind = ITEM_ICON(sp->state.list.ids[sp->scroll + sp->cursor]);
                     }
 
                     play_confirm_sound();

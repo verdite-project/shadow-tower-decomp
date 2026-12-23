@@ -14,7 +14,7 @@ ADDRESS(0x80055990, 0x2c)
 void item_counts_clear(void) {
     int i;
 
-    for (i = 0; i < ITEM_TYPES; i++) {
+    for (i = 0; i < ITEM_LIMIT; i++) {
         *(u8 *)&inventory.counts[i] = 0;
     }
 

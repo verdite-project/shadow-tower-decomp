@@ -60,7 +60,7 @@ void item_model_slots_clear(void) {
 /* 0 when id has been collected (ids below ITEM_CUNES keep a bit), else 1. */
 ADDRESS(0x80052d40, 0x58)
 int item_is_uncollected(int id) {
-    if (id < ITEM_CUNES) {
+    if (ITEM_IS_GEAR(id)) {
         if (vis_table_c.collected_bits[id / 32] & (1 << (id % 32))) {
             return 0;
         }
@@ -77,7 +77,7 @@ void item_record_pickup(u16 *id) {
         viewer.cunes_found++;
     }
 
-    if (*id < ITEM_CUNES) {
+    if (ITEM_IS_GEAR(*id)) {
         viewer.items_found++;
         vis_table_c.collected_bits[*id >> 5] |= 1 << (*id & 0x1f);
     }

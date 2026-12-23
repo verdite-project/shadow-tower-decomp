@@ -37,7 +37,8 @@ void map_pick_shopkeeper_line(void) {
     fdat_801ed8c4 = 1;
     least = 0xffff;
     none = 1;
-    for (i = 0; i < ITEM_CUNES; i++) {
+    for (i = 0; i < ITEM_GEAR_LIMIT; i++) {
+        ITEM_GEAR_ONLY(i)
         if (inventory.counts[i].count != 0 &&
                 vis_table_c.types[i].max_durability != vis_table_c.types[i].durability) {
             n = vis_table_c.types[i].repair_price * 2 / 3 *

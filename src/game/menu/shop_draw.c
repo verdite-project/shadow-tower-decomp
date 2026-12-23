@@ -100,8 +100,7 @@ void shop_draw_header(void) {
 /* The list rows shown at once. */
 #define LIST_ROWS 5
 
-#define LIST_TEXT(sp, id) \
-    ((u16 *)((sp)->state.list.messages->text + (sp)->state.list.messages->offsets[id]))
+#define LIST_TEXT(sp, id) ITEM_NAME((sp)->state.list.messages, id)
 
 ADDRESS(0x8002d574, 0x98)
 void shop_draw_cursor(void) {

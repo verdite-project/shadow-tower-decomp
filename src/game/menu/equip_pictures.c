@@ -202,7 +202,7 @@ void equip_load_item_slot_pictures(void) {
 
         if (ids[i] != 0xffff) {
             size = cd_read_member(
-                           ARCHIVE_ICON, vis_table_c.types[ids[i]].icon + 400, cd_state.load_cursor)
+                           ARCHIVE_ICON, ITEM_ICON(ids[i]) + 400, cd_state.load_cursor)
                    << 11;
             tim_load_images_at(cd_state.load_cursor, &pos, NULL, 1);
             used += size;

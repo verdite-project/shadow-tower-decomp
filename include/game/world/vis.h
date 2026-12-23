@@ -8,6 +8,7 @@
  * area state are shared with other modules (game/core/data.h); the scratchpad is
  * game/core/scratch.h.
  */
+#include <kf/lib/port_items.h>
 #include <kf/lib/types.h>
 #include <kf/lib/memory_layout.h>
 #include <kf/lib/offsetof.h>
@@ -557,12 +558,12 @@ typedef struct {
     u8 count; /* 0x0006 */
     u8 list[64]; /* 0x0007 */
     u8 unk0047;
-    u32 placed_bits[10]; /* 0x0048: one bit per loaded id (ground_items_load) */
-    u32 collected_bits[9]; /* 0x0070: one bit per id (266 ids) */
+    u32 placed_bits[ITEM_PLACED_WORDS]; /* 0x0048: one bit per loaded id (ground_items_load) */
+    u32 collected_bits[ITEM_COLLECTED_WORDS]; /* 0x0070: one bit per id (266 ids) */
     u8 model_slots
             [128]; /* 0x0094: a slot per ItemType model, 0xff unassigned (item_model_slots_clear) */
     s32 next_model_slot; /* 0x0114: the next slot to assign */
-    ItemType types[314]; /* 0x0118 */
+    ItemType types[ITEM_ROOM]; /* 0x0118 */
     GroundItem entries[64]; /* 0x3710 */
 } ItemTable;
 
@@ -613,8 +614,8 @@ KF_RETAIL_LAYOUT(GroundItemAnimSlotAt0x4, offsetof(GroundItem, anim_slot) == 0x4
 KF_RETAIL_LAYOUT(GroundItemRotationAt0x18, offsetof(GroundItem, rotation) == 0x18);
 KF_RETAIL_LAYOUT(GroundItemItemFlagsAt0x20, offsetof(GroundItem, item_flags) == 0x20);
 KF_RETAIL_LAYOUT(GroundItemSize, sizeof(GroundItem) == 48);
-KF_LAYOUT(ItemTableTypesAt0x118, offsetof(ItemTable, types) == 0x118);
-KF_LAYOUT(ItemTableEntriesAt0x3710, offsetof(ItemTable, entries) == 0x3710);
+KF_RETAIL_LAYOUT(ItemTableTypesAt0x118, offsetof(ItemTable, types) == 0x118);
+KF_RETAIL_LAYOUT(ItemTableEntriesAt0x3710, offsetof(ItemTable, entries) == 0x3710);
 
 extern CreatureTable vis_table_a;
 extern AreaObjectTable vis_table_b;

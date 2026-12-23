@@ -104,18 +104,18 @@ void menu_arrange_list_open(void) {
     DrawSync(0);
     sp->state.grid.hand_count = 0;
     sp->state.grid.bag_count = 0;
-    sp->state.grid.hand_ids = (s16 *)mem_alloc(ITEM_TYPES * sizeof(s16));
-    sp->state.grid.bag_ids = (s16 *)mem_alloc(ITEM_TYPES * sizeof(s16));
+    sp->state.grid.hand_ids = (s16 *)mem_alloc(ITEM_LIST_BYTES(ITEM_TYPES * sizeof(s16)));
+    sp->state.grid.bag_ids = (s16 *)mem_alloc(ITEM_LIST_BYTES(ITEM_TYPES * sizeof(s16)));
     if (sp->state.grid.hand_ids == NULL || sp->state.grid.bag_ids == NULL) {
         exit(1);
     }
 
-    fill_words(sp->state.grid.hand_ids, -1, 157);
-    fill_words(sp->state.grid.bag_ids, -1, 157);
+    fill_words(sp->state.grid.hand_ids, -1, (ITEM_LIMIT + 1) / 2);
+    fill_words(sp->state.grid.bag_ids, -1, (ITEM_LIMIT + 1) / 2);
     sp->state.grid.hand_count = 0;
     sp->state.grid.bag_count = 0;
-    for (i = 0; i < ITEM_TYPES; i++) {
-        if (vis_table_c.types[i].icon != 255 && i < ITEM_TYPES && i != ITEM_CUNES &&
+    for (i = 0; i < ITEM_LIMIT; i++) {
+        if (ITEM_ICON(i) != 255 && i < ITEM_LIMIT && i != ITEM_CUNES &&
                 inventory.counts[i].count && i != viewer.equipment[EQUIP_SLOT_RIGHT_RING] &&
                 i != viewer.equipment[EQUIP_SLOT_RIGHT_BRACELET] &&
                 i != viewer.equipment[EQUIP_SLOT_GLOVES] &&
@@ -294,9 +294,9 @@ void menu_arrange_list_loop(void) {
                 play_confirm_sound();
                 PAD.pressed = 0;
                 if (ST.grid == 104) {
-                    for (i = 0; i < ITEM_TYPES; i++) {
+                    for (i = 0; i < ITEM_LIMIT; i++) {
                         if (GRID->hand_ids[i] == -1) {
-                            for (j = i; j < ITEM_TYPES; j++) {
+                            for (j = i; j < ITEM_LIMIT; j++) {
                                 if (GRID->hand_ids[j] != -1) {
                                     GRID->hand_ids[i] = GRID->hand_ids[j];
                                     GRID->hand_ids[j] = -1;
@@ -306,9 +306,9 @@ void menu_arrange_list_loop(void) {
                         }
                     }
                 } else {
-                    for (i = 0; i < ITEM_TYPES; i++) {
+                    for (i = 0; i < ITEM_LIMIT; i++) {
                         if (GRID->bag_ids[i] == -1) {
-                            for (j = i; j < ITEM_TYPES; j++) {
+                            for (j = i; j < ITEM_LIMIT; j++) {
                                 if (GRID->bag_ids[j] != -1) {
                                     GRID->bag_ids[i] = GRID->bag_ids[j];
                                     GRID->bag_ids[j] = -1;
@@ -525,7 +525,7 @@ void menu_arrange_list_loop(void) {
                 }
 
                 if (ST.shown_id != id && id != -1) {
-                    menu_arrange_list_queue_image(ARCHIVE_ICON, vis_table_c.types[id].icon + 200);
+                    menu_arrange_list_queue_image(ARCHIVE_ICON, ITEM_ICON(id) + 200);
                     ST.shown_id = id;
                 }
             }

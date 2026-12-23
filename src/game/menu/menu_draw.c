@@ -178,13 +178,13 @@ void menu_use_item_draw(void) {
 
     sp->style[0].cd |= 0x80;
     if (sp->cursor < rows) {
-        ui_draw_text(MESSAGE_IN(sp->state.page_list.messages, 374 + id), 32, 208, &sp->style[0]);
+        ui_draw_text(ITEM_DESCRIPTION(sp->state.page_list.messages, id), 32, 208, &sp->style[0]);
     }
 
     for (i = 0; i < rows; i++) {
         entry = sp->state.page_list.entries[sp->scroll + i];
         ui_draw_text(
-                MESSAGE_IN(sp->state.page_list.messages, entry), 54, i * 26 + 76, &sp->style[0]);
+                ITEM_NAME(sp->state.page_list.messages, entry), 54, i * 26 + 76, &sp->style[0]);
         ui_draw_number(inventory.counts[entry].count | DIGITS(2), 274, i * 26 + 76, &sp->style[4]);
         ui_draw_image(
                 &sp->image_rect, &sp->state.page_list.icons[(sp->scroll + i) % 5], NULL, NULL, 16);

@@ -79,7 +79,7 @@ void menu_equip_draw_item_panel(void) {
     KF_PORT_HOOK(menu_focus, PORT_FOCUS_EQUIP_ITEM, id);
     if (id != -1) {
         sp->style[0].cd |= 0x80;
-        ui_draw_text(MESSAGE_IN(sp->state.list.messages, id), 24, 176, &sp->style[0]);
+        ui_draw_text(ITEM_NAME(sp->state.list.messages, id), 24, 176, &sp->style[0]);
         sp->style[0].cd &= 0x7f;
         if (vis_table_c.types[id].max_durability) {
             if (vis_table_c.types[id].durability < 4) {

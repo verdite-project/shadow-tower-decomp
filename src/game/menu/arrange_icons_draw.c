@@ -180,7 +180,7 @@ void menu_arrange_icons_draw_caption(void) {
     KF_PORT_HOOK(menu_focus, PORT_FOCUS_ARRANGE, id);
     sp->style[0].cd |= 0x80;
     if (id != -1) {
-        ui_draw_text((u16 *)(sp->state.grid.messages->text + sp->state.grid.messages->offsets[id]),
+        ui_draw_text(ITEM_NAME(sp->state.grid.messages, id),
                 18, 202, &sp->style[0]);
     }
 

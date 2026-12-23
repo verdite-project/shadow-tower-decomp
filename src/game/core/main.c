@@ -178,7 +178,7 @@ void game_load_start_file(void) {
 
             equipment[slot] = value;
             inventory.counts[value].count++;
-            if (value < ITEM_CUNES &&
+            if (ITEM_IS_GEAR(value) &&
                     !(vis_table_c.collected_bits[value / 32] & (1 << (value % 32)))) {
                 viewer.items_found++;
             }
@@ -194,7 +194,7 @@ void game_load_start_file(void) {
             }
 
             inventory.counts[id].count = value;
-            if (id < ITEM_CUNES && !(vis_table_c.collected_bits[id / 32] & (1 << (id % 32)))) {
+            if (ITEM_IS_GEAR(id) && !(vis_table_c.collected_bits[id / 32] & (1 << (id % 32)))) {
                 viewer.items_found++;
             }
 
@@ -213,12 +213,12 @@ void game_load_start_file(void) {
 
     mem_free(buf);
     if (all_items) {
-        for (i = 0; i < ITEM_TYPES; i++) {
+        for (i = 0; i < ITEM_LIMIT; i++) {
             if (vis_table_c.types[i].model != 0xff) {
                 inventory.counts[i].count++;
             }
 
-            if (i < ITEM_CUNES && !(vis_table_c.collected_bits[i / 32] & (1 << (i % 32)))) {
+            if (ITEM_IS_GEAR(i) && !(vis_table_c.collected_bits[i / 32] & (1 << (i % 32)))) {
                 viewer.items_found++;
             }
 

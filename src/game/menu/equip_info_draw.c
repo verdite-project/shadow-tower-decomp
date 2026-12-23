@@ -399,7 +399,7 @@ void menu_equip_info_draw_item(void) {
     }
 
     sp->style[0].cd |= 0x80;
-    ui_draw_text((u16 *)(sp->item_messages->text + sp->item_messages->offsets[sp->choice_id]), 14,
+    ui_draw_text(ITEM_NAME(sp->item_messages, sp->choice_id), 14,
             136, &sp->style[0]);
     sp->style[0].cd &= 0x7f;
     ui_draw_cell_grid(&pos, &sp->state.vram[0], &sp->state.vram[1], &sp->style[0], 983044);

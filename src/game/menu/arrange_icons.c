@@ -79,18 +79,18 @@ void menu_arrange_icons_run(void) {
     DrawSync(0);
     sp->state.grid.hand_count = 0;
     sp->state.grid.bag_count = 0;
-    sp->state.grid.hand_ids = (s16 *)mem_alloc(ITEM_TYPES * sizeof(s16));
-    sp->state.grid.bag_ids = (s16 *)mem_alloc(ITEM_TYPES * sizeof(s16));
+    sp->state.grid.hand_ids = (s16 *)mem_alloc(ITEM_LIST_BYTES(ITEM_TYPES * sizeof(s16)));
+    sp->state.grid.bag_ids = (s16 *)mem_alloc(ITEM_LIST_BYTES(ITEM_TYPES * sizeof(s16)));
     if (sp->state.grid.hand_ids == NULL || sp->state.grid.bag_ids == NULL) {
         exit(1);
     }
 
-    fill_words(sp->state.grid.hand_ids, -1, 157);
-    fill_words(sp->state.grid.bag_ids, -1, 157);
+    fill_words(sp->state.grid.hand_ids, -1, (ITEM_LIMIT + 1) / 2);
+    fill_words(sp->state.grid.bag_ids, -1, (ITEM_LIMIT + 1) / 2);
     sp->state.grid.hand_count = 0;
     sp->state.grid.bag_count = 0;
-    for (i = 0; i < ITEM_TYPES; i++) {
-        if (vis_table_c.types[i].icon != 0xff && i < ITEM_TYPES && i != ITEM_CUNES &&
+    for (i = 0; i < ITEM_LIMIT; i++) {
+        if (ITEM_ICON(i) != 0xff && i < ITEM_LIMIT && i != ITEM_CUNES &&
                 inventory.counts[i].count != 0 && i != viewer.equipment[EQUIP_SLOT_RIGHT_RING] &&
                 i != viewer.equipment[EQUIP_SLOT_RIGHT_BRACELET] &&
                 i != viewer.equipment[EQUIP_SLOT_GLOVES] &&
@@ -153,7 +153,7 @@ void menu_arrange_icons_run(void) {
         }
 
         if (i < 20 && i < sp->state.grid.hand_count) {
-            size = cd_read_member(ARCHIVE_ICON, vis_table_c.types[sp->state.grid.hand_ids[i]].icon,
+            size = cd_read_member(ARCHIVE_ICON, ITEM_ICON(sp->state.grid.hand_ids[i]),
                            cd_state.load_cursor)
                    << 11;
             tim_load_images_at(cd_state.load_cursor, &sp->state.grid.cell_tex[i], NULL, 1);
@@ -161,7 +161,7 @@ void menu_arrange_icons_run(void) {
             cd_state.load_cursor = (u_long *)((u8 *)cd_state.load_cursor + size);
         } else if (i >= 20 && i - 20 < sp->state.grid.bag_count) {
             size = cd_read_member(ARCHIVE_ICON,
-                           vis_table_c.types[sp->state.grid.bag_ids[i - 20]].icon,
+                           ITEM_ICON(sp->state.grid.bag_ids[i - 20]),
                            cd_state.load_cursor)
                    << 11;
             tim_load_images_at(cd_state.load_cursor, &sp->state.grid.cell_tex[i], NULL, 1);
@@ -406,7 +406,7 @@ void menu_arrange_icons_run(void) {
                 }
 
                 if (shown != id && id != -1) {
-                    cd_read_member(ARCHIVE_ICON, vis_table_c.types[id].icon + 200, cd_file_buffer);
+                    cd_read_member(ARCHIVE_ICON, ITEM_ICON(id) + 200, cd_file_buffer);
                     tim_load_images_at(cd_file_buffer, &picture, NULL, 1);
                     shown = id;
                 }
@@ -434,7 +434,7 @@ void menu_arrange_icons_run(void) {
 
                     if (sp->state.grid.hand_ids[i] != -1) {
                         int size = cd_read_member(ARCHIVE_ICON,
-                                           vis_table_c.types[sp->state.grid.hand_ids[i]].icon,
+                                           ITEM_ICON(sp->state.grid.hand_ids[i]),
                                            cd_state.load_cursor)
                                    << 11;
 
@@ -474,7 +474,7 @@ void menu_arrange_icons_run(void) {
 
                     if (sp->state.grid.bag_ids[i] != -1) {
                         int size = cd_read_member(ARCHIVE_ICON,
-                                           vis_table_c.types[sp->state.grid.bag_ids[i]].icon,
+                                           ITEM_ICON(sp->state.grid.bag_ids[i]),
                                            cd_state.load_cursor)
                                    << 11;
 
