@@ -40,6 +40,11 @@
  * the models of an area share, FILE_BUFFER_BYTES what the largest file read
  * at once (an area's lists) may have, PACKET_WORDS the words of what is drawn
  * in a frame.
+ *
+ * AREA_ROOM is how many areas the tables of what has happened in each hold.
+ * AREA_IS_SHOP(area) is one of the last, which are shops, or none (AREA_KEEP).
+ * AREA_NAME(area) is the message with an area's name. AREA_LISTED_AS(area) is the area whose place
+ * one takes in a list that has only the disc's.
  */
 #define CREATURE_ROOM 64
 #define CREATURE_TYPE_ROOM 16
@@ -74,5 +79,9 @@
 #define MODEL_HEAP_BYTES 0x56400
 #define FILE_BUFFER_BYTES 0x12000
 #define PACKET_WORDS (0x20000 / 4)
+#define AREA_ROOM 48
+#define AREA_IS_SHOP(area) ((area) >= AREA_SHOP_BUY)
+#define AREA_NAME(area) MESSAGE(MSG_AREA_NAMES + (area))
+#define AREA_LISTED_AS(area) (area)
 
 #endif

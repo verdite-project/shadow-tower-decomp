@@ -12,6 +12,7 @@
 #include <kf/lib/types.h>
 #include <kf/lib/memory_layout.h>
 #include <kf/lib/offsetof.h>
+#include <kf/lib/port_area_room.h>
 #include <sys/types.h>
 #include <LIBCD.H>
 #include <LIBGTE.H>
@@ -340,15 +341,15 @@ typedef union {
 typedef struct {
     /* 0x0..0x1440: per area (48), one bit per table A entry, table C slot 0..31
      * and three bits per table B entry (src/game/save/save.c) */
-    u32 creatures_gone[48][2];
-    u32 ground_items_gone[48][1];
-    u32 objects_removed[48][8];
-    u32 objects_unlocked[48][8];
-    u32 objects_finished[48][8];
+    u32 creatures_gone[AREA_ROOM][2];
+    u32 ground_items_gone[AREA_ROOM][1];
+    u32 objects_removed[AREA_ROOM][8];
+    u32 objects_unlocked[AREA_ROOM][8];
+    u32 objects_finished[AREA_ROOM][8];
     EventFlags event_flags; /* 0x1440: flag bits; 13 and 17 gate area_reload_images's images */
     EventFlags event_flags2;
     u8 talk_counts[48]; /* 0x1448: per XA stream file, the next channel to play */
-    u8 areas_visited[48];
+    u8 areas_visited[AREA_ROOM];
     /* 0x14a8: one bit per creature kind (CreatureType.kind): [0] seen
      * (world_draw_creatures; the creature book lists them), [1] killed
      * (creature_take_damage); game_load_start_file's flag reset sets both but bit 14 of word 4 */
@@ -362,18 +363,20 @@ typedef struct {
     u8 warp_back_request; /* 0x16dc: nonzero runs player_warp_back after the table A pass (creatures_update); player_warp_back clears it */
     u8 unk16DD[3];
     s32 save_id; /* 0x16e0: save id, -1 until the first save (src/game/save/save.c) */
-    u8 area_kills[48]; /* by area */
+    u8 area_kills[AREA_ROOM]; /* by area */
 } GameProgress;
 
 extern GameProgress game_progress;
 
-KF_LAYOUT(GameProgressSize, sizeof(GameProgress) == 0x1714);
-KF_LAYOUT(GameProgressEventFlagsAt0x1440, offsetof(GameProgress, event_flags) == 0x1440);
-KF_LAYOUT(GameProgressKindBitsAt0x14A8, offsetof(GameProgress, creature_kind_bits) == 0x14a8);
-KF_LAYOUT(GameProgressVsItemsLostAt0x14D0, offsetof(GameProgress, vs_items_lost) == 0x14d0);
-KF_LAYOUT(GameProgressVsLineupAt0x160C, offsetof(GameProgress, vs_lineup) == 0x160c);
-KF_LAYOUT(GameProgressXaPositionsAt0x1618, offsetof(GameProgress, xa_positions) == 0x1618);
-KF_LAYOUT(GameProgressItemUseResultAt0x16D8, offsetof(GameProgress, item_use_result) == 0x16d8);
+KF_RETAIL_LAYOUT(GameProgressSize, sizeof(GameProgress) == 0x1714);
+KF_RETAIL_LAYOUT(GameProgressEventFlagsAt0x1440, offsetof(GameProgress, event_flags) == 0x1440);
+KF_RETAIL_LAYOUT(
+        GameProgressKindBitsAt0x14A8, offsetof(GameProgress, creature_kind_bits) == 0x14a8);
+KF_RETAIL_LAYOUT(GameProgressVsItemsLostAt0x14D0, offsetof(GameProgress, vs_items_lost) == 0x14d0);
+KF_RETAIL_LAYOUT(GameProgressVsLineupAt0x160C, offsetof(GameProgress, vs_lineup) == 0x160c);
+KF_RETAIL_LAYOUT(GameProgressXaPositionsAt0x1618, offsetof(GameProgress, xa_positions) == 0x1618);
+KF_RETAIL_LAYOUT(
+        GameProgressItemUseResultAt0x16D8, offsetof(GameProgress, item_use_result) == 0x16d8);
 
 /* .sbss words the area list page (menu_area_info_*) reads with lui; their
  * owner is unknown. */

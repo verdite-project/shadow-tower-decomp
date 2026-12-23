@@ -387,7 +387,7 @@ start:
     area_state.shift_y_fine = f4;
     area_state.shift_z_fine = f5;
     area_state.shift_applied = 0;
-    if (a0 < AREA_SHOP_BUY) {
+    if (!AREA_IS_SHOP(a0)) {
         area_state.entry_fade_start = cd_state.vsync_count;
     } else {
         area_state.entry_fade_start = -1;
@@ -623,6 +623,7 @@ phase3:
             name[3] = area_state.request_area / 10 + '0';
             name[6] = area_state.request_area / 10 + '0';
             name[7] = area_state.request_area % 10 + '0';
+            KF_PORT_HOOK(area_archive_named, name, area_state.request_area);
             cd_archive_open(ARCHIVE_CHR, name);
             area_state.load_step = 240;
             cd_queue_read_member(ARCHIVE_FDAT, area_state.request_world * 10 + 4,

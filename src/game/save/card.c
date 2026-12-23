@@ -3529,7 +3529,7 @@ int card_save_game(u8 *data) {
     title[7] = zero[1] + n / 10;
     title[8] = zero[0];
     title[9] = zero[1] + n % 10;
-    copy_halfwords((u16 *)&title[12], areas[area_state.area], 14);
+    copy_halfwords((u16 *)&title[12], areas[AREA_LISTED_AS(area_state.area)], 14);
     if (viewer.sp_total >= 1000) {
         title[46] = zero[0];
         title[47] = zero[1] + viewer.sp_total / 1000;
@@ -3547,7 +3547,7 @@ int card_save_game(u8 *data) {
 
     title[52] = zero[0];
     title[53] = zero[1] + viewer.sp_total % 10;
-    ((CardTitle *)title)->area = area_state.area;
+    ((CardTitle *)title)->area = AREA_LISTED_AS(area_state.area);
     ((CardTitle *)title)->sp_total = viewer.sp_total;
     ((CardTitle *)title)->items_found = viewer.items_found;
     memcpy(&header.title, title, sizeof(title));

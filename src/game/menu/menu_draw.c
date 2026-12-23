@@ -463,10 +463,10 @@ void menu_area_info_draw(void) {
         if (sp->state.map.current != -1) {
             ui_draw_text(
                     MESSAGE(MSG_WORLD_NAMES - 90 + sp->state.map.current), 86, 66, &sp->style[0]);
-            ui_draw_text(MESSAGE(MSG_AREA_NAMES + area_state.area), name_x[area_state.area] + 100,
+            ui_draw_text(AREA_NAME(area_state.area), name_x[AREA_LISTED_AS(area_state.area)] + 100,
                     79, &sp->style[0]);
         } else {
-            ui_draw_text(MESSAGE(MSG_AREA_NAMES + area_state.area), 100, 73, &sp->style[0]);
+            ui_draw_text(AREA_NAME(area_state.area), 100, 73, &sp->style[0]);
         }
 
         ui_draw_number(viewer.cunes_found | DIGITS(3), 179, 107, &sp->style[4]);

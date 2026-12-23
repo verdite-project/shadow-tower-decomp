@@ -8,6 +8,7 @@
 #define ST_LIGHTING_H
 
 #include <kf/lib/types.h>
+#include <kf/lib/port_area_room.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/gfx/gfx.h>
@@ -42,7 +43,7 @@ typedef struct {
     u8 force_first_column;
     u8 paused;
     u8 unkB;
-    s16 area_mode[48]; /* 0x0c */
+    s16 area_mode[AREA_ROOM]; /* 0x0c */
     StLight light[64]; /* 0x6c */
 } StLighting;
 

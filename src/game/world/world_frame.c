@@ -63,7 +63,7 @@ void world_render_frame(VECTOR *pos, SVECTOR *rot) {
         hud_draw_records(26);
     }
 
-    if (game_settings.show_status != 0 && area_state.area < AREA_SHOP_BUY) {
+    if (game_settings.show_status != 0 && !AREA_IS_SHOP(area_state.area)) {
         hud_update();
         hud_draw_records(0);
         for (i = 4; i != -1; i--) {
