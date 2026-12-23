@@ -9,6 +9,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <kf/lib/abi.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/memory_layout.h>
 #include <sys/types.h>
 #include <psyq/kernel.h>
@@ -235,6 +236,7 @@ void game_load_start_file(void) {
         row[-1][4] &= ~0x4000;
     }
 
+    KF_PORT_HOOK(start_given);
     player_load_equipment_model(viewer.equipment[EQUIP_SLOT_RIGHT_HAND], 0, 0);
     player_load_equipment_model(viewer.equipment[EQUIP_SLOT_LEFT_HAND], 1, 0);
     player_load_equipment_model(viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE], 2, 0);
