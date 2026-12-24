@@ -6,6 +6,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
+#include <kf/lib/abi.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -118,7 +119,7 @@ void ui_draw_image(RECT *r, DVECTOR *tex, DVECTOR *clut, CVECTOR *color, int mod
     }
 
     p->tpage = GetTPage(tp, abr, tx, ty);
-    p->clut = GetClut(clut->vx, clut->vy);
+    p->clut = GetClut(KF_NULL_READ(clut)->vx, KF_NULL_READ(clut)->vy);
     if (color == NULL) {
         setRGB0(p, 128, 128, 128);
     } else {

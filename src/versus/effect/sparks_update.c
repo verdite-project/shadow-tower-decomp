@@ -2,6 +2,7 @@
  * VS.EXE: moving and drawing the hit-spark particles (WIP module).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -65,6 +66,7 @@ void sparks_update(void) {
     CompMatrix(&vs_gfx_state.view_matrix, &m, &m);
     gte_SetRotMatrix(&m);
     gte_SetTransMatrix(&m);
+    KF_PORT_HOOK(vs_sparks);
     rec = sparks;
     i = 2000;
     while (i--) {
@@ -105,4 +107,6 @@ void sparks_update(void) {
 
         rec++;
     }
+
+    KF_PORT_HOOK(vs_prims_end);
 }

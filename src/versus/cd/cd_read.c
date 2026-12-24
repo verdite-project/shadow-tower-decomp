@@ -7,6 +7,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBETC.H>
@@ -270,6 +271,7 @@ int cd_read_member(int archive_arg, int member_arg, u_long *buf) {
     CdlLOC loc;
     int sectors = -start + a->sectors[member + 1];
 
+    KF_PORT_TAKE_OVER(vs_cd_read_member, &a->file.pos, start, sectors, buf);
     if (sectors == 0) {
         return 0;
     }

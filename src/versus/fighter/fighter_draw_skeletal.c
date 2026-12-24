@@ -5,6 +5,7 @@
  * after the pose (src/versus/anim/anim_set_pose.c).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -151,6 +152,7 @@ void model_draw_list(void) {
             sp->local_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
             PROJECT(sp, out, in, n);
             mesh_mirror = 0;
+            KF_PORT_HOOK(vs_model_node, i);
             mesh_draw_part_nccs(e->part);
         }
 

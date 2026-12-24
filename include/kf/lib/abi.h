@@ -50,6 +50,16 @@
 #define KF_NULL_READ(p) (p)
 
 /*
+ * A pointer retail reads through for a value it uses, though one caller
+ * passes a small number in its place: VS.EXE's effect_spawn_attack gives
+ * effect_spawn 1 for the rotation of the kinds 0x7c to 0xa9, so on the PS1
+ * their rotation is the 8 bytes at address 1, what the kernel left there (a
+ * copy of its exception vector's code). A port reads the same bytes from a
+ * copy of its own.
+ */
+#define KF_LOW_READ(p) (p)
+
+/*
  * The body of a loop that spins until the controller interrupt changes what
  * it polls (the card screens' "press a button" waits), or until the CD's
  * has finished the queued reads (menu_arrange_list_close): on the PS1 the

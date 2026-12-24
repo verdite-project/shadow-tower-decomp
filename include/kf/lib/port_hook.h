@@ -104,6 +104,51 @@
  * KF_PORT_SKIP(hud_records) in hud_draw_records: a mod has the game's HUD
  * hidden, and shows its own.
  *
+ * VS.EXE's hooks (src/versus) let a port add a computer opponent and open
+ * the setup to either controller. vs_pads(), at the top of
+ * pad_update_buttons, may change the two pad buffers before they are
+ * decoded (both controllers' buttons on both pads outside a match).
+ * vs_setup_frame(), each pass of menu_vs_setup_run's loop before it reads
+ * the buttons, may take buttons and move the cursor to a line of its own,
+ * and vs_setup_draw(), before menu_vs_setup_draw_options in
+ * menu_vs_setup_draw, may draw that line. vs_round_start() runs at the top
+ * of round_play, and vs_fight_frame() before its two fighter_update calls,
+ * where a port may write a pad's held and pressed buttons for a fighter it
+ * plays. A port that leaves them alone changes nothing. Its menus' other
+ * loops have the same kind of hook, each pass before they read the buttons,
+ * for a port's mouse: vs_creature_frame(player, holding) in
+ * menu_creature_select_loop, after it notes the scroll (what a port scrolls
+ * is loaded as by the game's own keys), vs_item_frame(player) in
+ * menu_item_request_run, vs_card_port_frame(port) in card_choose_port and
+ * vs_choice_frame(&choice) in the pause menu and the match end's question.
+ * vs_item_picture() follows the request for an item's picture, which a port
+ * may finish at once.
+ *
+ * More let a port change a match's rules, each through what it is passed
+ * or by the state around it; left alone they change nothing.
+ * vs_fighters_loaded() follows fighters_load_round, where a port may change
+ * the two fighters' own copies of their data. vs_round_time(&round_timer)
+ * follows the start of the 30 second clock; vs_clock_value(&value) and
+ * vs_clock_digit(p, i, still) may change what the clock shows (each digit's
+ * packet before it is linked; `still`: the opening's). vs_damage(id, &total)
+ * comes before fighter id's damage is taken off the opponent.
+ * vs_fight_frame_end() follows the two fighter_update calls, and
+ * vs_fighter_draw(i) and vs_fighter_drawn(i) bracket the drawing of fighter
+ * i, whose facing a port may turn for the picture alone.
+ *
+ * VS.EXE's other hooks only observe the fight's drawing, for a port with a
+ * renderer of its own. vs_frame_begin() and vs_frame_draw() bracket a frame
+ * of round_draw_frame (its ordering table cleared; about to be drawn).
+ * vs_mesh_begin() and vs_mesh_draw_part(part) bracket the face loops of
+ * mesh_draw_part_nccs, with the scratchpad and the GTE as they use them;
+ * vs_model_node(i) (model_draw_list's node) and vs_effect_part(pos)
+ * (effect_draw_model_part's effect) say whose part comes next.
+ * vs_ground_quad(n, r, p, z) follows the packet of fighter n's shadow or
+ * opening glow at OT depth z, vs_ring(...) the opening's ring of light and
+ * vs_guard_flash(id, c) the guard flash, whose packets start at
+ * vs_prims_begin(). vs_sparks() comes before sparks_update builds its
+ * tiles, vs_prims_end() after.
+ *
  * The GNU spelling `args...` is used because the retail preprocessors (GCC
  * 2.5.7 to 2.7.2) do not accept C99's `...`/__VA_ARGS__; a call with only the
  * name, KF_PORT_HOOK(frame_begin), is fine.
@@ -128,7 +173,7 @@
  * creatures choose what to do next: a port that starts one of e's scripts
  * itself returns 1, as the function does.
  *
- * card_screen(arg), at the top of card_screen_run, is the other site: a port
+ * card_screen(arg), at the top of card_screen_run, is ST.EXE's site: a port
  * that keeps its saves in files of its own shows its own load and save
  * screens there, in normal play, and returns what the game's screen would
  * (1 after a load or a save, 0 when the player backs out; a save also sets
@@ -138,6 +183,19 @@
  * prompt, the pause menu's LOAD DATA and the game over's load. A port that
  * leaves it alone, or does not take over (replays, tests, a memory card in
  * use), runs the memory card screen as the PlayStation does.
+ *
+ * VS.EXE's three sites (src/versus/save/card.c) let the same port load and
+ * save each player's game from its own files. vs_card_choose(port), at the
+ * top of card_choose_port (the card screen's LOAD or SAVE choice): the port
+ * may run the choice itself, do the load or the save, and return 0, which
+ * card_screen_run takes as backed out: it reloads the setup page's
+ * pictures and leaves. vs_card_overwrite(save), at the top of
+ * card_overwrite_player_save: 1 when the player's save was written, 0 when
+ * not. vs_card_check(), at the top of card_check_saves_changed: 0 when both
+ * players' saves can still be written, 1 when not.
+ * vs_cd_read_member(pos, start, sectors, buf), in cd_read_member once it
+ * knows where the member is: a port that has the disc at hand reads it
+ * without the drive's waits. The value is the member's sector count.
  */
 #define KF_PORT_TAKE_OVER(name, args...)
 

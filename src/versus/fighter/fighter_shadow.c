@@ -2,6 +2,7 @@
  * VS.EXE: a fighter's ground shadow (WIP module).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -69,4 +70,5 @@ void fighter_draw_shadow(int n, int scale) {
     p->tpage = 93;
     setRGB0(p, 255, 255, 255);
     addPrim(&vs_gfx_state.ot_cur[4090], p);
+    KF_PORT_HOOK(vs_ground_quad, n, r, p, 4090);
 }
