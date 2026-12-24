@@ -5,6 +5,8 @@
  * Part of VS.EXE object vs.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/abi.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
@@ -209,13 +211,15 @@ void menu_item_request_run(int player) {
             vs_pad_state.pads[1].held = 0;
         }
 
+        KF_PORT_HOOK(vs_item_frame, player);
         if (PRESSED & PAD_BUTTON_CIRCLE) {
             play_cancel_sound();
             if (sp->mode & 0x8000) {
                 sp->mode &= 0x7fff;
             } else {
-                while ((s16)cd_queue_busy() != 0)
-                    ;
+                while ((s16)cd_queue_busy() != 0) {
+                    KF_BUSY_WAIT();
+                }
 
                 break;
             }
@@ -231,8 +235,9 @@ void menu_item_request_run(int player) {
                 }
 
                 requested_items[player] = chosen;
-                while ((s16)cd_queue_busy() != 0)
-                    ;
+                while ((s16)cd_queue_busy() != 0) {
+                    KF_BUSY_WAIT();
+                }
 
                 break;
             }
@@ -333,6 +338,7 @@ void menu_item_request_run(int player) {
                 id = IDS[TOP + sp->cursor];
                 if (shown != id && id != -1 && id != -2) {
                     tim_load_member_async(11, vis_table_c.types[id].icon + 200, 640, 0);
+                    KF_PORT_HOOK(vs_item_picture);
                     shown = id;
                 }
             }

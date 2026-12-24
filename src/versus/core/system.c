@@ -5,6 +5,7 @@
  * Part of VS.EXE object vs.main (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <LIBGPU.H>
 #include <LIBETC.H>
@@ -17,6 +18,7 @@
  * repeat after 30 frames, then every 5. */
 ADDRESS(0x800136e0, 0x13c)
 void pad_update_buttons(void) {
+    KF_PORT_HOOK(vs_pads);
     if (pad_buffers[0].status == 0) {
         vs_pad_state.pads[0].held = ~pad_buffers[0].buttons;
         if (vs_pad_state.pads[0].held != vs_pad_state.pads[0].prev_held) {

@@ -5,7 +5,9 @@
  * Part of VS.EXE object vs.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/abi.h>
 #include <kf/lib/null.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <kf/lib/countof.h>
 #include <sys/types.h>
@@ -392,6 +394,7 @@ int card_choose_port(int first) {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
     u32 buttons;
 
+    KF_PORT_TAKE_OVER(vs_card_choose, first);
     sp->blink_phase = 0;
     for (;;) {
         if (first) {
@@ -404,6 +407,7 @@ int card_choose_port(int first) {
             vs_pad_state.pads[1].held = 0;
         }
 
+        KF_PORT_HOOK(vs_card_port_frame, first);
         buttons = vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed;
         if (buttons & PAD_BUTTON_CROSS) {
             play_confirm_sound();
@@ -882,12 +886,13 @@ void card_format(int port) {
 /* Waits for a new press on `pad`: the controller interrupt sets its
  * pressed bits behind the compiler's back, so the poll reads through a
  * volatile view (retail rereads the halfword after its own store). */
-#define WAIT_PRESS(pad)                          \
-    do {                                         \
-        (pad).pressed = 0;                       \
-        while (!*(volatile u16 *)&(pad).pressed) \
-            ;                                    \
-        (pad).pressed = 0;                       \
+#define WAIT_PRESS(pad)                            \
+    do {                                           \
+        (pad).pressed = 0;                         \
+        while (!*(volatile u16 *)&(pad).pressed) { \
+            KF_BUSY_WAIT();                        \
+        }                                          \
+        (pad).pressed = 0;                         \
     } while (0)
 
 /*
@@ -1144,6 +1149,7 @@ int card_overwrite_player_save(StSaveData *save) {
     int tries = 3;
     int fd, sum;
 
+    KF_PORT_TAKE_OVER(vs_card_overwrite, save);
     if (save == &saves[0]) {
         header = &save_headers[0];
         name = save_file_names[0];
@@ -1220,6 +1226,7 @@ int card_check_saves_changed(void) {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
     int i;
 
+    KF_PORT_TAKE_OVER(vs_card_check);
     sp->state.menu.half[0] = 0;
     StartCARD();
     _bu_init();

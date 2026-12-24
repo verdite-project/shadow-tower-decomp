@@ -6,6 +6,7 @@
  * Part of VS.EXE object vs.effect_spawn_run (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/abi.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
@@ -34,12 +35,11 @@ RODATA(0x800118c4, 0x670)
  */
 ADDRESS(0x80032404, 0xf38)
 StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ...) {
-    int *args = (int *)&dir;
+    KF_VARARGS(args, dir);
     StEffect *e;
     VECTOR a;
     VECTOR b;
     u8 frame;
-
     e = effect_alloc();
     if (e != NULL) {
         e->flags = flags;
@@ -77,10 +77,10 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->draw_flags = 7;
             e->unk9 = 51;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx * 896 / 4096);
-            e->attack_delay = args[3];
+            e->attack_delay = KF_VARARG(args, 3);
             break;
         case 0x66:
             e->life = 96;
@@ -88,10 +88,10 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->draw_flags = 5;
             e->unk9 = 51;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx * 896 / 4096);
-            e->attack_delay = args[3];
+            e->attack_delay = KF_VARARG(args, 3);
             break;
         case 0x7d:
         case 0xa1:
@@ -100,10 +100,10 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->draw_flags = 5;
             e->unk9 = 51;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx * 896 / 4096);
-            e->attack_delay = args[3];
+            e->attack_delay = KF_VARARG(args, 3);
             break;
         case 0x31:
         case 0x32:
@@ -187,7 +187,7 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             }
 
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             REACH(e, e->scale.vx / 8);
             if (e->kind == 0x56 || e->kind == 0x5f || e->kind == 0x79 || e->kind == 0x70) {
                 e->state.b[0] = (rand() >> 9) - 128;
@@ -195,7 +195,7 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
                 e->state.b[0] = (rand() >> 11) + 16;
             }
 
-            e->attack_delay = args[2];
+            e->attack_delay = KF_VARARG(args, 2);
             break;
         case 0xc8:
         case 0xd3:
@@ -206,8 +206,8 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 130;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
             e->attack_delay = 1;
             break;
@@ -220,11 +220,11 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 128;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
             e->state.h = -896;
-            e->parent = (StEffect *)args[3];
+            e->parent = KF_VARARG_PTR(StEffect *, args, 3);
             e->attack_delay = 1;
             break;
         case 0x35:
@@ -236,11 +236,11 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 129;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
             e->state.h = -896;
-            e->parent = (StEffect *)args[3];
+            e->parent = KF_VARARG_PTR(StEffect *, args, 3);
             e->attack_delay = 1;
             break;
         case 0xca:
@@ -257,8 +257,8 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 130;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
             e->attack_delay = 1;
             break;
@@ -276,11 +276,11 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 128;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             e->state.h = -896;
             REACH(e, e->scale.vx);
-            e->parent = (StEffect *)args[3];
+            e->parent = KF_VARARG_PTR(StEffect *, args, 3);
             if (e->kind == 0x7e || e->kind == 0x81) {
                 e->position.vy = shared_buffer.fighter[e->owner.vs.fighter].data.height + 1600;
             } else {
@@ -307,11 +307,11 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 129;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
             e->state.h = -896;
-            e->parent = (StEffect *)args[3];
+            e->parent = KF_VARARG_PTR(StEffect *, args, 3);
             e->attack_delay = 1;
             break;
         case 0xcc:
@@ -324,13 +324,13 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
         case 0xe8:
         case 0xed:
             e->draw_mode = 5;
-            e->draw_flags = args[4] | 4;
+            e->draw_flags = KF_VARARG(args, 4) | 4;
             e->unk9 = 51;
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             e->part = 131;
-            e->state.h = args[2];
-            e->life = args[3];
+            e->state.h = KF_VARARG(args, 2);
+            e->life = KF_VARARG(args, 3);
             e->attack_delay = 1;
             break;
         case 0x3a:
@@ -339,8 +339,8 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 128;
             e->draw_flags = 0;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
             e->attack_delay = 1;
             break;
@@ -367,8 +367,8 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
 
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             e->attack_delay = 1;
             REACH(e, e->scale.vx / 2);
             break;
@@ -379,7 +379,7 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = (frame + 3) | 0x80;
             e->draw_flags = 15;
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             e->state.b[0] = (rand() >> 11) + 16;
             e->attack_delay = 1;
             break;
@@ -401,7 +401,7 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 131;
             e->draw_flags = 15;
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             REACH(e, e->scale.vx * 1536 / 4096);
             effect_spawn(e->owner.vs.fighter, e->owner.vs.attack_index, e->flags, 0xd6,
                     &e->position, &e->velocity, e->scale.vx, e);
@@ -413,8 +413,8 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 128;
             e->draw_flags = 15;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->parent = (StEffect *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->parent = KF_VARARG_PTR(StEffect *, args, 2);
             e->attack_delay = 1;
             break;
         case 0xd7:
@@ -424,7 +424,7 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = frame | 0x80;
             e->draw_flags = 15;
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             e->state.b[0] = (rand() >> 11) + 16;
             e->attack_delay = 1;
             break;
@@ -434,7 +434,7 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 134;
             e->draw_flags = 15;
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             REACH(e, e->scale.vx * 1536 / 4096);
             e->attack_delay = 1;
             break;
@@ -444,7 +444,7 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 131;
             e->draw_flags = 15;
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             REACH(e, e->scale.vx * 1536 / 4096);
             e->attack_delay = 1;
             break;
@@ -454,7 +454,7 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 132;
             e->draw_flags = 15;
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             REACH(e, e->scale.vx * 1536 / 4096);
             e->attack_delay = 1;
             break;
@@ -468,8 +468,8 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 128;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             e->rotation.vx = 0;
             e->rotation.vy = 0;
             e->rotation.vz = 0;
@@ -482,8 +482,8 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 132;
             e->draw_flags = 0;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
             e->attack_delay = 1;
             break;
@@ -493,8 +493,8 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 132;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             e->attack_delay = 1;
             REACH(e, e->scale.vx / 2);
             break;
@@ -504,8 +504,8 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 129;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             e->attack_delay = 1;
             REACH(e, e->scale.vx / 2);
             break;
@@ -532,8 +532,8 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             }
 
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             e->attack_delay = 1;
             e->reach = e->scale.vx / 2;
             e->attack_height = e->scale.vy / 2;
@@ -545,8 +545,8 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 128;
             e->draw_flags = 0;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
             e->attack_delay = 1;
             break;
@@ -564,8 +564,8 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 128;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_LOW_READ(KF_VARARG_PTR(SVECTOR *, args, 2));
             REACH(e, e->scale.vx);
             a.vx = e->position.vx + e->scale.vx * rcos(e->rotation.vz) / 4096;
             a.vy = e->position.vy + e->scale.vx * rsin(e->rotation.vz) / 4096;
@@ -584,8 +584,8 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->part = 131;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->parent = (StEffect *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->parent = KF_VARARG_PTR(StEffect *, args, 2);
             e->attack_delay = 1;
             break;
         default:

@@ -6,7 +6,10 @@
  * requests.
  * Part of VS.EXE object vs.effect_spawn_run (config/units.toml lists its sources).
  */
+#include <kf/lib/abi.h>
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
+#include <kf/lib/countof.h>
 #include <kf/lib/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
@@ -673,7 +676,8 @@ void effects_run(void) {
     for (vs_effects.index = 0; vs_effects.index < ST_EFFECT_SLOTS; vs_effects.index++) {
         if (e->flags != ST_EFFECT_FREE) {
             vs_effects.cur = e;
-            vs_effects.def = &vs_effects.defs[e->kind];
+            vs_effects.def =
+                    KF_PAST_END_ADDRESS(vs_effects.defs, e->kind, ARRAY_COUNT(vs_effects.defs));
             if (--e->life == -1)
                 e->flags = ST_EFFECT_FREE;
             else
@@ -786,6 +790,7 @@ void effect_draw_model_part(u8 *model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale
         PROJECT(sp, out, in, n);
     }
 
+    KF_PORT_HOOK(vs_effect_part, pos);
     sp->rgb.r = light / 32;
     sp->rgb.g = light / 32;
     sp->rgb.b = light / 32;

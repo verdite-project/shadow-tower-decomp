@@ -7,6 +7,7 @@
  * and fixed-depth switches.
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <kf/lib/countof.h>
 #include <sys/types.h>
@@ -866,8 +867,10 @@ void mesh_draw_part_nccs(int part_arg) {
     sp->header = MODEL_PARTS(sp->model) + part;
     sp->normals = sp->model + MODEL_HEADER_SIZE + sp->header->normals;
     sp->faces = sp->model + MODEL_HEADER_SIZE + sp->header->faces;
+    KF_PORT_HOOK(vs_mesh_begin);
     mesh_draw_ft3_nccs(sp->header->n_ft3, (MeshFaceFT3 *)sp->faces, sp->ot);
     mesh_draw_ft4_nccs(sp->header->n_ft4, (MeshFaceFT4 *)sp->faces, sp->ot);
     mesh_draw_gt3_nccs(sp->header->n_gt3, (MeshFaceGT3 *)sp->faces, sp->ot);
     mesh_draw_gt4_nccs(sp->header->n_gt4, (MeshFaceGT4 *)sp->faces, sp->ot);
+    KF_PORT_HOOK(vs_mesh_draw_part, part);
 }
