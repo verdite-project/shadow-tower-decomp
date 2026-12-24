@@ -709,6 +709,14 @@ after its label). A `do { ... } while (0)` (which loop.c ignores) produces it;
 anything retail moves behind such a barrier must come after the first insn
 that follows the note. Example: ST `0x800402ac`.
 
+**Projecting part vertices.** In `world_project_parts` (ST `0x8001cdf8`),
+the first statement after the single-pass loop reads `vertex_out`. This
+keeps its load after the vertex address calculation and before the stores
+at offsets 60, 64 and 56. Writing the vertex offset back through the mesh
+pointer inside the loop prevents CSE from forwarding the scratchpad header.
+The write is present in sched1 and gone in sched2. Retail reloads the header
+into `a0` and makes no store to the mesh.
+
 **Calls crossed are never reset.** A constant-address local set before a call
 is live across it when flow runs; sched1 sinks the set to its use, but
 `reg_n_calls_crossed` is not reset for a pseudo that lives in more than one
@@ -953,6 +961,15 @@ constant in the same mode. Readings:
 - the deleted store is the mechanism behind the repeated-store reference above
   (FDAT_202 `0x801ed560`).
 
+**Sharing temporaries with a vector copy.** In FDAT_012
+`map_start_creature_fall` (`0x801eda38`), loading all four position words
+before storing them gives the same copy as a `VECTOR` assignment. Using the
+third and fourth locals earlier for the status byte and the talk flag mask
+gives those values `a0` and `a1` across the two blocks. The first and
+second locals later hold distance and item flags. With just one local for
+the status byte and the creature type, the two byte stores move ahead of
+the command and animation writes.
+
 ## sched2
 
 **Selection after reload.** sched2 uses the same selection as sched1 without
@@ -1167,30 +1184,3 @@ declared first (FDAT_172, FDAT_262, FDAT_202 and the ending overlays 442 to
 **Switch tables in overlays.** A pad word before a `.align 3` switch table
 appears only when the table shares an object with the overlay's header, one
 translation unit per overlay.
-
-## Functions still not exact
-
-Two functions of 1,934 are not exact at this point; the last known condition
-for each:
-
-- **ST `world_project_parts` (`0x8001cdf8`)**, same size and instructions.
-  Retail keeps the `part_vertex_start` copy (`lw v0,52(t0)` ... `sw v0,56(t0)`) behind the
-  two vertex pointer stores; sched1 here lifts it above the `header->vertices`
-  load, which swaps `v0`/`v1` between them. With retail's sched1 order
-  local-alloc gives every register by itself, but only while the offset, the
-  model, the sum and the copy are single-death block locals. Raising the
-  copy's store to the vertex stores' priority is not enough: its load is a
-  boosted temporary that is blocked behind the two vertex stores and lands
-  above the sum, where the offset still holds `v0`. Retail needs the copy's
-  load to depend on the sum, and for these same-base constant offsets sched1
-  has no memory or register rule that gives it.
-- **FDAT_012 `0x801eda38`**, size-exact. Retail keeps the 1 of the two
-  `bytes[]` stores and then the record index in `a0` and the `unk70` mask in
-  `a1`; here they are swapped, and the three sit at the top of the block. The
-  plain statements in retail's order reproduce the block once two pseudos are
-  global-alloc's instead of local-alloc's: the mask constant (it must still be
-  live when the record index is born) and the 1, in a variable set more than
-  once so that its `li` is not boosted and rises to overlap `v0` and `v1`. One
-  variable for the 1 and the index puts the stores above the constants. Open:
-  a construct that references both again without leaving an instruction, or a
-  block-local 1 with two sets and one death.
