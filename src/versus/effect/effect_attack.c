@@ -143,7 +143,7 @@ void effect_spawn_attack(int n, VsAttack *a) {
         dir.vx = rsin(f->facing - 2048) * 384 / 4096;
         dir.vy = 0;
         dir.vz = rcos(f->facing - 2048) * 384 / 4096;
-        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 512, 1);
+        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 512, (SVECTOR *)1);
         break;
     case 0x58:
     case 0x5c:
