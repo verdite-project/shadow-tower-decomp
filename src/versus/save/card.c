@@ -233,6 +233,8 @@ void card_read_directory(int port) {
         do {
             sp->card->count++;
         } while (nextfile(&dir[sp->card->count]));
+
+        KF_LIST_ROOM(sp->card->count, ARRAY_COUNT(sp->card->files));
     }
 
     if (sp->card->count == 0) {
@@ -258,7 +260,8 @@ void card_read_directory(int port) {
         strcpy(sp->card->files[i].name, dir[i].name);
         /* As retail: the tens digit is the name's last byte, the units the
          * byte after the 20-byte name (the first of attr). */
-        n = (((u_char *)&dir[i])[19] - '0') * 10 + (((u_char *)&dir[i])[20] - '0');
+        n = KF_CARD_INDEX((((u_char *)&dir[i])[19] - '0') * 10 + (((u_char *)&dir[i])[20] - '0'),
+                ARRAY_COUNT(used), 0);
         used[n] = -1;
     }
 
