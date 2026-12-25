@@ -342,7 +342,7 @@ s16 sound_key_on(int id, int left, int right, int note) {
     while (i--) {
         if (sound_state.keys[i] == 0) {
             voice = SsUtKeyOn(slot->vab, snd->prog, snd->tone, note, 0, left, right);
-            sound_state.voices[voice] = id;
+            KF_UNCHECKED_STORE(sound_state.voices, voice, ARRAY_COUNT(sound_state.voices)) = id;
 
             return voice;
         }
@@ -353,7 +353,7 @@ s16 sound_key_on(int id, int left, int right, int note) {
         if (sound_state.keys[i] == 3) {
             SsUtKeyOffV(i);
             voice = SsUtKeyOn(slot->vab, snd->prog, snd->tone, note, 0, left, right);
-            sound_state.voices[voice] = id;
+            KF_UNCHECKED_STORE(sound_state.voices, voice, ARRAY_COUNT(sound_state.voices)) = id;
 
             return voice;
         }

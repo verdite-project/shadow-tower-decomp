@@ -6,10 +6,12 @@
  * text clip window statics from ui/text.c.
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
+#include <kf/lib/abi.h>
 #include <kf/lib/address.h>
 #include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <LIBGPU.H>
+#include <game/area/area_ids.h>
 #include <game/gfx/gfx.h>
 #include <game/menu/menu.h>
 #include <game/ui/text.h>
@@ -201,25 +203,30 @@ void card_draw_file_list(void) {
             text_clip_right = 280;
             text_clip_on = 0;
             text_clip_left = 0;
-            if (titles[sp->card->files[i + sp->first_row].area] != -1) {
+            if (titles[KF_CARD_INDEX(sp->card->files[i + sp->first_row].area, AREAS, AREAS - 1)] !=
+                    -1) {
                 ui_draw_text(
                         MESSAGE(MSG_WORLD_NAMES + titles[sp->card->files[i + sp->first_row].area]),
                         64, sp->cursor_rect.y + 6, &sp->style[0]);
             }
 
-            if (titles[sp->card->files[i + sp->first_row].area] != -1) {
+            if (titles[KF_CARD_INDEX(sp->card->files[i + sp->first_row].area, AREAS, AREAS - 1)] !=
+                    -1) {
                 ui_draw_text(MESSAGE(MSG_AREA_NAMES + sp->card->files[i + sp->first_row].area), 64,
                         sp->cursor_rect.y + 22, &sp->style[0]);
             } else {
-                ui_draw_text(MESSAGE(MSG_AREA_NAMES + sp->card->files[i + sp->first_row].area), 64,
-                        sp->cursor_rect.y + 6, &sp->style[0]);
+                ui_draw_text(MESSAGE(MSG_AREA_NAMES +
+                                     KF_CARD_INDEX(sp->card->files[i + sp->first_row].area, AREAS,
+                                             MSG_CARD_CORRUPTED - MSG_AREA_NAMES)),
+                        64, sp->cursor_rect.y + 6, &sp->style[0]);
             }
 
             ui_draw_number_fixed(sp->card->files[i + sp->first_row].sp_total | DIGITS(4), 248,
                     sp->cursor_rect.y + 6, &sp->style[0]);
         }
 
-        file_row_clipped[i + sp->first_row] = text_clip_dropped;
+        KF_UNCHECKED_STORE(file_row_clipped, i + sp->first_row, ARRAY_COUNT(file_row_clipped)) =
+                text_clip_dropped;
         ui_draw_rect_outline(&sp->cursor_rect, &sp->border_color, 257, 1);
         sp->cursor_rect.y += 48;
     }

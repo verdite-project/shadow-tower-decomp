@@ -1,8 +1,7 @@
 /*
  * World block drawers, near pass: transforms and projects the parts of the
  * visible blocks, then draws each face kind lit and depth-cued, with its two
- * tint callbacks. world_project_parts is one of the decomp's two non-exact
- * functions. PART_VERTEX, which world_draw_far.c uses too, comes from
+ * tint callbacks. PART_VERTEX, which world_draw_far.c uses too, comes from
  * <game/world/world_draw_local.h>.
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
@@ -75,42 +74,16 @@ void world_transform_parts(VECTOR *trans) {
  * into the shared transformed-vertex buffer, with a depth-cue value from
  * the lighting's near/far depths (ScratchPad.depth_cue_near/depth_cue_far).
  */
-/*
- * Not exact (same size, same instructions): retail keeps the part_vertex_start copy
- * (`lw v0,52(t0)` ... `sw v0,56(t0)`) behind the two vertex pointer stores;
- * here sched1 lifts it above the header->vertices load, which swaps v0/v1
- * in between. In the sched1 trace the copy's store has priority 4 (a load
- * at depth 3 plus its latency) against 5 for the vertex stores (their
- * chain starts with the rec->part load), so it is placed after them in
- * the backward pass; retail needs it at 5 or tied. Ruled out: every order
- * of the five header statements, scratch variables for the copied value,
- * `*(T *)&field` spellings, moving the n_vertices read ahead of the copy.
- * Retail's final order (`lw v0,52; sw 60; sw 64; sw v0,56`) is what sched2
- * makes of "vertex stores, then the copy" once sched1 leaves the copy
- * last; the copy's store is free of every other insn in sched1 (same
- * constant base, other offsets), so only its priority places it. A test
- * build whose scratch base sched1 cannot resolve adds the store's
- * dependence on the header->vertices load and still leaves it ahead of
- * the vertex stores, so the base is not the cause. With retail's sched1
- * order local-alloc gives every register by itself (offset v0, model and
- * sum v1, unk34 v0, header reload a0), but only while all of them are
- * single-death block locals: one variable shared by the copy and the
- * offset or the sum does order the copy last, yet has two deaths, goes to
- * global-alloc and takes a0/a1 (or pulls unk34 into v1).
- * Narrowed since: priority alone is not enough. With the copy's store at
- * 5 or more it is picked first, but its load is a boosted temporary that
- * is blocked behind the two vertex stores and then lands above the sum,
- * where the offset still holds v0. Retail needs the load itself to wait
- * for the sum (the header reload in a0 shows the offset and the model
- * are block locals there, so no variable is shared), and sched1 has no
- * memory or register rule that gives it for these addresses.
- */
 ADDRESS(0x8001cdf8, 0x42c)
 void world_project_parts(VECTOR *trans) {
     ScratchPad *sp = SCRATCHPAD;
     MapBlock *rec;
     MeshVertex *out;
     SVECTOR *in;
+    MeshHeader *header;
+    u8 *vertices;
+    u_long *start;
+    u32 offset;
     int i;
     int n;
 
@@ -120,10 +93,20 @@ void world_project_parts(VECTOR *trans) {
         sp->turn = rec->turn & 3;
         gte_SetRotMatrix(&world_state.view_quarter_turns[sp->turn]);
         gte_SetTransVector(&trans[i]);
-        sp->header = MODEL_PARTS(sp->model) + rec->part;
-        sp->vertices = sp->part_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
-        sp->part_vertex_start = sp->vertex_out;
-        n = sp->header->n_vertices / 3;
+        do {
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            offset = sp->header->vertices;
+            /* This write-back makes GCC reload the header. Reload then
+             * drops the redundant store, leaving the model unchanged. */
+            sp->header->vertices = offset;
+            vertices = sp->model + MODEL_HEADER_SIZE + offset;
+            header = sp->header;
+        } while (0);
+
+        start = sp->vertex_out;
+        sp->vertices = sp->part_vertices = vertices;
+        sp->part_vertex_start = start;
+        n = header->n_vertices / 3;
         out = (MeshVertex *)sp->vertex_out;
         in = (SVECTOR *)sp->part_vertices;
         while (n--) {
