@@ -3,6 +3,7 @@
  * format prompt and the file list (which reads text.c's clip statics).
  * Part of VS.EXE object vs.ui (config/units.toml lists its sources).
  */
+#include <kf/lib/abi.h>
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
@@ -11,6 +12,7 @@
 #include <versus/core/data.h>
 #include <versus/menu/menu.h>
 #include <versus/save/card.h>
+#include <game/area/area_ids.h>
 
 ADDRESS(0x8001f960, 0x40)
 void card_draw_checking(void) {
@@ -244,7 +246,7 @@ void card_draw_file_list(void) {
             text_clip_left = 0;
             text_clip_right = 280;
             file = &sp->card->files[i + sp->first_row];
-            if (picture[file->area] == -1) {
+            if (picture[KF_CARD_INDEX(file->area, AREAS, AREAS - 1)] == -1) {
                 goto no_picture;
             }
 
@@ -256,7 +258,8 @@ void card_draw_file_list(void) {
                         sp->cursor_rect.y + 22, &sp->style[0]);
             } else {
 no_picture:
-                ui_draw_text(VS_MESSAGE(700 + sp->card->files[i + sp->first_row].area),
+                ui_draw_text(VS_MESSAGE(700 + KF_CARD_INDEX(sp->card->files[i + sp->first_row].area,
+                                                      AREAS, MSG_CARD_CORRUPTED - 700)),
                         text_clip_advance + 64, sp->cursor_rect.y + 6, &sp->style[0]);
             }
 

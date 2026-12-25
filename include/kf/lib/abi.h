@@ -97,14 +97,42 @@
 #define KF_PAST_END_ADDRESS(table, i, n) (&(table)[i])
 
 /*
- * A record retail indexes past its table's end, for a field it only compares
+ * A record retail indexes outside its table and reads
  * (menu_equip_info_draw_slots tests the category of the left hand's and its
  * reserve's item types, also when the slot is empty, 0xffff: on the PS1 the
  * address wraps in RAM's mirror into ST.EXE's library .data, a zero byte in
- * the image). A port, whose memory there is not the PS1's, reads a record of
- * zeros. n is the table's length.
+ * the image; vis_collect_sources takes the cell masks of any position, so
+ * below the map, from cell 128 on, it reads those of the next axis). A port,
+ * whose memory there is not the PS1's, reads a record of zeros. n is the
+ * table's length.
  */
 #define KF_PAST_END_RECORD(table, i, n) ((table)[i])
+
+/*
+ * An element retail stores to without checking its index: the bit of a killed
+ * creature of no kind, 0xffff (creature_take_damage), the sound of voice -1,
+ * SsUtKeyOn's failure (sound_key_on), an id past the end of a full list
+ * (vis_lists), an eighth row of the card file list (card_draw_file_list). On
+ * the PS1 the store lands in whatever lies there. A port stores outside the
+ * table to an element nothing uses. n is the table's length.
+ */
+#define KF_UNCHECKED_STORE(table, i, n) ((table)[i])
+
+/*
+ * After a list has grown: the count is at most n, its room. Retail does not
+ * check, and the list runs on into what follows it (card_read_directory lists
+ * up to 15 save files of a card in room for the 7 the game can write;
+ * vis_lists). A port cuts the count to n.
+ */
+#define KF_LIST_ROOM(count, n)
+
+/*
+ * An index read from a memory card file, which retail trusts: the number in
+ * its name (card_read_directory), the area in its title
+ * (card_draw_file_list). In every file the game writes it is below n. A port
+ * takes `other` for one that is not.
+ */
+#define KF_CARD_INDEX(i, n, other) (i)
 
 /*
  * One of the two display buffers (world_state.draw), by an index retail lets

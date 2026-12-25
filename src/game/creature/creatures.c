@@ -89,7 +89,8 @@ int creature_take_damage(Creature *e, int kind, int power, u16 *levels, int crit
             e->state = CREATURE_STATE_DYING;
             creature_roll_drops(e);
             creature_award_kill_bonuses(e);
-            game_progress.creature_kind_bits[1][t->kind >> 5] |= 1 << (t->kind & 0x1f);
+            KF_UNCHECKED_STORE(game_progress.creature_kind_bits[1], t->kind >> 5,
+                    ARRAY_COUNT(game_progress.creature_kind_bits[1])) |= 1 << (t->kind & 0x1f);
             if (e < &vis_table_a.entries[48]) {
                 game_progress.area_kills[area_state.area]++;
                 viewer.creatures_killed++;

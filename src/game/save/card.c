@@ -4,6 +4,7 @@
  * writes, loading, saving and formatting.
  * Part of ST.EXE object st.menu (config/units.toml lists its sources).
  */
+#include <kf/lib/abi.h>
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
@@ -194,6 +195,8 @@ void card_read_directory(int port) {
         do {
             sp->card->count++;
         } while (nextfile(&dir[sp->card->count]));
+
+        KF_LIST_ROOM(sp->card->count, ARRAY_COUNT(sp->card->files));
     }
 
     if (sp->card->count == 0) {
@@ -217,7 +220,8 @@ void card_read_directory(int port) {
 
     for (i = 0; i < sp->card->count; i++) {
         strcpy(sp->card->files[i].name, dir[i].name);
-        n = (dir[i].name[17] - '0') * 10 + (dir[i].name[18] - '0');
+        n = KF_CARD_INDEX(
+                (dir[i].name[17] - '0') * 10 + (dir[i].name[18] - '0'), ARRAY_COUNT(used), 0);
         used[n] = -1;
         sp->card->files[i].number = n;
     }

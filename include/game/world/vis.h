@@ -82,8 +82,7 @@ typedef struct {
     u16 n_sources; /* 0x44ca */
     u16 n_visible; /* 0x44cc */
     u16 sources[128]; /* 0x44ce */
-    u16 visible[128]; /* 0x45ce */
-    u8 unk46CE[0x47ce - 0x46ce];
+    u16 visible[256]; /* 0x45ce: areas show more than 128 at once */
     s16 floor_push_x; /* 0x47ce..0x47d2: floor push sum (collision_test_*), decayed by src/game/player/player_motion.c */
     s16 floor_push_y;
     s16 floor_push_z;
@@ -201,8 +200,11 @@ extern MATRIX quarter_turn_matrices[4];
 extern CollisionState vis_lists;
 extern MapBlock vis_records[];
 extern MapBlockMask vis_source_masks[];
+
+/* The map's cells along each axis. */
+#define VIS_AXIS_CELLS 128
 /* 0x801856d0: per axis (x, y, z) and 4096-unit cell, the sources that cover it. */
-extern MapBlockMask vis_axis_masks[3][128];
+extern MapBlockMask vis_axis_masks[3][VIS_AXIS_CELLS];
 
 /* 0x801ba138: 64 entries of 212 bytes, then the collected index list. */
 /* A flags word whose byte +2 is also updated on its own (world_draw_creatures). */

@@ -4,6 +4,7 @@
  * creatures (table A), area objects (table B) and ground items (table C).
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
+#include <kf/lib/abi.h>
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
@@ -42,8 +43,10 @@ void vis_build_visible(u8 *arg) {
         for (k = 0; k < 32; k++) {
             if (mask[j] & 1) {
                 if (area_state.loading != 1 || area_state.loading_world == 0) {
-                    vis_lists.visible[vis_lists.n_visible] = id;
+                    KF_UNCHECKED_STORE(vis_lists.visible, vis_lists.n_visible,
+                            ARRAY_COUNT(vis_lists.visible)) = id;
                     vis_lists.n_visible++;
+                    KF_LIST_ROOM(vis_lists.n_visible, ARRAY_COUNT(vis_lists.visible));
                 }
             }
 

@@ -3,6 +3,7 @@
  * intersection of the three axis masks of each position's cell, united),
  * and the sources' cell positions (WIP module).
  */
+#include <kf/lib/abi.h>
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
@@ -23,17 +24,17 @@ void vis_collect_sources(VECTOR *a, VECTOR *b, VECTOR *c) {
     int j;
     s16 id;
 
-    x = vis_axis_masks[0][a->vx / 4096].bits;
-    y = vis_axis_masks[1][a->vy / 4096].bits;
-    z = vis_axis_masks[2][a->vz / 4096].bits;
+    x = KF_PAST_END_RECORD(vis_axis_masks[0], a->vx / 4096, VIS_AXIS_CELLS).bits;
+    y = KF_PAST_END_RECORD(vis_axis_masks[1], a->vy / 4096, VIS_AXIS_CELLS).bits;
+    z = KF_PAST_END_RECORD(vis_axis_masks[2], a->vz / 4096, VIS_AXIS_CELLS).bits;
     for (i = 0; i < ARRAY_COUNT(mask); i++) {
         mask[i] = x[i] & z[i] & y[i];
     }
 
     if (b) {
-        u_long *bx = vis_axis_masks[0][b->vx / 4096].bits;
-        u_long *by = vis_axis_masks[1][b->vy / 4096].bits;
-        u_long *bz = vis_axis_masks[2][b->vz / 4096].bits;
+        u_long *bx = KF_PAST_END_RECORD(vis_axis_masks[0], b->vx / 4096, VIS_AXIS_CELLS).bits;
+        u_long *by = KF_PAST_END_RECORD(vis_axis_masks[1], b->vy / 4096, VIS_AXIS_CELLS).bits;
+        u_long *bz = KF_PAST_END_RECORD(vis_axis_masks[2], b->vz / 4096, VIS_AXIS_CELLS).bits;
 
         for (i = 0; i < ARRAY_COUNT(mask); i++) {
             mask[i] |= bx[i] & bz[i] & by[i];
@@ -41,9 +42,9 @@ void vis_collect_sources(VECTOR *a, VECTOR *b, VECTOR *c) {
     }
 
     if (c) {
-        u_long *cx = vis_axis_masks[0][c->vx / 4096].bits;
-        u_long *cy = vis_axis_masks[1][c->vy / 4096].bits;
-        u_long *cz = vis_axis_masks[2][c->vz / 4096].bits;
+        u_long *cx = KF_PAST_END_RECORD(vis_axis_masks[0], c->vx / 4096, VIS_AXIS_CELLS).bits;
+        u_long *cy = KF_PAST_END_RECORD(vis_axis_masks[1], c->vy / 4096, VIS_AXIS_CELLS).bits;
+        u_long *cz = KF_PAST_END_RECORD(vis_axis_masks[2], c->vz / 4096, VIS_AXIS_CELLS).bits;
 
         for (i = 0; i < ARRAY_COUNT(mask); i++) {
             mask[i] |= cx[i] & cz[i] & cy[i];
@@ -56,8 +57,10 @@ void vis_collect_sources(VECTOR *a, VECTOR *b, VECTOR *c) {
                     (area_state.loading != 1 || !area_state.loading_world ||
                             vis_records[id].part < ((u_long *)world_state.area_geometry[1])[1] >>
                                     1)) {
-                vis_lists.sources[vis_lists.n_sources] = id;
+                KF_UNCHECKED_STORE(vis_lists.sources, vis_lists.n_sources,
+                        ARRAY_COUNT(vis_lists.sources)) = id;
                 vis_lists.n_sources++;
+                KF_LIST_ROOM(vis_lists.n_sources, ARRAY_COUNT(vis_lists.sources));
             }
 
             mask[i] >>= 1;
